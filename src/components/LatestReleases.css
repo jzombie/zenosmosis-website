@@ -1,0 +1,96 @@
+.releases-section {
+  width: min(100%, 1400px);
+  margin: 0 auto;
+  padding: 0 2rem 2rem 2rem;
+  box-sizing: border-box;
+}
+
+.releases-title {
+  margin: 0 0 1rem;
+  color: var(--color-white-strong);
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-align: left;
+}
+
+.release-groups {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.release-group {
+  background:
+    linear-gradient(135deg, var(--accent-primary-faint), transparent),
+    var(--surface-card);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 6px 14px var(--shadow-soft);
+  padding: 0.7rem 1.1rem;
+}
+
+.release-group-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--color-white-strong);
+  text-decoration: none;
+}
+
+.release-group-name:hover {
+  color: var(--accent-primary);
+}
+
+.release-tracks {
+  list-style: none;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.release-track-link {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  color: var(--color-white-strong);
+  text-decoration: none;
+  font-size: 0.85rem;
+}
+
+a.release-track-link:hover .release-tag {
+  color: var(--accent-primary);
+}
+
+span.release-track-link {
+  cursor: default;
+}
+
+.release-bracket {
+  color: var(--color-white-faint);
+  font-family: monospace;
+  user-select: none;
+}
+
+.release-tag {
+  color: var(--color-white-soft);
+}
+
+.release-date {
+  margin-left: auto;
+  font-size: 0.8rem;
+  color: var(--color-white-faint);
+  font-style: italic;
+}
+
+@media (max-width: 768px) {
+  .releases-section {
+    padding: 0 1rem 1rem 1rem;
+  }
+}

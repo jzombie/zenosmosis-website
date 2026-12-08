@@ -1,0 +1,84 @@
+import { graphSnapshot } from '../data/graphSnapshot';
+import { projects } from '../projects';
+import { LinkOut } from './LinkOut';
+import { formatShortDate } from '../utils/graphMeta';
+import './LatestReleases.css';
+
+const MAX_GROUPS = 8;
+
+function displayName(repoId: string): string {
+  const match = projects.find((p) => p.repoUrl === `https://github.com/${repoId}`);
+  return match?.name ?? repoId.replace(/^[^/]+\//, '');
+}
+
+export function LatestReleases() {
+  const groups = Object.entries(graphSnapshot.projects)
+    .map(([repoId, meta]) => ({
+      repoId,
+      releases: (meta.releases ?? []).filter(
+        (r): r is (typeof meta.releases)[number] & { publishedAt: string } =>
+          typeof r.publishedAt === 'string',
+      ),
+    }))
+    .filter((group) => group.releases.length > 0)
+    .sort((a, b) =>
+      (b.releases[0]?.publishedAt ?? '').localeCompare(a.releases[0]?.publishedAt ?? ''),
+    )
+    .slice(0, MAX_GROUPS);
+
+  if (groups.length === 0) return null;
+
+  return (
+    <section className="releases-section" aria-label="Latest releases">
+      <h2 className="releases-title">Latest releases</h2>
+      <ul className="release-groups">
+        {groups.map((group) => (
+          <li key={group.repoId} className="release-group">
+            <LinkOut
+              href={`https://github.com/${group.repoId}`}
+              allowReferrer={true}
+              className="release-group-name"
+            >
+              {displayName(group.repoId)}
+            </LinkOut>
+            <ul className="release-tracks">
+              {group.releases.map((release) => {
+                const date = formatShortDate(release.publishedAt);
+                // Tags usually embed the track already (qemu-v11.1.4);
+                // only prefix when the tag doesn't start with it.
+                const label =
+                  release.track && !release.tag.startsWith(release.track)
+                    ? `${release.track}: ${release.tag}`
+                    : release.tag;
+                const body = (
+                  <>
+                    <span className="release-bracket" aria-hidden="true">
+                      └─
+                    </span>
+                    <span className="release-tag">{label}</span>
+                    {date && <span className="release-date">{date}</span>}
+                  </>
+                );
+                return (
+                  <li key={`${group.repoId}@${release.tag}`} className="release-track">
+                    {release.url ? (
+                      <LinkOut
+                        href={release.url}
+                        allowReferrer={true}
+                        className="release-track-link"
+                      >
+                        {body}
+                      </LinkOut>
+                    ) : (
+                      <span className="release-track-link">{body}</span>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}

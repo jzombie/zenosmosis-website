@@ -1,5 +1,6 @@
 import { LogoBar } from './components/LogoBar'
 import { ProjectGrid } from './components/ProjectGrid'
+import { LatestReleases } from './components/LatestReleases'
 import { SidePanel } from './components/SidePanel'
 import { ClientOnlyProvider, ClientOnly } from './contexts/ClientOnlyContext'
 import { PersistentQueryProvider } from './contexts/PersistentQueryProvider'
@@ -60,6 +61,7 @@ function App() {
               </div>
             </section>
             <ProjectGrid />
+            <LatestReleases />
           </main>
           <ClientOnly>
             <SidePanel />
