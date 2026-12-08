@@ -1,6 +1,6 @@
 import { projects } from '../projects';
 import { LinkOut } from './LinkOut';
-import { graphProjects, formatShortDate, truncateText, type GraphReleaseMeta } from '../utils/graphMeta';
+import { graphProjects, formatShortDate, markdownExcerpt, markdownToPlainText, type GraphReleaseMeta } from '../utils/graphMeta';
 import './LatestReleases.css';
 
 const MAX_GROUPS = 8;
@@ -53,6 +53,8 @@ export function LatestReleases() {
                   typeof release.description === 'string' && release.description.trim()
                     ? release.description.trim()
                     : null;
+                const excerpt = description ? markdownExcerpt(description) : null;
+                const fullText = description ? markdownToPlainText(description) : null;
                 const body = (
                   <>
                     <span className="release-track-row">
@@ -62,9 +64,9 @@ export function LatestReleases() {
                       <span className="release-tag">{label}</span>
                       {date && <span className="release-date">{date}</span>}
                     </span>
-                    {description && (
-                      <span className="release-description" title={description}>
-                        {truncateText(description)}
+                    {excerpt && (
+                      <span className="release-description" title={fullText ?? excerpt}>
+                        {excerpt}
                       </span>
                     )}
                   </>

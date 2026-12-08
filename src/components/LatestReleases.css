@@ -1,5 +1,5 @@
 .releases-section {
-  width: min(100%, 1400px);
+  width: min(100%, 880px);
   margin: 0 auto;
   padding: 0 2rem 2rem 2rem;
   box-sizing: border-box;
@@ -79,9 +79,11 @@ span.release-track-link {
 }
 
 .release-description {
-  margin-left: 1.7rem;
+  margin: 0.3rem 0 0.4rem 1.7rem;
+  padding-left: 0.7rem;
+  border-left: 2px solid var(--border-accent-primary);
   font-size: 0.8rem;
-  line-height: 1.5;
+  line-height: 1.55;
   color: var(--color-white-soft);
 }
 
@@ -96,10 +98,10 @@ span.release-track-link {
 }
 
 .release-date {
-  margin-left: auto;
   font-size: 0.8rem;
   color: var(--color-white-faint);
   font-style: italic;
+  white-space: nowrap;
 }
 
 @media (max-width: 768px) {
