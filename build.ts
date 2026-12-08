@@ -6,10 +6,18 @@ import { dirname, join } from 'node:path';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
 async function buildProduction(): Promise<void> {
+  // Single canonical site publication timestamp, shared by the SSR bundle
+  // (Step 1) and the client bundle (Step 2) so markup can never drift
+  // across a minute boundary and cause a hydration mismatch.
+  const siteBuiltAt = process.env.SITE_BUILT_AT ?? new Date().toISOString();
+  process.env.SITE_BUILT_AT = siteBuiltAt;
+  const siteDefine = { __SITE_BUILT_AT__: JSON.stringify(siteBuiltAt) };
+
   console.log('Step 1: Building SSR bundle...');
 
   // First, build the SSR bundle
   await build({
+    define: siteDefine,
     build: {
       ssr: true,
       outDir: 'dist-ssr',
@@ -25,6 +33,7 @@ async function buildProduction(): Promise<void> {
   // Build the client
   await build({
     configFile: './vite.config.ts',
+    define: siteDefine,
     build: {
       outDir: 'dist',
       emptyOutDir: true,

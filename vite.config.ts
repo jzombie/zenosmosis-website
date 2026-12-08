@@ -105,4 +105,7 @@ function collectCssUrls(moduleNode: ModuleNode | undefined, seen = new Set<Modul
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), injectSsrPlugin()],
+  define: {
+    __SITE_BUILT_AT__: JSON.stringify(process.env.SITE_BUILT_AT ?? new Date().toISOString()),
+  },
 })

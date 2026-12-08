@@ -1,4 +1,5 @@
 import { appConfig, cratesPersonalUrl, githubOrganizationUrl, githubPersonalUrl } from '../config/appConfig';
+import { graphSnapshot } from '../data/graphSnapshot';
 import logoUrl from '../assets/zenOSmosis-logo.svg';
 import { GitHubMark, CratesMark } from './icons/BrandIcons';
 import { LinkOut } from './LinkOut';
@@ -6,12 +7,31 @@ import './Footer.css';
 
 const year = new Date().getFullYear();
 
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] as const;
+
+function formatPubDateTime(iso: string | null | undefined): string | null {
+  if (!iso) return null;
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return null;
+  const month = MONTHS[d.getUTCMonth()];
+  const day = d.getUTCDate();
+  const yyyy = d.getUTCFullYear();
+  const hh = String(d.getUTCHours()).padStart(2, '0');
+  const mm = String(d.getUTCMinutes()).padStart(2, '0');
+  return `${month} ${day}, ${yyyy}, ${hh}:${mm} UTC`;
+}
+
 export function SiteFooter() {
   const { site } = appConfig;
   const blogUrl = site.blogPath.startsWith('http')
     ? site.blogPath
     : `${site.baseUrl.replace(/\/$/, '')}/${site.blogPath.replace(/^\//, '')}`;
   const phoneHref = `tel:${site.contactPhone.replace(/[^\d+]/g, '')}`;
+
+  const graphIso = graphSnapshot.generatedAt;
+  const graphPubDate = formatPubDateTime(graphIso);
+  const siteIso: string = __SITE_BUILT_AT__;
+  const sitePubDate = formatPubDateTime(siteIso);
 
   return (
     <footer className="site-footer" id="contact-footer">
@@ -64,6 +84,24 @@ export function SiteFooter() {
 
       <div className="footer-meta">
         <span>© {year} {site.name}. Built with curiosity and care.</span>
+        <span className="footer-pubdates">
+          {graphIso && graphPubDate && (
+            <span className="footer-pubdate">
+              graph pubdate:{' '}
+              <time dateTime={graphIso} title={graphIso}>
+                {graphPubDate}
+              </time>
+            </span>
+          )}
+          {sitePubDate && (
+            <span className="footer-pubdate">
+              site pubdate:{' '}
+              <time dateTime={siteIso} title={siteIso}>
+                {sitePubDate}
+              </time>
+            </span>
+          )}
+        </span>
       </div>
     </footer>
   );
