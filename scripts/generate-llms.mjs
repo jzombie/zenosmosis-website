@@ -97,6 +97,30 @@ function edgeList(edges, pick) {
     .join(', ');
 }
 
+/** Same track rule as scripts/fetch-graph.mjs — keep them in sync. */
+function trackForTag(tag) {
+  if (typeof tag !== 'string') return '';
+  if (/^v\d/.test(tag)) return '';
+  const m = tag.match(/^(.+?)-v?\d/);
+  return m ? m[1] : '';
+}
+
+/** Latest release per track, most-recent first. */
+function releasesPerTrack(node, maxTracks = 4) {
+  const releases = Array.isArray(node?.recent_releases) ? node.recent_releases : [];
+  const seen = new Set();
+  const out = [];
+  for (const r of releases) {
+    if (!r || typeof r.tag_name !== 'string') continue;
+    const track = trackForTag(r.tag_name);
+    if (seen.has(track)) continue;
+    seen.add(track);
+    out.push({ ...r, track });
+    if (out.length >= maxTracks) break;
+  }
+  return out;
+}
+
 
 
 export async function generateLlms() {
@@ -177,6 +201,9 @@ export async function generateLlms() {
     homepage: text('homepageLabel'),
     connectsTo: text('connectsToLabel'),
     usedBy: text('usedByLabel'),
+    stars: text('starsLabel'),
+    updated: text('updatedLabel'),
+    release: text('releaseLabel'),
   };
   const templates = {
     intro: text('introTemplate'),
@@ -313,6 +340,19 @@ export async function generateLlms() {
         full.push(`  - ${labels.stack}: ${p.technologies.join(', ')}`);
       for (const c of p.crates) full.push(`  - ${labels.crate}: https://crates.io/crates/${c}`);
       if (node) {
+        if (typeof node.stars === 'number' && node.stars > 0) {
+          full.push(`  - ${labels.stars}: ${node.stars}`);
+        }
+        if (typeof node.pushed_at === 'string') {
+          full.push(`  - ${labels.updated}: ${node.pushed_at}`);
+        }
+        const latests = releasesPerTrack(node);
+        for (const latest of latests) {
+          const when = latest.published_at ? ` (${latest.published_at})` : '';
+          const where = latest.url ? ` ${latest.url}` : '';
+          const track = latest.track ? ` (${latest.track})` : '';
+          full.push(`  - ${labels.release}${track}: ${latest.tag_name}${when}${where}`);
+        }
         if (node.homepage && !node.homepage.includes('crates.io')) {
           full.push(`  - ${labels.docs}: ${node.homepage}`);
         }

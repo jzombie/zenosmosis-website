@@ -122,6 +122,9 @@ export const appConfig = {
     homepageLabel: 'homepage',
     connectsToLabel: 'connects to',
     usedByLabel: 'used by',
+    starsLabel: 'stars',
+    updatedLabel: 'updated',
+    releaseLabel: 'release',
   },
 } as const;
 
