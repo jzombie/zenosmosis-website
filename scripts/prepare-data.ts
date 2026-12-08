@@ -16,6 +16,7 @@ import type { PortfolioGraph } from './lib/build-utils.ts';
 import { fetchGraphSnapshot } from './fetch-graph.ts';
 import { generateLlms } from './generate-llms.ts';
 import { generateFeeds } from './generate-feeds.ts';
+import { generateSitemap } from './generate-sitemap.ts';
 
 async function prepareData(): Promise<void> {
   console.log('Step 0: Fetching portfolio graph snapshot...');
@@ -37,7 +38,10 @@ async function prepareData(): Promise<void> {
   await generateLlms(graph);
 
   console.log('Step 0c: Generating releases feeds (graph releases + blog posts)...');
-  await generateFeeds({ graph });
+  const { contentDate } = await generateFeeds({ graph });
+
+  console.log('Step 0d: Generating sitemap.xml (content-driven lastmod)...');
+  generateSitemap({ lastmod: contentDate });
 }
 
 prepareData().catch((err: unknown) => {

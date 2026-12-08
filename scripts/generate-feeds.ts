@@ -191,7 +191,7 @@ export async function generateFeeds({
 }: {
   graph?: PortfolioGraph | null;
   blogFeed?: BlogItemInput[] | null;
-} = {}): Promise<{ items: number; releases: number; posts: number }> {
+} = {}): Promise<{ items: number; releases: number; posts: number; feedDate: string; contentDate: string | null }> {
   const site = {
     name: sanitizeText(appConfig.site?.name ?? 'zenOSmosis'),
     baseUrl: (appConfig.site?.baseUrl ?? 'https://zenosmosis.com').replace(/\/$/, ''),
@@ -369,13 +369,18 @@ export async function generateFeeds({
   // Deterministic feed timestamp: newest item update. graph.generated_at
   // is only a fallback for an empty timeline — it advances nightly even
   // with zero content changes, so it must never seed the reduction.
-  const feedDate =
+  // Content timestamp (nullable): newest item update, or null on an empty
+  // timeline. Unlike feedDate below, this never falls back to
+  // graph.generated_at (nightly churn) or FALLBACK_EPOCH (fabricated) —
+  // sitemap <lastmod> must stay content-driven or be omitted.
+  const contentDate =
     items.length > 0
       ? items.reduce(
           (max, it) => (Date.parse(it.updatedDate) > Date.parse(max) ? it.updatedDate : max),
           items[0].updatedDate,
         )
-      : (validIsoDate(graph.generated_at) ?? FALLBACK_EPOCH);
+      : null;
+  const feedDate = contentDate ?? validIsoDate(graph.generated_at) ?? FALLBACK_EPOCH;
   const feedTitle = `${site.name} — Releases & Notes`;
   const feedDesc =
     `GitHub releases across the ${site.name} portfolio (portfolio-graph.json)` +
@@ -466,7 +471,7 @@ ${atomItems}
   console.log(
     `[feeds] wrote releases.xml/atom/json (${items.length} items: ${releaseItems.length} releases, ${blogItems.length} posts${graphOffline ? ', graph snapshot fallback' : ''})`,
   );
-  return { items: items.length, releases: releaseItems.length, posts: blogItems.length };
+  return { items: items.length, releases: releaseItems.length, posts: blogItems.length, feedDate, contentDate };
 }
 
 // CLI entry: `node scripts/generate-feeds.ts`. No-op when imported.
