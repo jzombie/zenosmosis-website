@@ -52,6 +52,8 @@ export interface PortfolioGraphNode {
   license?: string | null;
   layer?: string[];
   language?: string | null;
+  /** Per-language byte counts from the GitHub languages endpoint (schema v13+). */
+  languages?: Record<string, number>;
 }
 
 export interface PortfolioGraph {

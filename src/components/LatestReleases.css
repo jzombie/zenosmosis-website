@@ -64,6 +64,13 @@
   color: var(--accent-primary);
 }
 
+.release-project-description {
+  margin: 0.25rem 0 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--color-white-soft);
+}
+
 .release-tracks {
   list-style: none;
   margin: 0.35rem 0 0;

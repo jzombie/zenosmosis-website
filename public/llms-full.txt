@@ -2,7 +2,7 @@
 
 > Open-source infrastructure, terminals, storage, and ML pipelines — reusable pieces of one cohesive system, built in the open. Built for systems engineers and curious builders.
 
-zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://zenosmosis.com, with long-form notes at https://blog.zenosmosis.com. This is the complete version of https://zenosmosis.com/llms.txt, generated at build time from the site’s own data (src/projects.ts, src/config/appConfig.ts) — the same sources behind the homepage and its JSON-LD graph — spliced with portfolio-graph.json schema v12, generated 2026-12-08T20:14:36.448874891Z.
+zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://zenosmosis.com, with long-form notes at https://blog.zenosmosis.com. This is the complete version of https://zenosmosis.com/llms.txt, generated at build time from the site’s own data (src/projects.ts, src/config/appConfig.ts) — the same sources behind the homepage and its JSON-LD graph — spliced with portfolio-graph.json schema v13, generated 2026-12-08T21:33:59.358972900Z.
 
 ## Main
 
@@ -35,7 +35,7 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - license: Apache-2.0
   - layer: middleware
   - connects to: [rust-line-ending](https://github.com/jzombie/rust-line-ending) (manifest), [rust-muxio](https://github.com/jzombie/rust-muxio) (manifest)
-  - used by: [jzombie](https://github.com/jzombie/jzombie) (workflow), [jzombie](https://github.com/jzombie/jzombie) (docs), [jzombie-graph](https://github.com/jzombie/jzombie-graph) (manifest), [jzombie-graph](https://github.com/jzombie/jzombie-graph) (workflow), [jzombie-graph](https://github.com/jzombie/jzombie-graph) (docs), [term-wm](https://github.com/jzombie/term-wm) (manifest)
+  - used by: [jzombie](https://github.com/jzombie/jzombie) (workflow), [jzombie](https://github.com/jzombie/jzombie) (docs), [jzombie-graph](https://github.com/jzombie/jzombie-graph) (manifest), [jzombie-graph](https://github.com/jzombie/jzombie-graph) (workflow), [jzombie-graph](https://github.com/jzombie/jzombie-graph) (docs), [term-wm](https://github.com/jzombie/term-wm) (manifest), [zenosmosis-website](https://github.com/jzombie/zenosmosis-website) (workflow)
 - [reqwest-drive](https://github.com/jzombie/rust-reqwest-drive): Caching, throttling, and backoff middleware for reqwest backed by a SIMD single-file store.
   - languages: Rust
   - stack: HTTP, Caching, Middleware
@@ -268,6 +268,7 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - language: TypeScript
   - homepage: https://zenosmosis.com
   - layer: isolated
+  - connects to: [rust-oxdock](https://github.com/jzombie/rust-oxdock) (workflow)
   - used by: [jzombie](https://github.com/jzombie/jzombie) (docs)
 
 ## Profiles

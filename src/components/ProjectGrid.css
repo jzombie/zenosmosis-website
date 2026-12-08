@@ -123,6 +123,13 @@
   color: var(--color-white-faint);
 }
 
+.project-languages {
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--color-white-faint);
+}
+
 @media (max-width: 768px) {
   .project-grid {
     grid-template-columns: 1fr;

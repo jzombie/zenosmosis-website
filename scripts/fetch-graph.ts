@@ -81,6 +81,32 @@ interface TrimmedProject {
   pushedAt: string | null;
   releasesTotal: number;
   releases: TrimmedRelease[];
+  description: string | null;
+  /** Hottest-first display languages (top breakdown bytes, max 3). */
+  languages: string[];
+}
+
+function displayLanguages(n: PortfolioGraphNode | undefined): string[] {
+  if (!n) return [];
+  const breakdown = n.languages;
+  if (breakdown && typeof breakdown === 'object' && !Array.isArray(breakdown)) {
+    const ranked = Object.entries(breakdown)
+      .filter(([lang, bytes]) => {
+        const name = typeof lang === 'string' ? lang.trim() : '';
+        return (
+          name.length > 0 &&
+          typeof bytes === 'number' &&
+          Number.isFinite(bytes) &&
+          bytes > 0
+        );
+      })
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .map(([lang]) => lang.trim())
+      .slice(0, 3);
+    if (ranked.length > 0) return ranked;
+  }
+  const primary = typeof n.language === 'string' ? n.language.trim() : '';
+  return primary ? [primary] : [];
 }
 
 function trimNode(n: PortfolioGraphNode | undefined): TrimmedProject | null {
@@ -90,6 +116,8 @@ function trimNode(n: PortfolioGraphNode | undefined): TrimmedProject | null {
     pushedAt: typeof n.pushed_at === 'string' ? n.pushed_at : null,
     releasesTotal: typeof n.releases_total === 'number' ? n.releases_total : 0,
     releases: trimReleases(n),
+    description: typeof n.description === 'string' && n.description.trim() ? n.description.trim() : null,
+    languages: displayLanguages(n),
   };
 }
 
