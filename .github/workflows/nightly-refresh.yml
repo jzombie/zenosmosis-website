@@ -1,0 +1,55 @@
+name: nightly-refresh
+
+on:
+  schedule:
+    # Same slot as the jzombie profile sync (17 5 * * *): both read the
+    # jzombie-graph nightly artifact (17 4 * * *), which gets an hour to
+    # land. The profile sync is copy-only and finishes in seconds, so
+    # there is no ordering dependency between the two readers.
+    - cron: "17 5 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nightly-refresh
+  cancel-in-progress: false
+
+# Temp-file DSL steps resolve the workspace through this, never through
+# the script path: GitHub stages `run:` blocks outside the checkout, so
+# discovery would misresolve without the override.
+env:
+  OXDOCK_WORKSPACE_ROOT: ${{ github.workspace }}
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - uses: jzombie/rust-oxdock@main
+        with:
+          product: oxdock
+
+      - name: refresh graph snapshot
+        shell: oxdock --script {0}
+        run: |
+          IMPORT [STD]
+          INHERIT_ENV [GITHUB_WORKSPACE]
+          WORKSPACE SYSTEM
+          WORKDIR {{ env:GITHUB_WORKSPACE }}
+          RUN ["npm", "ci"]
+          RUN ["npm", "run", "build"]
+          RUN ["git", "config", "user.name", "github-actions[bot]"]
+          RUN ["git", "config", "user.email", "github-actions[bot]@users.noreply.github.com"]
+          # Stage everything the refresh changed — snapshot, llms.txt,
+          # llms-full.txt — without naming paths.
+          RUN ["git", "add", "-A"]
+          RUN ["sh", "-c", "git diff --cached --quiet || git commit -m 'nightly: refresh graph snapshot'"]
+          RUN ["git", "push"]

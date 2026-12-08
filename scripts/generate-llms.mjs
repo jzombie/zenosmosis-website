@@ -33,6 +33,7 @@ import { dirname, join, resolve } from 'path';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
 const GRAPH_URL =
+  process.env.GRAPH_URL ??
   'https://raw.githubusercontent.com/jzombie/jzombie-graph/refs/heads/main/data/portfolio-graph.json';
 
 const LLMS_PATH = join(ROOT, 'public', 'llms.txt');
@@ -95,6 +96,30 @@ function edgeList(edges, pick) {
   return edges
     .map((e) => `[${shortName(pick(e))}](${repoUrl(pick(e))}) (${e.kind})`)
     .join(', ');
+}
+
+/** Same track rule as scripts/fetch-graph.mjs — keep them in sync. */
+function trackForTag(tag) {
+  if (typeof tag !== 'string') return '';
+  if (/^v\d/.test(tag)) return '';
+  const m = tag.match(/^(.+?)-v?\d/);
+  return m ? m[1] : '';
+}
+
+/** Latest release per track, most-recent first. */
+function releasesPerTrack(node, maxTracks = 4) {
+  const releases = Array.isArray(node?.recent_releases) ? node.recent_releases : [];
+  const seen = new Set();
+  const out = [];
+  for (const r of releases) {
+    if (!r || typeof r.tag_name !== 'string') continue;
+    const track = trackForTag(r.tag_name);
+    if (seen.has(track)) continue;
+    seen.add(track);
+    out.push({ ...r, track });
+    if (out.length >= maxTracks) break;
+  }
+  return out;
 }
 
 
@@ -177,6 +202,9 @@ export async function generateLlms() {
     homepage: text('homepageLabel'),
     connectsTo: text('connectsToLabel'),
     usedBy: text('usedByLabel'),
+    stars: text('starsLabel'),
+    updated: text('updatedLabel'),
+    release: text('releaseLabel'),
   };
   const templates = {
     intro: text('introTemplate'),
@@ -313,6 +341,32 @@ export async function generateLlms() {
         full.push(`  - ${labels.stack}: ${p.technologies.join(', ')}`);
       for (const c of p.crates) full.push(`  - ${labels.crate}: https://crates.io/crates/${c}`);
       if (node) {
+        if (typeof node.stars === 'number' && node.stars > 0) {
+          full.push(`  - ${labels.stars}: ${node.stars}`);
+        }
+        if (typeof node.pushed_at === 'string') {
+          full.push(`  - ${labels.updated}: ${node.pushed_at}`);
+        }
+        const latests = releasesPerTrack(node);
+        for (const latest of latests) {
+          const when = latest.published_at ? ` (${latest.published_at})` : '';
+          const where = latest.url ? ` ${latest.url}` : '';
+          const track = latest.track ? ` (${latest.track})` : '';
+          full.push(`  - ${labels.release}${track}: ${latest.tag_name}${when}${where}`);
+          const rawDesc =
+            typeof latest.description === 'string' && latest.description.trim()
+              ? latest.description.trim()
+              : typeof latest.body === 'string' && latest.body.trim()
+                ? latest.body.trim()
+                : '';
+          if (rawDesc) {
+            // Single-line continuation so the file stays one-fact-per-line;
+            // llms-full is the complete variant, so allow generous length.
+            const flat = rawDesc.replace(/\s+/g, ' ').trim();
+            const capped = flat.length > 1200 ? `${flat.slice(0, 1200).trimEnd()}…` : flat;
+            full.push(`    ${capped}`);
+          }
+        }
         if (node.homepage && !node.homepage.includes('crates.io')) {
           full.push(`  - ${labels.docs}: ${node.homepage}`);
         }

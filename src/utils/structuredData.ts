@@ -1,6 +1,8 @@
 import { projects } from '../projects'
 import { appConfig } from '../config/appConfig'
 import { getBaseUrl, toAbsoluteUrl } from './urlHelpers'
+import { graphSnapshot, } from '../data/graphSnapshot'
+import { repoIdForUrl } from './graphMeta'
 import logoPath from '../assets/zenOSmosis-logo.svg'
 
 export function generateStructuredData() {
@@ -36,6 +38,7 @@ export function generateStructuredData() {
         isPartOf: { '@id': websiteId },
         about: { '@id': organizationId },
         author: { '@id': authorId },
+        ...(graphSnapshot.generatedAt ? { dateModified: graphSnapshot.generatedAt } : {}),
         primaryImageOfPage: {
           '@type': 'ImageObject',
           '@id': `${socialImageUrl}#image`,
@@ -124,6 +127,9 @@ export function generateStructuredData() {
       },
       // SoftwareSourceCode nodes — mirrors blog `GitHub personal: personal projects`.
       // Repos live under jzombie/, so author/maintainer is the Person only.
+      // Graph snapshot contributes freshness: stars, push date, releases.
+      // Multi-track repos keep latest per track (qemu + drivers + wimlib);
+      // schema.org takes the most recent overall as the version.
       ...projects.map((project) => {
         const keywords = Array.from(
           new Set([...project.languages, ...project.technologies])
@@ -131,6 +137,8 @@ export function generateStructuredData() {
         const crateUrls = (project.crates ?? []).map(
           (crate) => `https://crates.io/crates/${crate}`
         )
+        const meta = (graphSnapshot.projects as unknown as Record<string, { stars: number; pushedAt: string | null; releasesTotal: number; releases: { tag: string; name: string; publishedAt: string | null; url: string | null; track: string; description: string | null }[] }>)[repoIdForUrl(project.repoUrl)] ?? null
+        const primary = meta?.releases?.[0] ?? null
 
         return {
           '@type': 'SoftwareSourceCode',
@@ -144,6 +152,18 @@ export function generateStructuredData() {
             ? { programmingLanguage: project.languages }
             : {}),
           ...(keywords.length > 0 ? { keywords } : {}),
+          ...(meta && meta.stars > 0
+            ? {
+                interactionStatistic: {
+                  '@type': 'InteractionCounter',
+                  interactionType: 'https://schema.org/WatchAction',
+                  userInteractionCount: meta.stars,
+                },
+              }
+            : {}),
+          ...(meta?.pushedAt ? { dateModified: meta.pushedAt } : {}),
+          ...(primary?.tag ? { softwareVersion: primary.tag } : {}),
+          ...(primary?.url ? { releaseNotes: primary.url } : {}),
           author: { '@id': authorId },
           maintainer: { '@id': authorId },
           isPartOf: { '@id': websiteId },

@@ -117,6 +117,12 @@
   font-style: italic;
 }
 
+.project-graph-meta {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--color-white-faint);
+}
+
 @media (max-width: 768px) {
   .project-grid {
     grid-template-columns: 1fr;

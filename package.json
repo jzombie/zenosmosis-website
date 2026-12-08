@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && node build.mjs",
+    "build": "node scripts/fetch-graph.mjs && tsc -b && node build.mjs",
     "generate:llms": "node scripts/generate-llms.mjs",
     "lint": "eslint .",
     "preview": "vite preview"

@@ -14,18 +14,20 @@
     <script type="module" src="/src/main.tsx"></script>
   </body>
 
-  <!-- Google tag (gtag.js) -->
-  <script
-    async
-    src="https://www.googletagmanager.com/gtag/js?id=G-CDPF8F9L9C"
-  ></script>
+  <!-- Google tag (gtag.js): production only, never fires on local previews -->
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag("js", new Date());
+    if (window.location.hostname === "zenosmosis.com") {
+      var gtagScript = document.createElement("script");
+      gtagScript.async = true;
+      gtagScript.src = "https://www.googletagmanager.com/gtag/js?id=G-CDPF8F9L9C";
+      document.head.appendChild(gtagScript);
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
 
-    gtag("config", "G-CDPF8F9L9C");
+      gtag("config", "G-CDPF8F9L9C");
+    }
   </script>
 </html>

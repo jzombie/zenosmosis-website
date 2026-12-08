@@ -2,7 +2,7 @@
 
 > Open-source infrastructure, terminals, storage, and ML pipelines — reusable pieces of one cohesive system, built in the open. Built for systems engineers and curious builders.
 
-zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://zenosmosis.com, with long-form notes at https://blog.zenosmosis.com. This is the complete version of https://zenosmosis.com/llms.txt, generated at build time from the site’s own data (src/projects.ts, src/config/appConfig.ts) — the same sources behind the homepage and its JSON-LD graph — spliced with portfolio-graph.json schema v7, generated 2026-11-16T04:42:03.173620424Z.
+zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://zenosmosis.com, with long-form notes at https://blog.zenosmosis.com. This is the complete version of https://zenosmosis.com/llms.txt, generated at build time from the site’s own data (src/projects.ts, src/config/appConfig.ts) — the same sources behind the homepage and its JSON-LD graph — spliced with portfolio-graph.json schema v12, generated 2026-12-08T20:14:36.448874891Z.
 
 ## Main
 
@@ -16,6 +16,8 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - languages: Rust
   - stack: WASM, WebSocket, Real-time Networking
   - crate: https://crates.io/crates/muxio
+  - stars: 37
+  - updated: 2026-12-07T10:53:23Z
   - topics: rpc-framework, wasm-rpc, websocket-client, websocket-server
   - license: Apache-2.0
   - layer: foundation
@@ -25,6 +27,10 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - languages: Rust
   - stack: MCP, SSH, Remote Execution
   - crate: https://crates.io/crates/oxdock
+  - stars: 1
+  - updated: 2026-12-08T19:59:28Z
+  - release: v0.49.0-alpha (2026-12-01T19:47:43Z) https://github.com/jzombie/rust-oxdock/releases/tag/v0.49.0-alpha
+    ## [0.49.0-alpha] - 2026-12-01 ### Added - Key-path projections on `$ALIAS::NAME` reads (#328): `$LIB::MAP.key`, `$LIB::LIST.0`, and chained paths work everywhere bare key paths do (LET values, call args, math, `FOR ... IN` sources, and `{{ }}` templates including placeholder call args). Reads traverse the resolved `CONST` through the shared descend/traverse owners, so static and runtime agree on missing keys with exact diagnostics; projections stay frozen like the copy-first path. Dangling dots fail closed at parse time naming the valid prefix, and malformed template tails fail in the static gate. A file's own named `TYPE` serves its own top-level `CONST` through the defining unit's tables, and nested qualified refs inside template call-arg map/list literals resolve through the `CONST` store on both sides (map entries split on a single `:` so `::` values stay whole). ### Fixed - File-own named types failed as unknown in the defining file: import-site collection seeded module lets under `entry` instead of the owning unit (#328 follow-up). Unit attribution now uses the owning file key, so `TYPE LIMITS` + `CONST $C: LIMITS` in one lib validates and runs. - Nested `$ALIAS::NAME.key` i…
   - topics: build-tools, containerless-build, dockerfile-syntax, dsl, mcp-server, process-orchestration, rust-macro
   - license: Apache-2.0
   - layer: middleware
@@ -34,20 +40,25 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - languages: Rust
   - stack: HTTP, Caching, Middleware
   - crate: https://crates.io/crates/reqwest-drive
+  - stars: 2
+  - updated: 2026-12-07T02:25:34Z
   - topics: cache-storage, caching-library, http-cache, reqwest-middleware, rust-http, rust-reqwest, storage-container
   - license: Apache-2.0
   - layer: middleware
-  - connects to: [rust-cache-manager](https://github.com/jzombie/rust-cache-manager) (manifest), [rust-simd-r-drive](https://github.com/jzombie/rust-simd-r-drive) (manifest)
-  - used by: [jzombie](https://github.com/jzombie/jzombie) (docs), [jzombie-graph](https://github.com/jzombie/jzombie-graph) (manifest), [rust-sec-fetcher](https://github.com/jzombie/rust-sec-fetcher) (manifest), [rust-triplets](https://github.com/jzombie/rust-triplets) (manifest)
+  - connects to: [reqwest-middleware](https://github.com/jzombie/reqwest-middleware) (manifest), [rust-cache-manager](https://github.com/jzombie/rust-cache-manager) (manifest), [rust-simd-r-drive](https://github.com/jzombie/rust-simd-r-drive) (manifest)
+  - used by: [jzombie](https://github.com/jzombie/jzombie) (docs), [jzombie-graph](https://github.com/jzombie/jzombie-graph) (manifest), [reqwest-middleware](https://github.com/jzombie/reqwest-middleware) (docs), [rust-sec-fetcher](https://github.com/jzombie/rust-sec-fetcher) (manifest), [rust-triplets](https://github.com/jzombie/rust-triplets) (manifest)
 - [Mosquitto Cloudflare Tunnel](https://github.com/jzombie/docker-mqtt-mosquitto-cloudflare-tunnel): Dockerized Mosquitto broker pre-wired with Cloudflare Tunnel, ACLs, and optional message encryption for remote-first MQTT.
   - stack: Docker, MQTT, Message Brokering
+  - stars: 31
+  - updated: 2026-11-01T01:12:27Z
   - docs: https://docs.docker-mqtt-mosquitto-cloudflare-tunnel.zenosmosis.com/
   - topics: cloudflared, docker, docker-compose, mosquitto-mqtt-broker, mqtt-broker
   - layer: isolated
   - connects to: [deepwiki-to-mdbook](https://github.com/jzombie/deepwiki-to-mdbook) (workflow)
-  - used by: [jzombie](https://github.com/jzombie/jzombie) (docs)
 - [sshfs-mac-docker](https://github.com/jzombie/sshfs-mac-docker): Containerized SSHFS + Samba bridge that mounts remote filesystems on macOS without macFUSE hacks.
   - stack: Docker, Linux, macOS, Samba
+  - stars: 9
+  - updated: 2026-11-12T14:36:08Z
   - docs: https://docs.sshfs-mac-docker.zenosmosis.com/
   - topics: docker, macos, sshfs-mounting
   - layer: isolated
@@ -60,6 +71,8 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - languages: Rust
   - stack: PTY, SSH, TUI
   - crate: https://crates.io/crates/term-wm
+  - stars: 7
+  - updated: 2026-12-08T16:39:48Z
   - topics: gui, spatial-desktop, ssh, terminal-ui, window-managers, workspace
   - license: Apache-2.0
   - layer: middleware+application
@@ -69,6 +82,8 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - languages: Rust
   - stack: QEMU, Windows 11, OpenSSH
   - crate: https://crates.io/crates/windows-headless
+  - stars: 1
+  - updated: 2026-12-06T04:23:16Z
   - topics: command-line-utilities, headless, provisioning, ssh, unattended-installation, virtualization, windows-11, windows-headless
   - license: Apache-2.0
   - layer: application
@@ -77,6 +92,14 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
 - [lab-qemu-portable](https://github.com/jzombie/lab-qemu-portable): Portable zero-install builds of QEMU and wimlib for Windows, Linux, and macOS, plus a mirrored virtio-win driver pack.
   - languages: Shell, Python, YAML
   - stack: QEMU, KVM, HVF, wimlib
+  - stars: 5
+  - updated: 2026-12-07T07:56:30Z
+  - release (qemu): qemu-v11.1.4 (2026-12-07T07:56:31Z) https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.1.4
+    Portable zero-install QEMU 11.1.4 (native targets). - Native: host-arch emulator only (x86_64 on Intel, aarch64 on ARM) + qemu-img + SeaBIOS/EDK2 firmware. No arch mixing. - Both (`targets=both`): x86_64 + aarch64 emulators on every host (run foreign-arch guests via software emulation). - Full (`targets=all`): all softmmu emulators (FreeBSD/other arches). - Accel: KVM (Linux) / HVF (macOS) / WHPX (Windows) + TCG fallback. Headless via `-display none -nographic`. - Layout: extract and run: Linux/macOS `./qemu-portable/bin/qemu-system-<arch> --version` (x86_64 on Intel, aarch64 on ARM); Windows `qemu-system-x86_64.exe` (x64) or `qemu-system-aarch64.exe` (ARM64) from the extracted folder root (exes sit at the top level, no `bin/`). No installer/admin needed. - Linux built on a digest-pinned container (glibc 2.35 floor; see BUILD-INFO-*.txt for the exact image digest and toolchain); macOS adhoc-signed for local HVF (`xattr -d com.apple.quarantine` may be needed after download); Windows is SDL-only (no GTK assets), exes + DLLs at the zip root. - Each archive is accompanied by a `BUILD-INFO-<platform>.txt` provenance record (commit, runner image, compiler, container digest).
+  - release (drivers): drivers-20261207 (2026-12-07T07:07:31Z) https://github.com/jzombie/lab-qemu-portable/releases/tag/drivers-20261207
+    Verified mirror of the virtio-win driver ISO (`virtio-win.iso` + `virtio-win.iso.sha256` + `SOURCES.txt`) rsynced from fedorapeople `stable-virtio`. For headless Windows installs: attach as a second cdrom alongside the installer ISO and your `Autounattend.xml` drive. Drop-in replacement for fetching from upstream at install time.
+  - release (wimlib): wimlib-v1.14.5-54 (2026-11-30T04:53:26Z) https://github.com/jzombie/lab-qemu-portable/releases/tag/wimlib-v1.14.5-54
+    Add pkgconf to QEMU and wimlib build dependencies (#10) --- Portable zero-install wimlib 1.14.5 (wimlib-imagex + bundled libs). Overlays onto qemu-portable: copy `bin/wimlib-imagex` (Linux/macOS) or `wimlib-imagex.exe` (Windows, extracted folder root with no `bin/`) next to the qemu binaries. Built from pinned source (https://wimlib.net/downloads); no admin/install needed. macOS adhoc-signed (`xattr -cr` may be needed after download). Each archive ships with a `BUILD-INFO-wimlib-<platform>.txt` provenance record.
   - topics: emulation, headless, hvf, kvm, portable, qemu, unattended-installation, virtio-win, virtualization, whpx, wimlib, windows
   - layer: isolated
   - connects to: [windows-headless](https://github.com/jzombie/windows-headless) (docs)
@@ -88,6 +111,8 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - languages: Rust
   - stack: SIMD, Storage Engine
   - crate: https://crates.io/crates/simd-r-drive
+  - stars: 13
+  - updated: 2026-12-07T10:13:09Z
   - topics: append-only, binary-storage, key-value-store, mmap, simd-optimized, storage-backend, storage-container, storage-engine, zero-copy
   - license: Apache-2.0
   - layer: middleware+application
@@ -97,6 +122,8 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - languages: Rust, SQL
   - stack: Apache Arrow, sqllogictest
   - crate: https://crates.io/crates/llkv
+  - stars: 8
+  - updated: 2026-03-02T11:45:35Z
   - docs: https://docs.llkv.zenosmosis.com/
   - topics: apache-arrow, database-systems, embedded-sql-database, rust, sqllogictest
   - license: Apache-2.0
@@ -109,6 +136,7 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
 - [SQLite sqllogictest Corpus](https://github.com/jzombie/sqlite-sqllogictest-corpus): Docker helper that snapshots the official sqllogictest Fossil repo and extracts the full SQLite regression corpus.
   - languages: SQL
   - stack: Docker, Fossil
+  - updated: 2025-11-09T12:20:26Z
   - docs: https://docs.sqlite-sqllogictest-corpus.zenosmosis.com/overview.html
   - topics: docker, sql, sql-testing, sqllogictest
   - layer: isolated
@@ -116,10 +144,12 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
 - [deepwiki-to-mdbook](https://github.com/jzombie/deepwiki-to-mdbook): Transforms DeepWiki spaces into polished mdBook documentation sites through a repeatable Rust pipeline.
   - languages: Rust, Python
   - stack: Docker
+  - stars: 2
+  - updated: 2026-11-11T01:48:59Z
   - docs: https://docs.deepwiki-to-mdbook.zenosmosis.com/
   - topics: deepwiki, docker, mdbook
   - layer: isolated
-  - used by: [docker-mqtt-mosquitto-cloudflare-tunnel](https://github.com/jzombie/docker-mqtt-mosquitto-cloudflare-tunnel) (workflow), [jzombie](https://github.com/jzombie/jzombie) (docs), [rust-llkv](https://github.com/jzombie/rust-llkv) (workflow), [rust-muxio](https://github.com/jzombie/rust-muxio) (workflow), [rust-sec-fetcher](https://github.com/jzombie/rust-sec-fetcher) (workflow), [rust-simd-r-drive](https://github.com/jzombie/rust-simd-r-drive) (workflow), [sqlite-sqllogictest-corpus](https://github.com/jzombie/sqlite-sqllogictest-corpus) (workflow), [sshfs-mac-docker](https://github.com/jzombie/sshfs-mac-docker) (workflow)
+  - used by: [docker-mqtt-mosquitto-cloudflare-tunnel](https://github.com/jzombie/docker-mqtt-mosquitto-cloudflare-tunnel) (workflow), [rust-llkv](https://github.com/jzombie/rust-llkv) (workflow), [rust-muxio](https://github.com/jzombie/rust-muxio) (workflow), [rust-sec-fetcher](https://github.com/jzombie/rust-sec-fetcher) (workflow), [rust-simd-r-drive](https://github.com/jzombie/rust-simd-r-drive) (workflow), [sqlite-sqllogictest-corpus](https://github.com/jzombie/sqlite-sqllogictest-corpus) (workflow), [sshfs-mac-docker](https://github.com/jzombie/sshfs-mac-docker) (workflow)
 
 ## AI & ML
 
@@ -127,6 +157,7 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - languages: Rust
   - stack: SQLite, Hyperparameter Tuning
   - crate: https://crates.io/crates/argtuner
+  - updated: 2026-11-30T03:39:01Z
   - topics: black-box-optimization, cli, hyperparameter-optimization, particle-swarm-optimization, rust, successive-halving, tui
   - license: Apache-2.0
   - layer: application
@@ -136,6 +167,8 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - languages: Rust
   - stack: Hugging Face, BM25, Embeddings
   - crate: https://crates.io/crates/triplets
+  - stars: 1
+  - updated: 2026-12-07T08:44:23Z
   - topics: algorithms, artificial-intelligence, bm25, dataset-sampling, science, text-processing, train-test-split, training-data, triplet-mining
   - license: Apache-2.0
   - layer: middleware
@@ -147,6 +180,8 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
 - [SEC Fetcher](https://github.com/jzombie/rust-sec-fetcher): Research-grade Rust tooling experimenting with efficient retrieval pipelines for SEC filings data.
   - languages: Rust, Python
   - crate: https://crates.io/crates/sec-fetcher
+  - stars: 1
+  - updated: 2026-12-03T02:34:14Z
   - topics: api-bindings, edgar-api, filings, finance, sec, stocks
   - layer: application
   - connects to: [deepwiki-to-mdbook](https://github.com/jzombie/deepwiki-to-mdbook) (workflow), [rust-reqwest-drive](https://github.com/jzombie/rust-reqwest-drive) (manifest), [rust-simd-r-drive](https://github.com/jzombie/rust-simd-r-drive) (manifest)
@@ -157,18 +192,24 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
 - [jzombie](https://github.com/jzombie/jzombie): No description.
   - language: Go Template
   - layer: isolated
-  - connects to: [deepwiki-to-mdbook](https://github.com/jzombie/deepwiki-to-mdbook) (docs), [docker-mqtt-mosquitto-cloudflare-tunnel](https://github.com/jzombie/docker-mqtt-mosquitto-cloudflare-tunnel) (docs), [jzombie-graph](https://github.com/jzombie/jzombie-graph) (docs), [lab-qemu-portable](https://github.com/jzombie/lab-qemu-portable) (docs), [rust-argtuner](https://github.com/jzombie/rust-argtuner) (docs), [rust-cache-manager](https://github.com/jzombie/rust-cache-manager) (docs), [rust-line-ending](https://github.com/jzombie/rust-line-ending) (docs), [rust-llkv](https://github.com/jzombie/rust-llkv) (docs), [rust-muxio](https://github.com/jzombie/rust-muxio) (docs), [rust-oxdock](https://github.com/jzombie/rust-oxdock) (workflow), [rust-oxdock](https://github.com/jzombie/rust-oxdock) (docs), [rust-reqwest-drive](https://github.com/jzombie/rust-reqwest-drive) (docs), [rust-sec-fetcher](https://github.com/jzombie/rust-sec-fetcher) (docs), [rust-simd-r-drive](https://github.com/jzombie/rust-simd-r-drive) (docs), [rust-triplets](https://github.com/jzombie/rust-triplets) (docs), [sshfs-mac-docker](https://github.com/jzombie/sshfs-mac-docker) (docs), [term-wm](https://github.com/jzombie/term-wm) (docs), [term-wm-vt100](https://github.com/jzombie/term-wm-vt100) (docs), [windows-headless](https://github.com/jzombie/windows-headless) (docs), [zenosmosis-blog](https://github.com/jzombie/zenosmosis-blog) (docs), [zenosmosis-website](https://github.com/jzombie/zenosmosis-website) (docs)
+  - connects to: [jzombie-graph](https://github.com/jzombie/jzombie-graph) (docs), [lab-qemu-portable](https://github.com/jzombie/lab-qemu-portable) (docs), [reqwest-middleware](https://github.com/jzombie/reqwest-middleware) (docs), [rust-argtuner](https://github.com/jzombie/rust-argtuner) (docs), [rust-cache-manager](https://github.com/jzombie/rust-cache-manager) (docs), [rust-line-ending](https://github.com/jzombie/rust-line-ending) (docs), [rust-llkv](https://github.com/jzombie/rust-llkv) (docs), [rust-muxio](https://github.com/jzombie/rust-muxio) (docs), [rust-oxdock](https://github.com/jzombie/rust-oxdock) (workflow), [rust-oxdock](https://github.com/jzombie/rust-oxdock) (docs), [rust-reqwest-drive](https://github.com/jzombie/rust-reqwest-drive) (docs), [rust-sec-fetcher](https://github.com/jzombie/rust-sec-fetcher) (docs), [rust-simd-r-drive](https://github.com/jzombie/rust-simd-r-drive) (docs), [rust-triplets](https://github.com/jzombie/rust-triplets) (docs), [sshfs-mac-docker](https://github.com/jzombie/sshfs-mac-docker) (docs), [term-wm](https://github.com/jzombie/term-wm) (docs), [term-wm-vt100](https://github.com/jzombie/term-wm-vt100) (docs), [windows-headless](https://github.com/jzombie/windows-headless) (docs), [zenosmosis-blog](https://github.com/jzombie/zenosmosis-blog) (docs), [zenosmosis-website](https://github.com/jzombie/zenosmosis-website) (docs)
 - [jzombie-graph](https://github.com/jzombie/jzombie-graph): Nightly map of my GitHub portfolio: real dependency edges plus a self-normalized Developer Focus gauge ranking where attention is going.
   - language: Rust
   - topics: automation, command-line, data-visualization, dependency-graph, developer-tools, github-actions, github-api, graphql, portfolio, productivity, rust, svg
   - license: Apache-2.0
   - layer: application
-  - connects to: [rust-oxdock](https://github.com/jzombie/rust-oxdock) (manifest), [rust-oxdock](https://github.com/jzombie/rust-oxdock) (workflow), [rust-oxdock](https://github.com/jzombie/rust-oxdock) (docs), [rust-reqwest-drive](https://github.com/jzombie/rust-reqwest-drive) (manifest)
+  - connects to: [reqwest-middleware](https://github.com/jzombie/reqwest-middleware) (manifest), [rust-oxdock](https://github.com/jzombie/rust-oxdock) (manifest), [rust-oxdock](https://github.com/jzombie/rust-oxdock) (workflow), [rust-oxdock](https://github.com/jzombie/rust-oxdock) (docs), [rust-reqwest-drive](https://github.com/jzombie/rust-reqwest-drive) (manifest)
   - used by: [jzombie](https://github.com/jzombie/jzombie) (docs)
 - [live-assets](https://github.com/jzombie/live-assets): No description.
   - layer: isolated
   - connects to: [term-wm](https://github.com/jzombie/term-wm) (docs)
   - used by: [term-wm](https://github.com/jzombie/term-wm) (docs)
+- [reqwest-middleware](https://github.com/jzombie/reqwest-middleware): Wrapper around reqwest to allow for client middleware chains.
+  - language: Rust
+  - license: Apache-2.0
+  - layer: foundation
+  - connects to: [rust-reqwest-drive](https://github.com/jzombie/rust-reqwest-drive) (docs)
+  - used by: [jzombie](https://github.com/jzombie/jzombie) (docs), [jzombie-graph](https://github.com/jzombie/jzombie-graph) (manifest), [rust-reqwest-drive](https://github.com/jzombie/rust-reqwest-drive) (manifest)
 - [rust-cache-manager](https://github.com/jzombie/rust-cache-manager): Managed caches, with optional eviction, for Rust project artifacts.
   - language: Rust
   - homepage: https://crates.io/crates/cache-manager
@@ -192,7 +233,7 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
 - [rust-line-ending](https://github.com/jzombie/rust-line-ending): A Rust crate to detect, normalize, and convert line endings across platforms. Ensures consistent handling of LF, CRLF, and CR line endings in text processing.
   - language: Rust
   - homepage: https://crates.io/crates/line-ending
-  - topics: line-ending-conversion, line-ending-normalization, line-endings, rust
+  - topics: line-ending-conversion, line-ending-normalization, line-endings, no-std, rust, text-processing, zero-dependency
   - license: Apache-2.0
   - layer: foundation
   - used by: [jzombie](https://github.com/jzombie/jzombie) (docs), [rust-argtuner](https://github.com/jzombie/rust-argtuner) (manifest), [rust-oxdock](https://github.com/jzombie/rust-oxdock) (manifest), [rust-string-auto-indent](https://github.com/jzombie/rust-string-auto-indent) (manifest), [rust-triplets](https://github.com/jzombie/rust-triplets) (manifest), [term-wm](https://github.com/jzombie/term-wm) (manifest)

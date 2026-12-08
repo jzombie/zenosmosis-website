@@ -2,12 +2,19 @@ import { build } from 'vite';
 import { readFileSync, writeFileSync, existsSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
+import { fetchGraphSnapshot } from './scripts/fetch-graph.mjs';
 import { generateLlms } from './scripts/generate-llms.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
 async function buildProduction() {
-  console.log('Step 0: Generating llms.txt / llms-full.txt (internal data + portfolio graph)...');
+  console.log('Step 0: Fetching portfolio graph snapshot...');
+
+  // Trim portfolio-graph.json to src/data/graphSnapshot.ts so SSR HTML,
+  // JSON-LD, and llms-full.txt all share the same nightly freshness.
+  await fetchGraphSnapshot();
+
+  console.log('Step 0b: Generating llms.txt / llms-full.txt (internal data + portfolio graph)...');
 
   // Regenerate the machine-readable index from src/projects.ts + appConfig.ts,
   // spliced with portfolio-graph.json, before the client build, so Vite copies

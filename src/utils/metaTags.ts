@@ -1,6 +1,7 @@
 import { appConfig } from '../config/appConfig'
 import { generateStructuredData } from './structuredData'
 import { getCanonicalUrl, toAbsoluteUrl } from './urlHelpers'
+import { graphSnapshot } from '../data/graphSnapshot'
 import logoPath from '../assets/zenOSmosis-logo.svg'
 
 /**
@@ -14,6 +15,9 @@ export function buildMetaTags(): string {
   const logoUrl = toAbsoluteUrl(logoPath)
   const structuredData = JSON.stringify(generateStructuredData(), null, 2)
   const indent = '    '
+  const updatedTag = graphSnapshot.generatedAt
+    ? `${indent}<meta property="og:updated_time" content="${graphSnapshot.generatedAt}" />`
+    : ''
 
   return [
     `${indent}<link rel="canonical" href="${canonicalUrl}" />`,
@@ -40,6 +44,7 @@ export function buildMetaTags(): string {
     `${indent}<meta property="twitter:description" content="${site.description}" />`,
     `${indent}<meta property="twitter:image" content="${socialImageUrl}" />`,
     `${indent}<meta property="twitter:image:alt" content="${site.socialImageAlt}" />`,
+    ...(updatedTag ? [updatedTag] : []),
     `${indent}<script type="application/ld+json">`,
     `${structuredData}`,
     `${indent}</script>`,
