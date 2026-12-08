@@ -111,8 +111,9 @@ export function trackForTag(tag: string): string {
 }
 
 /**
- * Strip characters forbidden by XML 1.0 §2.2 (C0 controls except tab/LF/CR,
- * C1 controls, UTF-16 surrogate halves, noncharacters). Idempotent.
+ * Strip characters forbidden by XML 1.0 §2.2: C0 controls except tab/LF/CR,
+ * UTF-16 surrogate halves, and noncharacters (0xFFFE/0xFFFF). Idempotent.
+ * Note: 0x7F–0x9F are legal per §2.2 (#x20–#xD7FF) and are retained.
  */
 export function sanitizeText(s: string | null | undefined): string {
   const str = String(s ?? '');
