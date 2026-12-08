@@ -14,6 +14,9 @@ export interface GraphProjectMeta {
   pushedAt: string | null;
   releasesTotal: number;
   releases: GraphReleaseMeta[];
+  description: string | null;
+  /** Hottest-first display languages (top breakdown bytes, max 3). */
+  languages: string[];
 }
 
 /**

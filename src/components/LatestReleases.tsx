@@ -1,13 +1,15 @@
 import { projects } from '../projects';
 import { LinkOut } from './LinkOut';
 import { githubPersonalUrl } from '../config/appConfig';
-import { graphProjects, formatShortDate, markdownExcerpt, markdownToPlainText, type GraphReleaseMeta } from '../utils/graphMeta';
+import { graphProjects, repoIdForUrl, formatShortDate, markdownExcerpt, markdownToPlainText, type GraphReleaseMeta } from '../utils/graphMeta';
 import './LatestReleases.css';
 
 const MAX_GROUPS = 8;
 
+const projectsByRepoId = new Map(projects.map((p) => [repoIdForUrl(p.repoUrl), p]));
+
 function displayName(repoId: string): string {
-  const match = projects.find((p) => p.repoUrl === `https://github.com/${repoId}`);
+  const match = projectsByRepoId.get(repoId);
   return match?.name ?? repoId.replace(/^[^/]+\//, '');
 }
 
@@ -16,6 +18,12 @@ export function LatestReleases() {
   const groups = Object.entries(graphProjects)
     .map(([repoId, meta]) => ({
       repoId,
+      // Graph description is authoritative (live repo-about); fall back to
+      // the curated hub copy so each release group carries a project line.
+      description:
+        typeof meta.description === 'string' && meta.description.trim()
+          ? meta.description.trim()
+          : projectsByRepoId.get(repoId)?.description ?? null,
       releases: meta.releases.filter(
         (r): r is GraphReleaseMeta & { publishedAt: string } =>
           typeof r.publishedAt === 'string',
@@ -48,6 +56,9 @@ export function LatestReleases() {
             >
               {displayName(group.repoId)}
             </LinkOut>
+            {group.description && (
+              <p className="release-project-description">{group.description}</p>
+            )}
             <ul className="release-tracks">
               {group.releases.map((release) => {
                 const date = formatShortDate(release.publishedAt);

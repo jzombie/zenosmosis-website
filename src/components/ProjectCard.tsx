@@ -7,8 +7,11 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project }: ProjectCardProps) {
-  const stack = Array.from(new Set([...project.languages, ...project.technologies]));
   const meta = graphMetaForRepo(project.repoUrl);
+  // Graph languages are authoritative (breakdown bytes, hottest first,
+  // max 3); fall back to the curated list when the graph has nothing.
+  const tinyLanguages =
+    meta && meta.languages.length > 0 ? meta.languages : project.languages;
   const updated = formatShortDate(meta?.pushedAt ?? null);
   const releases = meta?.releases ?? [];
   // Multi-product repos (e.g. lab-qemu-portable ships qemu + drivers +
@@ -29,8 +32,8 @@ export function ProjectCard({ project }: ProjectCardProps) {
       <div className="project-card-body">
         <h3 className="project-name">{project.name}</h3>
         <p className="project-description">{project.description}</p>
-        {stack.length > 0 && (
-          <p className="project-technologies">{stack.join(', ')}</p>
+        {project.technologies.length > 0 && (
+          <p className="project-technologies">{project.technologies.join(', ')}</p>
         )}
         {meta && (
           <p className="project-graph-meta">
@@ -38,6 +41,9 @@ export function ProjectCard({ project }: ProjectCardProps) {
             {updated && <span> · Updated {updated}</span>}
             {releaseLabel && <span> · {releaseLabel}</span>}
           </p>
+        )}
+        {tinyLanguages.length > 0 && (
+          <p className="project-languages">{tinyLanguages.join(' · ')}</p>
         )}
       </div>
     </LinkOut>
