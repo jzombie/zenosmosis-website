@@ -1,7 +1,6 @@
-import { graphSnapshot } from '../data/graphSnapshot';
 import { projects } from '../projects';
 import { LinkOut } from './LinkOut';
-import { formatShortDate } from '../utils/graphMeta';
+import { graphProjects, formatShortDate, truncateText, type GraphReleaseMeta } from '../utils/graphMeta';
 import './LatestReleases.css';
 
 const MAX_GROUPS = 8;
@@ -12,11 +11,11 @@ function displayName(repoId: string): string {
 }
 
 export function LatestReleases() {
-  const groups = Object.entries(graphSnapshot.projects)
+  const groups = Object.entries(graphProjects)
     .map(([repoId, meta]) => ({
       repoId,
-      releases: (meta.releases ?? []).filter(
-        (r): r is (typeof meta.releases)[number] & { publishedAt: string } =>
+      releases: meta.releases.filter(
+        (r): r is GraphReleaseMeta & { publishedAt: string } =>
           typeof r.publishedAt === 'string',
       ),
     }))
@@ -50,13 +49,24 @@ export function LatestReleases() {
                   release.track && !release.tag.startsWith(release.track)
                     ? `${release.track}: ${release.tag}`
                     : release.tag;
+                const description =
+                  typeof release.description === 'string' && release.description.trim()
+                    ? release.description.trim()
+                    : null;
                 const body = (
                   <>
-                    <span className="release-bracket" aria-hidden="true">
-                      └─
+                    <span className="release-track-row">
+                      <span className="release-bracket" aria-hidden="true">
+                        └─
+                      </span>
+                      <span className="release-tag">{label}</span>
+                      {date && <span className="release-date">{date}</span>}
                     </span>
-                    <span className="release-tag">{label}</span>
-                    {date && <span className="release-date">{date}</span>}
+                    {description && (
+                      <span className="release-description" title={description}>
+                        {truncateText(description)}
+                      </span>
+                    )}
                   </>
                 );
                 return (

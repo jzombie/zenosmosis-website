@@ -33,6 +33,7 @@ import { dirname, join, resolve } from 'path';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
 const GRAPH_URL =
+  process.env.GRAPH_URL ??
   'https://raw.githubusercontent.com/jzombie/jzombie-graph/refs/heads/main/data/portfolio-graph.json';
 
 const LLMS_PATH = join(ROOT, 'public', 'llms.txt');
@@ -352,6 +353,19 @@ export async function generateLlms() {
           const where = latest.url ? ` ${latest.url}` : '';
           const track = latest.track ? ` (${latest.track})` : '';
           full.push(`  - ${labels.release}${track}: ${latest.tag_name}${when}${where}`);
+          const rawDesc =
+            typeof latest.description === 'string' && latest.description.trim()
+              ? latest.description.trim()
+              : typeof latest.body === 'string' && latest.body.trim()
+                ? latest.body.trim()
+                : '';
+          if (rawDesc) {
+            // Single-line continuation so the file stays one-fact-per-line;
+            // llms-full is the complete variant, so allow generous length.
+            const flat = rawDesc.replace(/\s+/g, ' ').trim();
+            const capped = flat.length > 1200 ? `${flat.slice(0, 1200).trimEnd()}…` : flat;
+            full.push(`    ${capped}`);
+          }
         }
         if (node.homepage && !node.homepage.includes('crates.io')) {
           full.push(`  - ${labels.docs}: ${node.homepage}`);

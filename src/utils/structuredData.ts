@@ -137,7 +137,7 @@ export function generateStructuredData() {
         const crateUrls = (project.crates ?? []).map(
           (crate) => `https://crates.io/crates/${crate}`
         )
-        const meta = (graphSnapshot.projects as unknown as Record<string, { stars: number; pushedAt: string | null; releasesTotal: number; releases: { tag: string; name: string; publishedAt: string | null; url: string | null; track: string }[] }>)[repoIdForUrl(project.repoUrl)] ?? null
+        const meta = (graphSnapshot.projects as unknown as Record<string, { stars: number; pushedAt: string | null; releasesTotal: number; releases: { tag: string; name: string; publishedAt: string | null; url: string | null; track: string; description: string | null }[] }>)[repoIdForUrl(project.repoUrl)] ?? null
         const primary = meta?.releases?.[0] ?? null
 
         return {

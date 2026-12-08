@@ -18,6 +18,7 @@ import { dirname, join, resolve } from 'path';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
 const GRAPH_URL =
+  process.env.GRAPH_URL ??
   'https://raw.githubusercontent.com/jzombie/jzombie-graph/refs/heads/main/data/portfolio-graph.json';
 const OUT_PATH = join(ROOT, 'src', 'data', 'graphSnapshot.ts');
 
@@ -50,12 +51,19 @@ function trackForTag(tag) {
 }
 
 function trimRelease(r) {
+  const description =
+    typeof r.description === 'string' && r.description.trim()
+      ? r.description.trim()
+      : typeof r.body === 'string' && r.body.trim()
+        ? r.body.trim()
+        : null;
   return {
     tag: r.tag_name,
     name: typeof r.name === 'string' ? r.name : r.tag_name,
     publishedAt: typeof r.published_at === 'string' ? r.published_at : null,
     url: typeof r.url === 'string' ? r.url : null,
     track: trackForTag(r.tag_name),
+    description,
   };
 }
 

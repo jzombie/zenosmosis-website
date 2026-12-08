@@ -2,7 +2,7 @@
 
 > Open-source infrastructure, terminals, storage, and ML pipelines — reusable pieces of one cohesive system, built in the open. Built for systems engineers and curious builders.
 
-zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://zenosmosis.com, with long-form notes at https://blog.zenosmosis.com. This is the complete version of https://zenosmosis.com/llms.txt, generated at build time from the site’s own data (src/projects.ts, src/config/appConfig.ts) — the same sources behind the homepage and its JSON-LD graph — spliced with portfolio-graph.json schema v12, generated 2026-12-08T18:51:12.966553368Z.
+zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://zenosmosis.com, with long-form notes at https://blog.zenosmosis.com. This is the complete version of https://zenosmosis.com/llms.txt, generated at build time from the site’s own data (src/projects.ts, src/config/appConfig.ts) — the same sources behind the homepage and its JSON-LD graph — spliced with portfolio-graph.json schema v12, generated 2026-12-08T19:47:08.945449863Z.
 
 ## Main
 
@@ -28,7 +28,7 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - stack: MCP, SSH, Remote Execution
   - crate: https://crates.io/crates/oxdock
   - stars: 1
-  - updated: 2026-12-08T17:53:07Z
+  - updated: 2026-12-08T19:18:05Z
   - release: v0.49.0-alpha (2026-12-01T19:47:43Z) https://github.com/jzombie/rust-oxdock/releases/tag/v0.49.0-alpha
   - topics: build-tools, containerless-build, dockerfile-syntax, dsl, mcp-server, process-orchestration, rust-macro
   - license: Apache-2.0
@@ -91,7 +91,7 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
 - [lab-qemu-portable](https://github.com/jzombie/lab-qemu-portable): Portable zero-install builds of QEMU and wimlib for Windows, Linux, and macOS, plus a mirrored virtio-win driver pack.
   - languages: Shell, Python, YAML
   - stack: QEMU, KVM, HVF, wimlib
-  - stars: 4
+  - stars: 5
   - updated: 2026-12-07T07:56:30Z
   - release (qemu): qemu-v11.1.4 (2026-12-07T07:56:31Z) https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.1.4
   - release (drivers): drivers-20261207 (2026-12-07T07:07:31Z) https://github.com/jzombie/lab-qemu-portable/releases/tag/drivers-20261207

@@ -57,8 +57,8 @@
 
 .release-track-link {
   display: flex;
-  align-items: baseline;
-  gap: 0.6rem;
+  flex-direction: column;
+  gap: 0.15rem;
   color: var(--color-white-strong);
   text-decoration: none;
   font-size: 0.85rem;
@@ -70,6 +70,19 @@ a.release-track-link:hover .release-tag {
 
 span.release-track-link {
   cursor: default;
+}
+
+.release-track-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.release-description {
+  margin-left: 1.7rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--color-white-soft);
 }
 
 .release-bracket {
