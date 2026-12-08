@@ -1,5 +1,6 @@
 import { projects } from '../projects';
 import { LinkOut } from './LinkOut';
+import { githubPersonalUrl } from '../config/appConfig';
 import { graphProjects, formatShortDate, markdownExcerpt, markdownToPlainText, type GraphReleaseMeta } from '../utils/graphMeta';
 import './LatestReleases.css';
 
@@ -11,6 +12,7 @@ function displayName(repoId: string): string {
 }
 
 export function LatestReleases() {
+  const repositoriesUrl = `${githubPersonalUrl}?tab=repositories`;
   const groups = Object.entries(graphProjects)
     .map(([repoId, meta]) => ({
       repoId,
@@ -28,8 +30,14 @@ export function LatestReleases() {
   if (groups.length === 0) return null;
 
   return (
-    <section className="releases-section" aria-label="Latest releases">
+    <section id="latest-releases" className="releases-section" aria-label="Latest releases">
       <h2 className="releases-title">Latest releases</h2>
+      <p className="releases-subtitle">
+        <em>
+          Many projects don&apos;t carry binary releases, and they can be found
+          via: <LinkOut href={repositoriesUrl} allowReferrer={true}>{repositoriesUrl}</LinkOut>
+        </em>
+      </p>
       <ul className="release-groups">
         {groups.map((group) => (
           <li key={group.repoId} className="release-group">
