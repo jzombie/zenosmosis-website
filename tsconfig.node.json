@@ -22,5 +22,13 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true
   },
-  "include": ["vite.config.ts"]
+  "include": [
+    "vite.config.ts",
+    "build.ts",
+    "scripts/**/*.ts",
+    "src/projects.ts",
+    "src/types/Project.ts",
+    "src/config/appConfig.ts",
+    "src/data/graphSnapshot.ts"
+  ]
 }

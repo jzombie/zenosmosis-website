@@ -1,0 +1,162 @@
+/**
+ * Fetch portfolio-graph.json at build time and trim it to what the
+ * website actually renders.
+ *
+ * Reads the full graph (jzombie-graph nightly artifact) and writes
+ * src/data/graphSnapshot.ts — a tiny checked-in snapshot that SSR,
+ * JSON-LD, and llms-full.txt all share. The full graph is ~13k lines;
+ * this file stays under ~15 projects.
+ *
+ * Offline safety: keep the last good snapshot for ad-hoc builds, fail
+ * loudly under CI so a degraded artifact can never deploy silently.
+ */
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { join, resolve } from 'node:path';
+import {
+  ROOT,
+  fetchGraph,
+  repoId,
+  trackForTag,
+} from './lib/build-utils.ts';
+import type { PortfolioGraph, PortfolioGraphNode } from './lib/build-utils.ts';
+import { projects } from '../src/projects.ts';
+
+const OUT_PATH = join(ROOT, 'src', 'data', 'graphSnapshot.ts');
+
+interface TrimmedRelease {
+  tag: string;
+  name: string;
+  publishedAt: string | null;
+  url: string | null;
+  track: string;
+  description: string | null;
+}
+
+function trimRelease(r: {
+  tag_name: string;
+  name?: string | null;
+  published_at?: string | null;
+  url?: string | null;
+  description?: string | null;
+  body?: string | null;
+}): TrimmedRelease {
+  const description =
+    typeof r.description === 'string' && r.description.trim()
+      ? r.description.trim()
+      : typeof r.body === 'string' && r.body.trim()
+        ? r.body.trim()
+        : null;
+  return {
+    tag: r.tag_name,
+    name: typeof r.name === 'string' ? r.name : r.tag_name,
+    publishedAt: typeof r.published_at === 'string' ? r.published_at : null,
+    url: typeof r.url === 'string' ? r.url : null,
+    track: trackForTag(r.tag_name),
+    description,
+  };
+}
+
+/**
+ * Latest release per track, most-recent first, capped so the snapshot
+ * stays small. Single-track repos collapse to one entry with track "".
+ */
+function trimReleases(node: PortfolioGraphNode | undefined, maxTracks = 4): TrimmedRelease[] {
+  const releases = Array.isArray(node?.recent_releases) ? node.recent_releases : [];
+  const seen = new Set<string>();
+  const out: TrimmedRelease[] = [];
+  for (const r of releases) {
+    if (!r || typeof r.tag_name !== 'string') continue;
+    const track = trackForTag(r.tag_name);
+    if (seen.has(track)) continue;
+    seen.add(track);
+    out.push(trimRelease(r));
+    if (out.length >= maxTracks) break;
+  }
+  return out;
+}
+
+interface TrimmedProject {
+  stars: number;
+  pushedAt: string | null;
+  releasesTotal: number;
+  releases: TrimmedRelease[];
+}
+
+function trimNode(n: PortfolioGraphNode | undefined): TrimmedProject | null {
+  if (!n) return null;
+  return {
+    stars: typeof n.stars === 'number' ? n.stars : 0,
+    pushedAt: typeof n.pushed_at === 'string' ? n.pushed_at : null,
+    releasesTotal: typeof n.releases_total === 'number' ? n.releases_total : 0,
+    releases: trimReleases(n),
+  };
+}
+
+/**
+ * Trim the portfolio graph to the checked-in snapshot.
+ *
+ * @param graphInput injected single-fetch snapshot (object), live fetch
+ *   (undefined = standalone CLI), or offline fallback (null = upstream
+ *   already failed — never refetch, go straight to the local path).
+ */
+export async function fetchGraphSnapshot(graphInput: PortfolioGraph | null | undefined = undefined) {
+  let graph = graphInput ?? null;
+  if (graph === null && graphInput === undefined) {
+    try {
+      graph = await fetchGraph();
+    } catch (err) {
+      if (process.env.CI) {
+        throw new Error(`portfolio graph fetch failed: ${(err as Error).message}`);
+      }
+      if (existsSync(OUT_PATH)) {
+        console.warn(`[graph] fetch failed (${(err as Error).message}); keeping last snapshot.`);
+        return null;
+      }
+      throw new Error(`portfolio graph fetch failed and no snapshot exists: ${(err as Error).message}`);
+    }
+  }
+  if (graph === null) {
+    if (process.env.CI) {
+      throw new Error('portfolio graph fetch failed and no snapshot input was provided.');
+    }
+    if (existsSync(OUT_PATH)) {
+      console.warn('[graph] no graph input; keeping last snapshot.');
+      return null;
+    }
+    throw new Error('portfolio graph unavailable and no snapshot exists.');
+  }
+
+  const nodes = new Map((graph.nodes ?? []).map((n) => [n.id, n]));
+  // Curated ids come from our own projects.ts — same source the hub renders.
+  const ids = [...new Set(projects.map((p) => repoId(p.repoUrl)))];
+
+  const trimmedProjects: Record<string, TrimmedProject> = {};
+  for (const id of ids) {
+    const trimmed = trimNode(nodes.get(id));
+    if (trimmed) trimmedProjects[id] = trimmed;
+    else console.warn(`[graph] curated project has no graph node: ${id}`);
+  }
+
+  const snapshot = {
+    schemaVersion: graph.schema_version ?? null,
+    generatedAt: graph.generated_at ?? null,
+    projects: trimmedProjects,
+  };
+
+  mkdirSync(join(ROOT, 'src', 'data'), { recursive: true });
+  const body = `// GENERATED by scripts/fetch-graph.ts — do not edit by hand.\n// Trimmed from portfolio-graph.json schema v${snapshot.schemaVersion}, generated ${snapshot.generatedAt}.\nexport const graphSnapshot = ${JSON.stringify(snapshot, null, 2)} as const;\n`;
+  writeFileSync(OUT_PATH, body);
+  console.log(
+    `[graph] wrote src/data/graphSnapshot.ts (${ids.length} curated, schema v${snapshot.schemaVersion}, ${snapshot.generatedAt})`,
+  );
+  return snapshot;
+}
+
+// CLI entry: `node scripts/fetch-graph.ts`. No-op when imported.
+if (resolve(process.argv[1] ?? '') === fileURLToPath(import.meta.url)) {
+  fetchGraphSnapshot().catch((err: unknown) => {
+    console.error(`[graph] ${(err as Error).message}`);
+    process.exit(1);
+  });
+}

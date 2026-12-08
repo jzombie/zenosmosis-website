@@ -30,7 +30,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: '>=22.18.0'
           cache: npm
 
       - uses: jzombie/rust-oxdock@main
@@ -49,7 +49,7 @@ jobs:
           RUN ["git", "config", "user.name", "github-actions[bot]"]
           RUN ["git", "config", "user.email", "github-actions[bot]@users.noreply.github.com"]
           # Stage everything the refresh changed — snapshot, llms.txt,
-          # llms-full.txt — without naming paths.
+          # llms-full.txt, releases.xml/atom/json, sitemap.xml — without naming paths.
           RUN ["git", "add", "-A"]
           RUN ["sh", "-c", "git diff --cached --quiet || git commit -m 'nightly: refresh graph snapshot'"]
           RUN ["git", "push"]
