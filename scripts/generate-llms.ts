@@ -5,8 +5,7 @@
  * drive the site and the JSON-LD @graph in src/utils/structuredData.ts:
  *   1. src/config/appConfig.ts — site header, URLs, contact
  *   2. src/projects.ts          — curated hub projects, in hub order
- * Loaded by transpiling those files with the project's own TypeScript
- * compiler (no regex parsing, no new dependencies), so formatting changes
+ * Imported directly (native Node type-stripping), so formatting changes
  * in the sources can never break this script.
  *
  * Spliced in at build time per the portfolio graph
@@ -24,93 +23,45 @@
  * llms.txt      — token-lean index. Mirrors the human hub 1:1.
  * llms-full.txt — complete variant. Full per-project detail, grouped by category.
  */
-import { readFileSync, writeFileSync, mkdtempSync, rmSync } from 'fs';
-import { fileURLToPath, pathToFileURL } from 'url';
-import { createRequire } from 'module';
-import { tmpdir } from 'os';
-import { dirname, join, resolve } from 'path';
-
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const ROOT = join(__dirname, '..');
-const GRAPH_URL =
-  process.env.GRAPH_URL ??
-  'https://raw.githubusercontent.com/jzombie/jzombie-graph/refs/heads/main/data/portfolio-graph.json';
+import { writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { join, resolve } from 'node:path';
+import {
+  ROOT,
+  fetchGraph,
+  repoId,
+  trackForTag,
+} from './lib/build-utils.ts';
+import type {
+  PortfolioGraph,
+  PortfolioGraphEdge,
+  PortfolioGraphNode,
+  PortfolioGraphRelease,
+} from './lib/build-utils.ts';
+import { projects } from '../src/projects.ts';
+import { appConfig } from '../src/config/appConfig.ts';
 
 const LLMS_PATH = join(ROOT, 'public', 'llms.txt');
 const FULL_PATH = join(ROOT, 'public', 'llms-full.txt');
 
-/**
- * Load a .ts data module by transpiling it with the project's own
- * TypeScript compiler, then importing the result. Works with native objects —
- * no static parsing, so source formatting is irrelevant.
- */
-async function loadTsModule(relPath) {
-  const require = createRequire(join(ROOT, 'package.json'));
-  const ts = require('typescript');
-  const src = readFileSync(join(ROOT, relPath), 'utf-8');
-  const { outputText, diagnostics } = ts.transpileModule(src, {
-    compilerOptions: {
-      module: ts.ModuleKind.ESNext,
-      target: ts.ScriptTarget.ES2022,
-    },
-    reportDiagnostics: true,
-  });
-  const errors = (diagnostics ?? []).filter(
-    (d) => d.category === ts.DiagnosticCategory.Error,
-  );
-  if (errors.length > 0) {
-    throw new Error(
-      `failed to transpile ${relPath}: ${errors
-        .map((d) => ts.flattenDiagnosticMessageText(d.messageText, ' '))
-        .join('; ')}`,
-    );
-  }
-  const dir = mkdtempSync(join(tmpdir(), 'zenosmosis-llms-'));
-  try {
-    const outPath = join(dir, relPath.replaceAll('/', '_').replace(/\.ts$/, '.mjs'));
-    writeFileSync(outPath, outputText);
-    return await import(pathToFileURL(outPath).href);
-  } finally {
-    rmSync(dir, { recursive: true, force: true });
-  }
-}
-
-async function loadGraph() {
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 20000);
-  try {
-    const res = await fetch(GRAPH_URL, { signal: ctrl.signal });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return await res.json();
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
-const repoId = (url) => url.replace(/^https:\/\/github\.com\//, '');
-const repoUrl = (id) => `https://github.com/${id}`;
-const shortName = (id) => id.replace(/^[^/]+\//, '');
+const repoUrl = (id: string): string => `https://github.com/${id}`;
+const shortName = (id: string): string => id.replace(/^[^/]+\//, '');
 
 /** Comma list of `[name](url) (kind)` for one side of an edge list. */
-function edgeList(edges, pick) {
+function edgeList(edges: PortfolioGraphEdge[], pick: (e: PortfolioGraphEdge) => string): string {
   return edges
     .map((e) => `[${shortName(pick(e))}](${repoUrl(pick(e))}) (${e.kind})`)
     .join(', ');
 }
 
-/** Same track rule as scripts/fetch-graph.mjs — keep them in sync. */
-function trackForTag(tag) {
-  if (typeof tag !== 'string') return '';
-  if (/^v\d/.test(tag)) return '';
-  const m = tag.match(/^(.+?)-v?\d/);
-  return m ? m[1] : '';
-}
-
 /** Latest release per track, most-recent first. */
-function releasesPerTrack(node, maxTracks = 4) {
+function releasesPerTrack(
+  node: PortfolioGraphNode | undefined,
+  maxTracks = 4,
+): Array<PortfolioGraphRelease & { track: string }> {
   const releases = Array.isArray(node?.recent_releases) ? node.recent_releases : [];
-  const seen = new Set();
-  const out = [];
+  const seen = new Set<string>();
+  const out: Array<PortfolioGraphRelease & { track: string }> = [];
   for (const r of releases) {
     if (!r || typeof r.tag_name !== 'string') continue;
     const track = trackForTag(r.tag_name);
@@ -124,11 +75,7 @@ function releasesPerTrack(node, maxTracks = 4) {
 
 
 
-export async function generateLlms() {
-  const [{ projects }, { appConfig }] = await Promise.all([
-    loadTsModule('src/projects.ts'),
-    loadTsModule('src/config/appConfig.ts'),
-  ]);
+export async function generateLlms(graphInput: PortfolioGraph | null | undefined = undefined) {
   if (!Array.isArray(projects) || projects.length === 0) {
     throw new Error('src/projects.ts exported no projects');
   }
@@ -140,9 +87,9 @@ export async function generateLlms() {
   }
 
   // No silent hardcoded fallbacks: fail loudly on missing config.
-  const need = (value, label) => {
+  const need = <T>(value: T, label: string): NonNullable<T> => {
     if (!value) throw new Error(`src/config/appConfig.ts is missing ${label}`);
-    return value;
+    return value as NonNullable<T>;
   };
   const site = {
     name: need(appConfig.site?.name, 'site.name'),
@@ -160,7 +107,7 @@ export async function generateLlms() {
   };
   // All authored copy lives in appConfig.llms — the script renders, never writes, prose.
   const copy = need(appConfig.llms, 'llms copy');
-  const needCopy = (value, label) => {
+  const needCopy = (value: unknown, label: string): string => {
     if (typeof value !== 'string' || value.length === 0)
       throw new Error(`src/config/appConfig.ts is missing llms.${label}`);
     return value;
@@ -176,13 +123,16 @@ export async function generateLlms() {
     rss: needCopy(copy.rssBlurb, 'rssBlurb'),
     atom: needCopy(copy.atomBlurb, 'atomBlurb'),
     json: needCopy(copy.jsonBlurb, 'jsonBlurb'),
+    releasesRss: needCopy(copy.releasesRssBlurb, 'releasesRssBlurb'),
+    releasesAtom: needCopy(copy.releasesAtomBlurb, 'releasesAtomBlurb'),
+    releasesJson: needCopy(copy.releasesJsonBlurb, 'releasesJsonBlurb'),
     full: needCopy(copy.fullBlurb, 'fullBlurb'),
     contact: needCopy(copy.contactBlurb, 'contactBlurb'),
     noDescription: needCopy(copy.noDescription, 'noDescription'),
   };
-  const fmt = (template, vars) =>
+  const fmt = (template: string, vars: Record<string, string>): string =>
     Object.entries(vars).reduce((s, [k, v]) => s.replaceAll(`{${k}}`, v), template);
-  const text = (key) => needCopy(copy[key], key);
+  const text = (key: keyof typeof copy): string => needCopy(copy[key], key);
   const headings = {
     main: text('mainHeading'),
     projects: text('projectsHeading'),
@@ -216,14 +166,18 @@ export async function generateLlms() {
   const postsUrl = `${blogPath.replace(/\/$/, '')}/posts`;
 
   // Graceful degradation locally; fatal under CI so degraded output can't deploy silently.
-  let graph = null;
-  try {
-    graph = await loadGraph();
-  } catch (err) {
-    if (process.env.CI) {
-      throw new Error(`portfolio graph fetch failed: ${err.message}`);
+  // Object = injected single-fetch snapshot; undefined = standalone CLI (fetch
+  // live); null = upstream already failed (never refetch, degrade locally).
+  let graph = graphInput ?? null;
+  if (graph === null && graphInput === undefined) {
+    try {
+      graph = await fetchGraph();
+    } catch (err) {
+      if (process.env.CI) {
+        throw new Error(`portfolio graph fetch failed: ${(err as Error).message}`);
+      }
+      console.warn(`[llms] graph fetch failed (${(err as Error).message}); local data only.`);
     }
-    console.warn(`[llms] graph fetch failed (${err.message}); local data only.`);
   }
 
   const nodes = new Map((graph?.nodes ?? []).map((n) => [n.id, n]));
@@ -247,13 +201,15 @@ export async function generateLlms() {
     .filter((e) => visibleIds.has(e.source) && visibleIds.has(e.target))
     .sort((a, b) => a.source.localeCompare(b.source) || a.target.localeCompare(b.target));
 
-  const outgoing = new Map();
-  const incoming = new Map();
+  const outgoing = new Map<string, PortfolioGraphEdge[]>();
+  const incoming = new Map<string, PortfolioGraphEdge[]>();
   for (const e of edges) {
-    if (!outgoing.has(e.source)) outgoing.set(e.source, []);
-    if (!incoming.has(e.target)) incoming.set(e.target, []);
-    outgoing.get(e.source).push(e);
-    incoming.get(e.target).push(e);
+    const out = outgoing.get(e.source);
+    if (out) out.push(e);
+    else outgoing.set(e.source, [e]);
+    const inc = incoming.get(e.target);
+    if (inc) inc.push(e);
+    else incoming.set(e.target, [e]);
   }
 
   // Derived from the curated data, not hand-enumerated: stays correct
@@ -262,7 +218,7 @@ export async function generateLlms() {
   const scope = categories.join(', ');
 
   // ---------------- llms.txt (token-lean index; mirrors the hub) ----------------
-  const llms = [];
+  const llms: string[] = [];
   llms.push(`# ${site.name}`, '');
   llms.push(`> ${site.description} ${audience}`, '');
   llms.push(
@@ -299,19 +255,22 @@ export async function generateLlms() {
     `- [Activity RSS](${blogPath}/activity.xml): ${blurbs.rss}`,
     `- [Activity Atom](${blogPath}/activity.atom): ${blurbs.atom}`,
     `- [Activity JSON](${blogPath}/activity.json): ${blurbs.json}`,
+    `- [Releases RSS](${baseUrl}/releases.xml): ${blurbs.releasesRss}`,
+    `- [Releases Atom](${baseUrl}/releases.atom): ${blurbs.releasesAtom}`,
+    `- [Releases JSON](${baseUrl}/releases.json): ${blurbs.releasesJson}`,
     `- [Full portfolio content](${baseUrl}/llms-full.txt): ${blurbs.full}`,
     `- [Contact](mailto:${site.contactEmail}): ${blurbs.contact}`,
     '',
   );
 
   // ---------------- llms-full.txt (complete variant) ----------------
-  const full = [];
+  const full: string[] = [];
   full.push(`# ${site.name}`, '');
   full.push(`> ${site.description} ${audience}`, '');
   const graphNote = graph
     ? fmt(templates.graphNote, {
         schemaVersion: String(graph.schema_version),
-        generatedAt: graph.generated_at,
+        generatedAt: String(graph.generated_at ?? ''),
       })
     : templates.graphOffline;
   full.push(
@@ -339,7 +298,7 @@ export async function generateLlms() {
       if (p.languages.length) full.push(`  - ${labels.languages}: ${p.languages.join(', ')}`);
       if (p.technologies.length)
         full.push(`  - ${labels.stack}: ${p.technologies.join(', ')}`);
-      for (const c of p.crates) full.push(`  - ${labels.crate}: https://crates.io/crates/${c}`);
+      for (const c of p.crates ?? []) full.push(`  - ${labels.crate}: https://crates.io/crates/${c}`);
       if (node) {
         if (typeof node.stars === 'number' && node.stars > 0) {
           full.push(`  - ${labels.stars}: ${node.stars}`);
@@ -414,10 +373,10 @@ export async function generateLlms() {
   );
 }
 
-// CLI entry: `node scripts/generate-llms.mjs`. No-op when imported.
+// CLI entry: `node scripts/generate-llms.ts`. No-op when imported.
 if (resolve(process.argv[1] ?? '') === fileURLToPath(import.meta.url)) {
-  generateLlms().catch((err) => {
-    console.error(`[llms] ${err.message}`);
+  generateLlms().catch((err: unknown) => {
+    console.error(`[llms] ${(err as Error).message}`);
     process.exit(1);
   });
 }

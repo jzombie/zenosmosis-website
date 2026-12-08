@@ -1,0 +1,472 @@
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "zenOSmosis — Releases & Notes",
+  "home_page_url": "https://zenosmosis.com/",
+  "feed_url": "https://zenosmosis.com/releases.json",
+  "description": "GitHub releases across the zenOSmosis portfolio (portfolio-graph.json) merged with long-form notes from the blog.",
+  "language": "en",
+  "authors": [
+    {
+      "name": "Jeremy Harris",
+      "url": "https://zenosmosis.com"
+    }
+  ],
+  "items": [
+    {
+      "id": "https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.1.4",
+      "url": "https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.1.4",
+      "title": "lab-qemu-portable qemu-v11.1.4 — QEMU 11.1.4 portable (native)",
+      "content_text": "Portable zero-install QEMU 11.1.4 (native targets). Native: host-arch emulator only (x86_64 on Intel, aarch64 on ARM) + qemu-img + SeaBIOS/EDK2 firmware. No arch mixing. Both (targets=both): x86_64 + aarch64 emulators on every host (run foreign-arch guests via software emulation)…",
+      "date_published": "2026-12-07T07:56:31.000Z",
+      "tags": [
+        "release",
+        "jzombie/lab-qemu-portable",
+        "qemu"
+      ]
+    },
+    {
+      "id": "https://github.com/jzombie/lab-qemu-portable/releases/tag/drivers-20261207",
+      "url": "https://github.com/jzombie/lab-qemu-portable/releases/tag/drivers-20261207",
+      "title": "lab-qemu-portable drivers-20261207 — virtio-win driver pack (drivers-20261207)",
+      "content_text": "Verified mirror of the virtio-win driver ISO (virtio-win.iso + virtio-win.iso.sha256 + SOURCES.txt) rsynced from fedorapeople stable-virtio. For headless Windows installs: attach as a second cdrom alongside the installer ISO and your Autounattend.xml drive. Drop-in replacement fo…",
+      "date_published": "2026-12-07T07:07:31.000Z",
+      "tags": [
+        "release",
+        "jzombie/lab-qemu-portable",
+        "drivers"
+      ]
+    },
+    {
+      "id": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.49.0-alpha",
+      "url": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.49.0-alpha",
+      "title": "OxDock v0.49.0-alpha — 0.49.0-alpha",
+      "content_text": "Key-path projections on $ALIAS::NAME reads (#328): $LIB::MAP.key, $LIB::LIST.0, and chained paths work everywhere bare key paths do (LET values, call args, math, FOR ... IN sources, and {{ }} templates including placeholder call args). Reads traverse the resolved CONST through th…",
+      "date_published": "2026-12-01T19:47:43.000Z",
+      "tags": [
+        "release",
+        "jzombie/rust-oxdock"
+      ]
+    },
+    {
+      "id": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.48.0-alpha",
+      "url": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.48.0-alpha",
+      "title": "OxDock v0.48.0-alpha — 0.48.0-alpha",
+      "content_text": "Qualified ALIAS::NAME type spellings in TYPE, LET, FOR, and FUNC signatures (#341, #340, #338, #334): the parser accepts a single :: qualified tail on an uppercase base and stores the joined spelling so per-unit resolution can split it without re-parsing. Imports of distinct type…",
+      "date_published": "2026-12-01T17:25:19.000Z",
+      "tags": [
+        "release",
+        "jzombie/rust-oxdock"
+      ]
+    },
+    {
+      "id": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.47.0-alpha",
+      "url": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.47.0-alpha",
+      "title": "OxDock v0.47.0-alpha — 0.47.0-alpha",
+      "content_text": "[breaking] Host Rust API only, scripts are unaffected: Complete the #350 diagnostics unification (#356), implementing the functional-macro migration designed in 0.46.0-alpha: every #[oxdock_func] body and the func-macro codegen now return DiagnosticResult (PureFn/NativeFn, Placeh…",
+      "date_published": "2026-11-30T21:53:50.000Z",
+      "tags": [
+        "release",
+        "jzombie/rust-oxdock"
+      ]
+    },
+    {
+      "id": "https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.1.3-70",
+      "url": "https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.1.3-70",
+      "title": "lab-qemu-portable qemu-v11.1.3-70 — QEMU 11.1.3 portable rebuild 70 (native)",
+      "content_text": "Pin MSYS2 mingw-w64 to 13.x for Windows ARM64 QEMU build (#11) Pin the CRT and headers to the last 13.x release on the clangarm64 leg to restore the __mingw_setjmp symbol dropped in 14.x, fixing the TCG setjmp/longjmp build failure. Portable zero-install QEMU 11.1.3 (native targe…",
+      "date_published": "2026-11-30T20:58:36.000Z",
+      "tags": [
+        "release",
+        "jzombie/lab-qemu-portable",
+        "qemu"
+      ]
+    },
+    {
+      "id": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.46.0-alpha",
+      "url": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.46.0-alpha",
+      "title": "OxDock v0.46.0-alpha — 0.46.0-alpha",
+      "content_text": "oxdock-diagnostics::flatten_chain promoted to the diagnostics leaf crate as the sanctioned primitive for rendering full error cause chains (the {anyhow:#}-equivalent that walks Error::source regardless of snapshot). Diagnostic gains snapshot provenance and native frame storage, a…",
+      "date_published": "2026-11-30T16:16:37.000Z",
+      "tags": [
+        "release",
+        "jzombie/rust-oxdock"
+      ]
+    },
+    {
+      "id": "https://github.com/jzombie/lab-qemu-portable/releases/tag/drivers-20261130",
+      "url": "https://github.com/jzombie/lab-qemu-portable/releases/tag/drivers-20261130",
+      "title": "lab-qemu-portable drivers-20261130 — virtio-win driver pack (drivers-20261130)",
+      "content_text": "Verified mirror of the virtio-win driver ISO (virtio-win.iso + virtio-win.iso.sha256 + SOURCES.txt) rsynced from fedorapeople stable-virtio. For headless Windows installs: attach as a second cdrom alongside the installer ISO and your Autounattend.xml drive. Drop-in replacement fo…",
+      "date_published": "2026-11-30T07:23:34.000Z",
+      "tags": [
+        "release",
+        "jzombie/lab-qemu-portable",
+        "drivers"
+      ]
+    },
+    {
+      "id": "https://github.com/jzombie/lab-qemu-portable/releases/tag/wimlib-v1.14.5-54",
+      "url": "https://github.com/jzombie/lab-qemu-portable/releases/tag/wimlib-v1.14.5-54",
+      "title": "lab-qemu-portable wimlib-v1.14.5-54 — wimlib 1.14.5 portable rebuild 54",
+      "content_text": "Add pkgconf to QEMU and wimlib build dependencies (#10) Portable zero-install wimlib 1.14.5 (wimlib-imagex + bundled libs). Overlays onto qemu-portable: copy bin/wimlib-imagex (Linux/macOS) or wimlib-imagex.exe (Windows, extracted folder root with no bin/) next to the qemu binari…",
+      "date_published": "2026-11-30T04:53:26.000Z",
+      "tags": [
+        "release",
+        "jzombie/lab-qemu-portable",
+        "wimlib"
+      ]
+    },
+    {
+      "id": "https://blog.zenosmosis.com/posts/15-term-wm-spatial-desktop-over-ssh/",
+      "url": "https://blog.zenosmosis.com/posts/15-term-wm-spatial-desktop-over-ssh/",
+      "title": "A Floating Window Manager Over Plain SSH Without X11 or VNC (term-wm)",
+      "content_text": "Single-binary Rust terminal window manager with floating windows, BSP tiling, and mouse-driven multi-viewer collaboration, running natively on Windows, macOS, Linux, and raw Linux VTs.",
+      "date_published": "2026-11-28T00:00:00.000Z",
+      "date_modified": "2026-12-06T00:00:00.000Z",
+      "tags": [
+        "post",
+        "rust",
+        "systems-design",
+        "terminal",
+        "ssh",
+        "tui",
+        "window-manager",
+        "term-wm",
+        "cross-platform",
+        "tmux-alternative",
+        "terminal-multiplexer"
+      ]
+    },
+    {
+      "id": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.45.0-alpha",
+      "url": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.45.0-alpha",
+      "title": "OxDock v0.45.0-alpha — 0.45.0-alpha",
+      "content_text": "oxdock-diagnostics crate (#168): one keyed constructor per user-facing DSL/CLI failure (stable dotted key, structured fields, whole-sentence template). New Diagnostic / DiagnosticResult types with staged anyhow interop (anyhow stays only as the carrier where a boundary forces it)…",
+      "date_published": "2026-11-26T23:34:00.000Z",
+      "tags": [
+        "release",
+        "jzombie/rust-oxdock"
+      ]
+    },
+    {
+      "id": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.44.1-alpha",
+      "url": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.44.1-alpha",
+      "title": "OxDock v0.44.1-alpha — 0.44.1-alpha",
+      "content_text": "Replace ECHO ... + EXIT 1 error sequences with FAIL across installer, gha-* scripts, oxdock-render lifecycle, prototypes, and doc/test fences (#311). Messages now go to stderr; no exit-code change.",
+      "date_published": "2026-11-23T23:54:19.000Z",
+      "tags": [
+        "release",
+        "jzombie/rust-oxdock"
+      ]
+    },
+    {
+      "id": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.44.0-alpha",
+      "url": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.44.0-alpha",
+      "title": "OxDock v0.44.0-alpha — 0.44.0-alpha",
+      "content_text": "[breaking] FUNC callee isolation (#322): the only thing crossing a function boundary is explicit arguments. Same module or across modules, no distinction: no ambient WORKSPACE, WORKDIR, ENV, or outer-variable leakage. Module init runs isolated in the snapshot jail, and the select…",
+      "date_published": "2026-11-23T14:30:59.000Z",
+      "tags": [
+        "release",
+        "jzombie/rust-oxdock"
+      ]
+    },
+    {
+      "id": "https://github.com/jzombie/lab-qemu-portable/releases/tag/drivers-20261123",
+      "url": "https://github.com/jzombie/lab-qemu-portable/releases/tag/drivers-20261123",
+      "title": "lab-qemu-portable drivers-20261123 — virtio-win driver pack (drivers-20261123)",
+      "content_text": "Verified mirror of the virtio-win driver ISO (virtio-win.iso + virtio-win.iso.sha256 + SOURCES.txt) rsynced from fedorapeople stable-virtio. For headless Windows installs: attach as a second cdrom alongside the installer ISO and your Autounattend.xml drive. Drop-in replacement fo…",
+      "date_published": "2026-11-23T07:15:12.000Z",
+      "tags": [
+        "release",
+        "jzombie/lab-qemu-portable",
+        "drivers"
+      ]
+    },
+    {
+      "id": "https://blog.zenosmosis.com/posts/14-github-profile-that-updates-itself/",
+      "url": "https://blog.zenosmosis.com/posts/14-github-profile-that-updates-itself/",
+      "title": "My GitHub Profile Updates Itself While I Sleep",
+      "content_text": "I never had a real profile page, just the default GitHub grid. Now a nightly job recounts the work, redraws the map, and publishes the fresh proof.",
+      "date_published": "2026-11-21T00:00:00.000Z",
+      "tags": [
+        "post",
+        "automation",
+        "github",
+        "graphql",
+        "systems-design",
+        "rust",
+        "magnet-vector"
+      ]
+    },
+    {
+      "id": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.43.0-alpha",
+      "url": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.43.0-alpha",
+      "title": "OxDock v0.43.0-alpha — 0.43.0-alpha",
+      "content_text": "STD::IS_FILE($path), STD::IS_DIR($path), and STD::EXISTS($path) predicates (#310): no-follow workspace probes sharing PATH_TYPE's rule, so a symlink is neither file nor directory (false for IS_FILE/IS_DIR, true for EXISTS). Missing or unresolvable paths read false, never error. A…",
+      "date_published": "2026-11-19T20:28:38.000Z",
+      "tags": [
+        "release",
+        "jzombie/rust-oxdock"
+      ]
+    },
+    {
+      "id": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.42.0-alpha",
+      "url": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.42.0-alpha",
+      "title": "OxDock v0.42.0-alpha — 0.42.0-alpha",
+      "content_text": "STD::GET($map, $key, $default) function (pure) (#307): reads one map entry with a default for missing keys, so optional flags cost one line instead of a HAS_KEY plus index plus rebind triple. Present keys return their value verbatim with no coercion; absent keys return default. T…",
+      "date_published": "2026-11-19T02:21:29.000Z",
+      "tags": [
+        "release",
+        "jzombie/rust-oxdock"
+      ]
+    },
+    {
+      "id": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.41.0-alpha",
+      "url": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.41.0-alpha",
+      "title": "OxDock v0.41.0-alpha — 0.41.0-alpha",
+      "content_text": "Verbatim script arguments with STD::ARGV() (#226): everything after SCRIPT is a script arg, never an interpreter flag, so oxdock [OPTIONS] [--] [SCRIPT] [-- script-args...] stages the tail per run and LET $args: LIST<STRING> = ARGV() reads it script-side. One leading -- after the…",
+      "date_published": "2026-11-18T00:12:01.000Z",
+      "tags": [
+        "release",
+        "jzombie/rust-oxdock"
+      ]
+    },
+    {
+      "id": "https://github.com/jzombie/lab-qemu-portable/releases/tag/drivers-20261116",
+      "url": "https://github.com/jzombie/lab-qemu-portable/releases/tag/drivers-20261116",
+      "title": "lab-qemu-portable drivers-20261116 — virtio-win driver pack (drivers-20261116)",
+      "content_text": "Verified mirror of the virtio-win driver ISO (virtio-win.iso + virtio-win.iso.sha256 + SOURCES.txt) rsynced from fedorapeople stable-virtio. For headless Windows installs: attach as a second cdrom alongside the installer ISO and your Autounattend.xml drive. Drop-in replacement fo…",
+      "date_published": "2026-11-16T07:07:29.000Z",
+      "tags": [
+        "release",
+        "jzombie/lab-qemu-portable",
+        "drivers"
+      ]
+    },
+    {
+      "id": "https://blog.zenosmosis.com/posts/13-windows-headless-alpha/",
+      "url": "https://blog.zenosmosis.com/posts/13-windows-headless-alpha/",
+      "title": "windows-headless Alpha: An SSH-ready Windows 11 VM from a Retail ISO",
+      "content_text": "windows-headless provisions a headless Windows 11 VM from a retail ISO: unattended setup, portable QEMU, SSH when ready, golden snapshots on every run.",
+      "date_published": "2026-11-16T00:00:00.000Z",
+      "tags": [
+        "post",
+        "windows",
+        "virtualization",
+        "qemu",
+        "ssh",
+        "rust",
+        "macos",
+        "linux",
+        "automation",
+        "terminal"
+      ]
+    },
+    {
+      "id": "https://blog.zenosmosis.com/posts/12-atomic-career-ledger/",
+      "url": "https://blog.zenosmosis.com/posts/12-atomic-career-ledger/",
+      "title": "Forensic Memory Mining: Recovering Lost Thoughts and the Information Flywheel Effect",
+      "content_text": "For engineers who blank in interviews: I turned police interview tactics on myself to capture dense, auditable career history in plain text.",
+      "date_published": "2026-11-14T00:00:00.000Z",
+      "tags": [
+        "post",
+        "career",
+        "ai-agents",
+        "memory",
+        "systems-design",
+        "magnet-vector"
+      ]
+    },
+    {
+      "id": "https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.1.3-62",
+      "url": "https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.1.3-62",
+      "title": "lab-qemu-portable qemu-v11.1.3-62 — QEMU 11.1.3 portable rebuild 62 (native)",
+      "content_text": "Fix Windows ARM64 arch detection: use $MSYSTEM, not uname (#9) Fix Windows ARM64 arch detection: use $MSYSTEM, not uname On the windows-11-arm runner the MSYS2 runtime is an x86_64 build running under emulation, so uname -m reports x86_64 even though the host and the compiled exe…",
+      "date_published": "2026-11-12T21:19:47.000Z",
+      "tags": [
+        "release",
+        "jzombie/lab-qemu-portable",
+        "qemu"
+      ]
+    },
+    {
+      "id": "https://blog.zenosmosis.com/posts/11-force-unmount-sshfs-mac/",
+      "url": "https://blog.zenosmosis.com/posts/11-force-unmount-sshfs-mac/",
+      "title": "How to Force Unmount SSHFS on Mac (And Fix \"Device Busy\" Frozen Terminals)",
+      "content_text": "Three escalating commands to unmount a frozen SSHFS mount on macOS: umount, diskutil unmount force, and killing the stuck sshfs process.",
+      "date_published": "2026-11-12T12:00:00.000Z",
+      "tags": [
+        "post",
+        "sshfs",
+        "macos",
+        "terminal",
+        "sysadmin",
+        "docker",
+        "ssh"
+      ]
+    },
+    {
+      "id": "https://blog.zenosmosis.com/posts/10-lab-qemu-portable-ga/",
+      "url": "https://blog.zenosmosis.com/posts/10-lab-qemu-portable-ga/",
+      "title": "Portable QEMU Builds: lab-qemu-portable Is Generally Available",
+      "content_text": "Portable QEMU and wimlib builds for Linux (x64/ARM), macOS (Apple Silicon), and Windows (x64/ARM), plus a virtio-win driver mirror, published with stable tags, checksums, and build provenance for bundling into your own tools.",
+      "date_published": "2026-11-12T00:00:00.000Z",
+      "tags": [
+        "post",
+        "qemu",
+        "virtualization",
+        "wimlib",
+        "virtio",
+        "windows",
+        "macos",
+        "linux",
+        "ci-cd",
+        "automation"
+      ]
+    },
+    {
+      "id": "https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.1.3-59",
+      "url": "https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.1.3-59",
+      "title": "lab-qemu-portable qemu-v11.1.3-59 — QEMU 11.1.3 portable rebuild 59 (native)",
+      "content_text": "Add Windows ARM64 support to QEMU portable build workflow (#8) Add code reviewer template Add Windows ARM64 support to QEMU portable build workflow Document Windows ARM64 WHPX OS requirement and clarify Linux/macOS paths Add Linux ARM64 and macOS examples to README Update Windows…",
+      "date_published": "2026-11-11T00:25:46.000Z",
+      "tags": [
+        "release",
+        "jzombie/lab-qemu-portable",
+        "qemu"
+      ]
+    },
+    {
+      "id": "https://github.com/jzombie/lab-qemu-portable/releases/tag/wimlib-v1.14.5-50",
+      "url": "https://github.com/jzombie/lab-qemu-portable/releases/tag/wimlib-v1.14.5-50",
+      "title": "lab-qemu-portable wimlib-v1.14.5-50 — wimlib 1.14.5 portable rebuild 50",
+      "content_text": "Add Windows ARM64 support to QEMU portable build workflow (#8) Add code reviewer template Add Windows ARM64 support to QEMU portable build workflow Document Windows ARM64 WHPX OS requirement and clarify Linux/macOS paths Add Linux ARM64 and macOS examples to README Update Windows…",
+      "date_published": "2026-11-10T22:23:45.000Z",
+      "tags": [
+        "release",
+        "jzombie/lab-qemu-portable",
+        "wimlib"
+      ]
+    },
+    {
+      "id": "https://blog.zenosmosis.com/posts/8-magnet-vector/",
+      "url": "https://blog.zenosmosis.com/posts/8-magnet-vector/",
+      "title": "The Magnet Vector: A Shared Latent Space for Autonomous Discovery",
+      "content_text": "Shared latent space for humans and machines, designed for autonomous discovery and maximum impact.",
+      "date_published": "2026-11-10T00:00:00.000Z",
+      "tags": [
+        "post",
+        "systems-design",
+        "algorithmic-arbitrage",
+        "latent-space",
+        "automation",
+        "auto-marketing",
+        "magnet-vector"
+      ]
+    },
+    {
+      "id": "https://blog.zenosmosis.com/posts/9-zero-trust-iot-messaging/",
+      "url": "https://blog.zenosmosis.com/posts/9-zero-trust-iot-messaging/",
+      "title": "Zero-Trust IoT Messaging: Dockerized Mosquitto and Cloudflare Tunnels",
+      "content_text": "Dockerized Eclipse Mosquitto MQTT broker with outbound-only Cloudflare Tunnel and no inbound ports, for secure IoT messaging.",
+      "date_published": "2026-11-10T00:00:00.000Z",
+      "tags": [
+        "post",
+        "mqtt",
+        "mosquitto",
+        "cloudflare",
+        "docker",
+        "iot",
+        "zero-trust",
+        "sysadmin"
+      ]
+    },
+    {
+      "id": "https://blog.zenosmosis.com/posts/7-rust-other-book/",
+      "url": "https://blog.zenosmosis.com/posts/7-rust-other-book/",
+      "title": "Rust's \"Other\" Official Book (The Reference Guide)",
+      "content_text": "While The Rust Book is excellent, it doesn’t dive deep into the core language specification. But fear not, fellow Rustaceans, as another guide lives on the same domain as the Book itself.",
+      "date_published": "2025-12-31T00:00:00.000Z",
+      "tags": [
+        "post",
+        "rust",
+        "building",
+        "systems-design"
+      ]
+    },
+    {
+      "id": "https://blog.zenosmosis.com/posts/6-nato-alphabet-words/",
+      "url": "https://blog.zenosmosis.com/posts/6-nato-alphabet-words/",
+      "title": "NATO Phonetic Alphabet Words",
+      "content_text": "A simple guide to remembering and using the NATO phonetic alphabet clearly over the phone.",
+      "date_published": "2025-12-24T00:00:00.000Z",
+      "tags": [
+        "post",
+        "nato-alphabet",
+        "phonetic-alphabet"
+      ]
+    },
+    {
+      "id": "https://blog.zenosmosis.com/posts/5-git-read-tree/",
+      "url": "https://blog.zenosmosis.com/posts/5-git-read-tree/",
+      "title": "Git read-tree: Carbon-Copy without Merge Hell",
+      "content_text": "`git read-tree` is a photocopier. It copies the state of another branch directly into your staging area. It doesn't care about history, ancestors, or shared code. It just puts the files where you want them.",
+      "date_published": "2025-12-02T00:00:00.000Z",
+      "tags": [
+        "post",
+        "git",
+        "merge-conflicts"
+      ]
+    },
+    {
+      "id": "https://blog.zenosmosis.com/posts/4-what-does-fastest-db-mean/",
+      "url": "https://blog.zenosmosis.com/posts/4-what-does-fastest-db-mean/",
+      "title": "\"Fastest Database?\" TPC-H is the Benchmark that calls their bluff",
+      "content_text": "What is \"fast\" anyway?...",
+      "date_published": "2025-11-16T00:00:00.000Z",
+      "tags": [
+        "post",
+        "databases",
+        "tpc-h",
+        "benchmarks",
+        "performance",
+        "audits"
+      ]
+    },
+    {
+      "id": "https://blog.zenosmosis.com/posts/3-why-does-anyone-invent-anything/",
+      "url": "https://blog.zenosmosis.com/posts/3-why-does-anyone-invent-anything/",
+      "title": "Why does anyone invent anything?",
+      "content_text": "Why are there multiple brands of [anything] with extremely similar features...",
+      "date_published": "2025-11-14T08:00:00.000Z",
+      "tags": [
+        "post",
+        "building",
+        "reinventing-the-wheel",
+        "systems-design"
+      ]
+    },
+    {
+      "id": "https://blog.zenosmosis.com/posts/2-a-new-set-of-tradeoffs/",
+      "url": "https://blog.zenosmosis.com/posts/2-a-new-set-of-tradeoffs/",
+      "title": "A new set of tradeoffs",
+      "content_text": "This project did not start with some grand plan to build a database engine...",
+      "date_published": "2025-11-14T00:00:00.000Z",
+      "tags": [
+        "post",
+        "building"
+      ]
+    },
+    {
+      "id": "https://blog.zenosmosis.com/posts/1-from-zero-to-something/",
+      "url": "https://blog.zenosmosis.com/posts/1-from-zero-to-something/",
+      "title": "From zero to something",
+      "content_text": "Going from zero to something at all is an infinite improvement...",
+      "date_published": "2025-11-13T09:00:00.000Z",
+      "tags": [
+        "post",
+        "building"
+      ]
+    }
+  ]
+}

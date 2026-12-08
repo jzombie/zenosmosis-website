@@ -90,6 +90,9 @@ export const appConfig = {
     rssBlurb: 'Blog activity feed in RSS format.',
     atomBlurb: 'Blog activity feed in Atom format.',
     jsonBlurb: 'Blog activity feed in JSON format.',
+    releasesRssBlurb: 'Releases + blog timeline in RSS format.',
+    releasesAtomBlurb: 'Releases + blog timeline in Atom format.',
+    releasesJsonBlurb: 'Releases + blog timeline in JSON format.',
     fullBlurb:
       'Complete version of this index with full per-project detail by category.',
     contactBlurb: 'Email the studio for questions or collaboration.',

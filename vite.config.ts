@@ -20,7 +20,7 @@ function injectSsrPlugin(): Plugin {
     },
     async transformIndexHtml(html) {
       // Only do SSR rendering in dev mode
-      // In production, the build.mjs script handles SSR injection
+      // In production, the build.ts script handles SSR injection
       if (!viteServer) {
         return html; // Skip in production build
       }

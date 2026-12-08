@@ -1,28 +1,13 @@
 import { build } from 'vite';
-import { readFileSync, writeFileSync, existsSync } from 'fs';
-import { fileURLToPath } from 'url';
-import { dirname, join } from 'path';
-import { fetchGraphSnapshot } from './scripts/fetch-graph.mjs';
-import { generateLlms } from './scripts/generate-llms.mjs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
-async function buildProduction() {
-  console.log('Step 0: Fetching portfolio graph snapshot...');
-
-  // Trim portfolio-graph.json to src/data/graphSnapshot.ts so SSR HTML,
-  // JSON-LD, and llms-full.txt all share the same nightly freshness.
-  await fetchGraphSnapshot();
-
-  console.log('Step 0b: Generating llms.txt / llms-full.txt (internal data + portfolio graph)...');
-
-  // Regenerate the machine-readable index from src/projects.ts + appConfig.ts,
-  // spliced with portfolio-graph.json, before the client build, so Vite copies
-  // the fresh files from public/ to dist/.
-  await generateLlms();
-
+async function buildProduction(): Promise<void> {
   console.log('Step 1: Building SSR bundle...');
-  
+
   // First, build the SSR bundle
   await build({
     build: {
@@ -34,9 +19,9 @@ async function buildProduction() {
       },
     },
   });
-  
+
   console.log('Step 2: Building client bundle...');
-  
+
   // Build the client
   await build({
     configFile: './vite.config.ts',
@@ -45,22 +30,27 @@ async function buildProduction() {
       emptyOutDir: true,
     }
   });
-  
+
   console.log('Step 3: Injecting React SSR content into production HTML...');
-  
-  // Import the SSR module and render
+
   // Import the freshly built SSR bundle and render the app to an HTML string.
-  const { renderSSRToHTML, buildMetaTags } = await import('./dist-ssr/main-ssr.js');
-  
+  // Non-literal specifier: the file only exists after the SSR build above,
+  // so it must not be statically resolved by tsc.
+  const ssrEntry = './dist-ssr/main-ssr.js';
+  const { renderSSRToHTML, buildMetaTags } = (await import(ssrEntry)) as {
+    renderSSRToHTML: () => string;
+    buildMetaTags: () => string;
+  };
+
   // Read the built index.html
   const indexPath = join(__dirname, 'dist', 'index.html');
   let html = readFileSync(indexPath, 'utf-8');
-  
+
   // Inject meta tags from appConfig
   const metaTags = buildMetaTags();
-  
+
   html = html.replace('</head>', `${metaTags}\n  </head>`);
-  
+
   // Inject the SSR content
   const projectsHTML = renderSSRToHTML();
   html = html.replace(
@@ -70,8 +60,8 @@ async function buildProduction() {
 
   // Inline hashed CSS generated during the client build so styles work without JS
   const cssLinkRegex = /<link rel="stylesheet"[^>]*href="([^"]+\.css)"[^>]*>/g;
-  let cssMatch;
-  const inlineChunks = [];
+  let cssMatch: RegExpExecArray | null;
+  const inlineChunks: string[] = [];
 
   while ((cssMatch = cssLinkRegex.exec(html)) !== null) {
     const href = cssMatch[1];
@@ -95,10 +85,10 @@ async function buildProduction() {
     const inlineTag = `<style data-ssr-inline>${inlineChunks.join('\n')}</style>`;
     html = html.replace('</head>', `  ${inlineTag}\n  </head>`);
   }
-  
+
   // Write back the modified HTML
   writeFileSync(indexPath, html);
-  
+
   console.log('✓ Production build complete with SSR content!');
 }
 

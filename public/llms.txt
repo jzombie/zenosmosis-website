@@ -39,5 +39,8 @@ zenOSmosis is Jeremy Harris's open-source studio and project hub at https://zeno
 - [Activity RSS](https://blog.zenosmosis.com/activity.xml): Blog activity feed in RSS format.
 - [Activity Atom](https://blog.zenosmosis.com/activity.atom): Blog activity feed in Atom format.
 - [Activity JSON](https://blog.zenosmosis.com/activity.json): Blog activity feed in JSON format.
+- [Releases RSS](https://zenosmosis.com/releases.xml): Releases + blog timeline in RSS format.
+- [Releases Atom](https://zenosmosis.com/releases.atom): Releases + blog timeline in Atom format.
+- [Releases JSON](https://zenosmosis.com/releases.json): Releases + blog timeline in JSON format.
 - [Full portfolio content](https://zenosmosis.com/llms-full.txt): Complete version of this index with full per-project detail by category.
 - [Contact](mailto:info@zenosmosis.com): Email the studio for questions or collaboration.
