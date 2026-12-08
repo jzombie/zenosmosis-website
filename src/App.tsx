@@ -7,7 +7,7 @@ import { PersistentQueryProvider } from './contexts/PersistentQueryProvider'
 import { SiteFooter } from './components/Footer'
 import { LinkOut } from './components/LinkOut'
 import { ScrollCta } from './components/ScrollCta'
-import { appConfig, githubPersonalUrl } from './config/appConfig'
+import { appConfig } from './config/appConfig'
 import './App.css'
 import './styles/liquid-background.css'
 
@@ -51,13 +51,12 @@ function App() {
                 >
                   Blog Posts
                 </LinkOut>
-                <LinkOut
+                <ScrollCta
                   className="hero-cta-secondary"
-                  href={githubPersonalUrl}
-                  allowReferrer={false}
+                  targetId="latest-releases"
                 >
                   Software
-                </LinkOut>
+                </ScrollCta>
               </div>
             </section>
             <ProjectGrid />
