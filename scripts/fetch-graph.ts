@@ -135,13 +135,13 @@ export async function fetchGraphSnapshot(graphInput: PortfolioGraph | null | und
       graph = await fetchGraph();
     } catch (err) {
       if (process.env.CI) {
-        throw new Error(`portfolio graph fetch failed: ${(err as Error).message}`);
+        throw new Error(`portfolio graph fetch failed: ${(err as Error).message}`, { cause: err });
       }
       if (existsSync(OUT_PATH)) {
         console.warn(`[graph] fetch failed (${(err as Error).message}); keeping last snapshot.`);
         return null;
       }
-      throw new Error(`portfolio graph fetch failed and no snapshot exists: ${(err as Error).message}`);
+      throw new Error(`portfolio graph fetch failed and no snapshot exists: ${(err as Error).message}`, { cause: err });
     }
   }
   if (graph === null) {

@@ -14,8 +14,15 @@ export interface CrateDownloadSeries {
   daily: CrateDownloadPoint[];
 }
 
-function createResponseError(response: Response, endpoint: string) {
-  const error: any = new Error(`crates.io request failed (${response.status}) for ${endpoint}`);
+export interface CrateResponseError extends Error {
+  status: number;
+  endpoint: string;
+}
+
+function createResponseError(response: Response, endpoint: string): CrateResponseError {
+  const error = new Error(
+    `crates.io request failed (${response.status}) for ${endpoint}`,
+  ) as CrateResponseError;
   error.status = response.status;
   error.endpoint = endpoint;
   return error;

@@ -96,8 +96,9 @@ export function generateSitemap(input: { lastmod?: string | null } = {}): {
         const msg = `sitemap lastmod invalid: ${JSON.stringify(String(input.lastmod).slice(0, 64))}`;
         if (process.env.CI) throw new Error(msg);
         console.warn(`[sitemap] ${msg}; omitting lastmod.`);
+      } else {
+        lastmod = day;
       }
-      lastmod = day;
     }
   } else {
     const { day, error } = readReleasesMaxDay();

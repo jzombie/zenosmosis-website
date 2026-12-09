@@ -338,7 +338,7 @@ export async function generateFeeds({
       }
     } catch (err) {
       if (process.env.CI) {
-        throw new Error(`blog feed fetch failed: ${(err as Error).message}`);
+        throw new Error(`blog feed fetch failed: ${(err as Error).message}`, { cause: err });
       }
       const committed = readCommittedPosts(site.blogPath);
       if (committed.length > 0) {
