@@ -2,7 +2,7 @@ import { projects } from '../projects';
 import { LinkOut } from './LinkOut';
 import { githubPersonalUrl } from '../config/appConfig';
 import { FeedMark } from './icons/BrandIcons';
-import { graphProjects, repoIdForUrl, formatShortDate, markdownExcerpt, markdownToPlainText, type GraphReleaseMeta } from '../utils/graphMeta';
+import { graphProjects, graphGeneratedAt, repoIdForUrl, formatShortDate, formatPollDateTime, markdownExcerpt, markdownToPlainText, type GraphReleaseMeta } from '../utils/graphMeta';
 import './LatestReleases.css';
 
 const MAX_GROUPS = 8;
@@ -38,9 +38,21 @@ export function LatestReleases() {
 
   if (groups.length === 0) return null;
 
+  const polledAt = formatPollDateTime(graphGeneratedAt);
+
   return (
     <section id="latest-releases" className="releases-section" aria-label="Latest releases">
-      <h2 className="releases-title">Latest releases</h2>
+      <div className="releases-header">
+        <h2 className="releases-title">Latest releases</h2>
+        {polledAt && graphGeneratedAt && (
+          <p className="releases-poll-meta">
+            Last polled:{' '}
+            <time dateTime={graphGeneratedAt} title={graphGeneratedAt}>
+              {polledAt}
+            </time>
+          </p>
+        )}
+      </div>
       <p className="releases-subtitle">
         <em>
           Many projects don&apos;t carry binary releases, and they can be found

@@ -6,7 +6,7 @@ import type {
   GitHubActivityItem,
   GitHubHighlight,
 } from '../services/githubApi';
-import { appConfig, githubPersonalUrl, cratesPersonalUrl } from '../config/appConfig';
+import { appConfig, cratesPersonalUrl, devtoPersonalUrl, githubPersonalUrl } from '../config/appConfig';
 import { LanguageDistributionChart } from './charts/LanguageDistributionChart';
 import { ContributorImpactChart } from './charts/ContributorImpactChart';
 import { CrateDownloadTrends } from './charts/CrateDownloadTrends';
@@ -138,6 +138,7 @@ export function SidePanel() {
               className="heading-icon-link"
               href={githubPersonalUrl}
               allowReferrer={false}
+              relMe
             >
               <GitHubMark className="heading-icon github-icon" />
             </LinkOut>
@@ -165,7 +166,7 @@ export function SidePanel() {
             <>
               <div className="github-identity">
                 <span className="github-name">{stats.user.name}</span>
-                <LinkOut className="github-handle" href={githubPersonalUrl} allowReferrer={false}>
+                <LinkOut className="github-handle" href={githubPersonalUrl} allowReferrer={false} relMe>
                   @{appConfig.github.personalUsername}
                   <LiveIndicator isLive={!githubQuery.isError} />
                 </LinkOut>
@@ -175,6 +176,7 @@ export function SidePanel() {
                   className="profile-link"
                   href={githubPersonalUrl}
                   allowReferrer={false}
+                  relMe
                 >
                   GitHub Profile
                 </LinkOut>
@@ -182,8 +184,17 @@ export function SidePanel() {
                   className="profile-link"
                   href={cratesPersonalUrl}
                   allowReferrer={false}
+                  relMe
                 >
                   crates.io Profile
+                </LinkOut>
+                <LinkOut
+                  className="profile-link"
+                  href={devtoPersonalUrl}
+                  allowReferrer={false}
+                  relMe
+                >
+                  dev.to Profile
                 </LinkOut>
               </div>
               <div className="activity-section">

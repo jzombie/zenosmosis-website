@@ -1,12 +1,12 @@
 import { projects } from '../projects'
-import { appConfig } from '../config/appConfig'
+import { appConfig, cratesPersonalProfileUrl, devtoPersonalUrl, githubPersonalUrl } from '../config/appConfig'
 import { getBaseUrl, toAbsoluteUrl } from './urlHelpers'
 import { graphSnapshot, } from '../data/graphSnapshot'
 import { repoIdForUrl } from './graphMeta'
 import logoPath from '../assets/zenOSmosis-logo.svg'
 
 export function generateStructuredData() {
-  const { site, github, crates } = appConfig
+  const { site, github } = appConfig
   const baseUrl = getBaseUrl()
   const logoUrl = toAbsoluteUrl(logoPath)
   const socialImageUrl = toAbsoluteUrl(site.socialImage)
@@ -103,8 +103,9 @@ export function generateStructuredData() {
           url: `https://github.com/${github.personalUsername}.png`,
         },
         sameAs: [
-          `https://github.com/${github.personalUsername}`,
-          `https://crates.io/users/${crates.personalUsername}`,
+          githubPersonalUrl,
+          cratesPersonalProfileUrl,
+          devtoPersonalUrl,
         ],
         knowsAbout: Array.from(
           new Set(

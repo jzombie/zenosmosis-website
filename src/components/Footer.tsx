@@ -1,25 +1,12 @@
-import { appConfig, cratesPersonalUrl, githubOrganizationUrl, githubPersonalUrl } from '../config/appConfig';
+import { appConfig, cratesPersonalUrl, devtoPersonalUrl, githubOrganizationUrl, githubPersonalUrl } from '../config/appConfig';
 import { graphSnapshot } from '../data/graphSnapshot';
+import { formatPollDateTime } from '../utils/graphMeta';
 import logoUrl from '../assets/zenOSmosis-logo.svg';
-import { GitHubMark, CratesMark } from './icons/BrandIcons';
+import { GitHubMark, CratesMark, DevToMark } from './icons/BrandIcons';
 import { LinkOut } from './LinkOut';
 import './Footer.css';
 
 const year = new Date().getFullYear();
-
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] as const;
-
-function formatPubDateTime(iso: string | null | undefined): string | null {
-  if (!iso) return null;
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return null;
-  const month = MONTHS[d.getUTCMonth()];
-  const day = d.getUTCDate();
-  const yyyy = d.getUTCFullYear();
-  const hh = String(d.getUTCHours()).padStart(2, '0');
-  const mm = String(d.getUTCMinutes()).padStart(2, '0');
-  return `${month} ${day}, ${yyyy}, ${hh}:${mm} UTC`;
-}
 
 export function SiteFooter() {
   const { site } = appConfig;
@@ -29,9 +16,9 @@ export function SiteFooter() {
   const phoneHref = `tel:${site.contactPhone.replace(/[^\d+]/g, '')}`;
 
   const graphIso = graphSnapshot.generatedAt;
-  const graphPubDate = formatPubDateTime(graphIso);
+  const graphPubDate = formatPollDateTime(graphIso);
   const siteIso: string = __SITE_BUILT_AT__;
-  const sitePubDate = formatPubDateTime(siteIso);
+  const sitePubDate = formatPollDateTime(siteIso);
 
   return (
     <footer className="site-footer" id="contact-footer">
@@ -55,7 +42,7 @@ export function SiteFooter() {
 
             <div className="footer-column">
               <h4>Profiles</h4>
-              <LinkOut className="footer-link" href={githubPersonalUrl} allowReferrer={false}>
+              <LinkOut className="footer-link" href={githubPersonalUrl} allowReferrer={false} relMe>
                 <GitHubMark aria-hidden />
                 GitHub · Research
               </LinkOut>
@@ -63,9 +50,13 @@ export function SiteFooter() {
                 <GitHubMark aria-hidden />
                 GitHub · Studio
               </LinkOut>
-              <LinkOut className="footer-link" href={cratesPersonalUrl} allowReferrer={false}>
+              <LinkOut className="footer-link" href={cratesPersonalUrl} allowReferrer={false} relMe>
                 <CratesMark aria-hidden />
                 crates.io
+              </LinkOut>
+              <LinkOut className="footer-link" href={devtoPersonalUrl} allowReferrer={false} relMe>
+                <DevToMark aria-hidden />
+                dev.to
               </LinkOut>
             </div>
           </div>
