@@ -6,7 +6,7 @@ import { repoIdForUrl } from './graphMeta'
 import logoPath from '../assets/zenOSmosis-logo.svg'
 
 export function generateStructuredData() {
-  const { site, github, crates } = appConfig
+  const { site, github, crates, devto } = appConfig
   const baseUrl = getBaseUrl()
   const logoUrl = toAbsoluteUrl(logoPath)
   const socialImageUrl = toAbsoluteUrl(site.socialImage)
@@ -105,6 +105,7 @@ export function generateStructuredData() {
         sameAs: [
           `https://github.com/${github.personalUsername}`,
           `https://crates.io/users/${crates.personalUsername}`,
+          `https://dev.to/${devto.personalUsername}`,
         ],
         knowsAbout: Array.from(
           new Set(

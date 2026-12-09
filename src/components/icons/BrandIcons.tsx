@@ -106,6 +106,37 @@ export const CratesMark = ({ className, ...props }: SVGProps<SVGSVGElement>) => 
   </svg>
 );
 
+export const DevToMark = ({ className, ...props }: SVGProps<SVGSVGElement>) => (
+  <svg
+    {...baseProps}
+    {...props}
+    className={className}
+    viewBox="0 0 20 20"
+  >
+    <rect
+      x="1.5"
+      y="1.5"
+      width="17"
+      height="17"
+      rx="3"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.4}
+    />
+    <text
+      x="10"
+      y="13.6"
+      textAnchor="middle"
+      fontSize="6.5"
+      fontWeight={700}
+      fill="currentColor"
+      fontFamily="monospace"
+    >
+      DEV
+    </text>
+  </svg>
+);
+
 export const FeedMark = ({ className, ...props }: SVGProps<SVGSVGElement>) => (
   <svg
     {...baseProps}

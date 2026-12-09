@@ -3,6 +3,8 @@ import type { AnchorHTMLAttributes } from 'react';
 interface LinkPreference {
   allowReferrer: boolean;
   newTab?: boolean;
+  /** Adds `me` to rel for identity links (IndieWeb verification). */
+  relMe?: boolean;
 }
 
 interface ExternalLinkAttributes {
@@ -17,8 +19,8 @@ const noreferrer = 'noreferrer';
  * Shared utility to build consistent link attributes so we never forget to declare
  * whether a link should preserve the referrer header. Keeps usage explicit per link.
  */
-export function buildExternalLinkAttrs({ allowReferrer, newTab = true }: LinkPreference): ExternalLinkAttributes {
-  const relParts = [noopener];
+export function buildExternalLinkAttrs({ allowReferrer, newTab = true, relMe = false }: LinkPreference): ExternalLinkAttributes {
+  const relParts = [...(relMe ? ['me'] : []), noopener];
 
   if (!allowReferrer) {
     relParts.push(noreferrer);
