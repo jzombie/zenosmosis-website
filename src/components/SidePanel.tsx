@@ -184,6 +184,7 @@ export function SidePanel() {
                   className="profile-link"
                   href={cratesPersonalUrl}
                   allowReferrer={false}
+                  relMe
                 >
                   crates.io Profile
                 </LinkOut>

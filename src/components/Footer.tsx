@@ -63,7 +63,7 @@ export function SiteFooter() {
                 <GitHubMark aria-hidden />
                 GitHub · Studio
               </LinkOut>
-              <LinkOut className="footer-link" href={cratesPersonalUrl} allowReferrer={false}>
+              <LinkOut className="footer-link" href={cratesPersonalUrl} allowReferrer={false} relMe>
                 <CratesMark aria-hidden />
                 crates.io
               </LinkOut>
