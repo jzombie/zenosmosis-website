@@ -29,6 +29,10 @@ export const graphProjects = graphSnapshot.projects as unknown as Record<
   GraphProjectMeta
 >;
 
+/** ISO timestamp of when the portfolio graph was last polled/generated. */
+export const graphGeneratedAt: string | null =
+  typeof graphSnapshot.generatedAt === 'string' ? graphSnapshot.generatedAt : null;
+
 export function repoIdForUrl(repoUrl: string): string {
   return repoUrl.replace(/^https:\/\/github\.com\//, '');
 }
@@ -43,6 +47,24 @@ export function formatShortDate(iso: string | null): string | null {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return null;
   return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+}
+
+/**
+ * Full UTC date-time for "last polled" metadata, e.g. "Dec 9, 2026, 19:31 UTC".
+ * UTC is used deliberately so the poll time reads the same in every timezone.
+ */
+const UTC_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] as const;
+
+export function formatPollDateTime(iso: string | null | undefined): string | null {
+  if (!iso) return null;
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return null;
+  const month = UTC_MONTHS[d.getUTCMonth()];
+  const day = d.getUTCDate();
+  const year = d.getUTCFullYear();
+  const hh = String(d.getUTCHours()).padStart(2, '0');
+  const mm = String(d.getUTCMinutes()).padStart(2, '0');
+  return `${month} ${day}, ${year}, ${hh}:${mm} UTC`;
 }
 
 export function truncateText(value: string, maxLength = 180): string {
