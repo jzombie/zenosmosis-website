@@ -1,7 +1,7 @@
-import { appConfig, cratesPersonalUrl, githubOrganizationUrl, githubPersonalUrl } from '../config/appConfig';
+import { appConfig, cratesPersonalUrl, devtoPersonalUrl, githubOrganizationUrl, githubPersonalUrl } from '../config/appConfig';
 import { graphSnapshot } from '../data/graphSnapshot';
 import logoUrl from '../assets/zenOSmosis-logo.svg';
-import { GitHubMark, CratesMark } from './icons/BrandIcons';
+import { GitHubMark, CratesMark, DevToMark } from './icons/BrandIcons';
 import { LinkOut } from './LinkOut';
 import './Footer.css';
 
@@ -55,7 +55,7 @@ export function SiteFooter() {
 
             <div className="footer-column">
               <h4>Profiles</h4>
-              <LinkOut className="footer-link" href={githubPersonalUrl} allowReferrer={false}>
+              <LinkOut className="footer-link" href={githubPersonalUrl} allowReferrer={false} relMe>
                 <GitHubMark aria-hidden />
                 GitHub · Research
               </LinkOut>
@@ -66,6 +66,10 @@ export function SiteFooter() {
               <LinkOut className="footer-link" href={cratesPersonalUrl} allowReferrer={false}>
                 <CratesMark aria-hidden />
                 crates.io
+              </LinkOut>
+              <LinkOut className="footer-link" href={devtoPersonalUrl} allowReferrer={false} relMe>
+                <DevToMark aria-hidden />
+                dev.to
               </LinkOut>
             </div>
           </div>
