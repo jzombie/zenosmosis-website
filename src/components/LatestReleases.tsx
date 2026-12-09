@@ -1,6 +1,7 @@
 import { projects } from '../projects';
 import { LinkOut } from './LinkOut';
 import { githubPersonalUrl } from '../config/appConfig';
+import { FeedMark } from './icons/BrandIcons';
 import { graphProjects, repoIdForUrl, formatShortDate, markdownExcerpt, markdownToPlainText, type GraphReleaseMeta } from '../utils/graphMeta';
 import './LatestReleases.css';
 
@@ -47,15 +48,39 @@ export function LatestReleases() {
         </em>
       </p>
       <ul className="release-groups">
-        {groups.map((group) => (
+        {groups.map((group) => {
+          const name = displayName(group.repoId);
+          return (
           <li key={group.repoId} className="release-group">
-            <LinkOut
-              href={`https://github.com/${group.repoId}`}
-              allowReferrer={true}
-              className="release-group-name"
-            >
-              {displayName(group.repoId)}
-            </LinkOut>
+            <div className="release-group-header">
+              <LinkOut
+                href={`https://github.com/${group.repoId}`}
+                allowReferrer={true}
+                className="release-group-name"
+              >
+                {name}
+              </LinkOut>
+              <span className="release-group-feeds">
+                <LinkOut
+                  href={`https://github.com/${group.repoId}/releases`}
+                  allowReferrer={true}
+                  className="release-group-feed-link"
+                  aria-label={`All ${name} releases on GitHub`}
+                >
+                  all releases
+                </LinkOut>
+                <span className="release-group-feed-separator" aria-hidden="true">·</span>
+                <LinkOut
+                  href={`https://github.com/${group.repoId}/releases.atom`}
+                  allowReferrer={true}
+                  className="release-group-feed-link"
+                  aria-label={`${name} releases Atom feed`}
+                >
+                  <FeedMark className="release-group-feed-icon" aria-hidden="true" />
+                  atom
+                </LinkOut>
+              </span>
+            </div>
             {group.description && (
               <p className="release-project-description">{group.description}</p>
             )}
@@ -108,7 +133,8 @@ export function LatestReleases() {
               })}
             </ul>
           </li>
-        ))}
+          );
+        })}
       </ul>
     </section>
   );
