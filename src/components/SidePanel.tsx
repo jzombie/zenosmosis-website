@@ -6,7 +6,7 @@ import type {
   GitHubActivityItem,
   GitHubHighlight,
 } from '../services/githubApi';
-import { appConfig, cratesPersonalUrl, devtoPersonalUrl, githubPersonalUrl } from '../config/appConfig';
+import { appConfig, cratesPersonalUrl, githubPersonalUrl } from '../config/appConfig';
 import { LanguageDistributionChart } from './charts/LanguageDistributionChart';
 import { ContributorImpactChart } from './charts/ContributorImpactChart';
 import { CrateDownloadTrends } from './charts/CrateDownloadTrends';
@@ -187,14 +187,6 @@ export function SidePanel() {
                   relMe
                 >
                   crates.io Profile
-                </LinkOut>
-                <LinkOut
-                  className="profile-link"
-                  href={devtoPersonalUrl}
-                  allowReferrer={false}
-                  relMe
-                >
-                  dev.to Profile
                 </LinkOut>
               </div>
               <div className="activity-section">
