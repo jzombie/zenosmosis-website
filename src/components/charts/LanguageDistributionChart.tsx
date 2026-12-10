@@ -31,18 +31,26 @@ export function LanguageDistributionChart({ data }: LanguageDistributionChartPro
   const radius = 42;
   const circumference = 2 * Math.PI * radius;
 
-  // Precompute each segment's dash geometry up front so rendering stays pure
-  // (no reassignment of a running offset while mapping over the data).
-  const lengths = data.map((slice) => circumference * (slice.bytes / totalBytes));
-  const segments = data.map((slice, index) => {
-    const length = lengths[index];
-    const offset = lengths.slice(0, index).reduce((sum, value) => sum + value, 0);
-    return {
-      language: slice.language,
-      dashArray: `${length} ${circumference - length}`,
-      dashOffset: -offset,
-    };
-  });
+  // Precompute each segment's dash geometry up front in a single pass so
+  // rendering stays pure (no reassignment of a running offset while mapping).
+  interface ChartSegment {
+    language: string;
+    dashArray: string;
+    dashOffset: number;
+  }
+
+  const { segments } = data.reduce<{ offset: number; segments: ChartSegment[] }>(
+    (acc, slice) => {
+      const length = circumference * (slice.bytes / totalBytes);
+      acc.segments.push({
+        language: slice.language,
+        dashArray: `${length} ${circumference - length}`,
+        dashOffset: -acc.offset,
+      });
+      return { offset: acc.offset + length, segments: acc.segments };
+    },
+    { offset: 0, segments: [] },
+  );
 
   return (
     <div className="chart-card language-chart">

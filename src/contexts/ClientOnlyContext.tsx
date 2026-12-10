@@ -9,6 +9,9 @@ function subscribe() {
   };
 }
 
+const CLIENT_VALUE = { isClient: true } as const;
+const SERVER_VALUE = { isClient: false } as const;
+
 export function ClientOnlyProvider({ children }: { children: ReactNode }) {
   // True in the browser, false during server rendering. Unlike setState in an
   // effect, this is tearing-safe and hydration-safe by design.
@@ -19,7 +22,7 @@ export function ClientOnlyProvider({ children }: { children: ReactNode }) {
   );
 
   return (
-    <ClientOnlyContext.Provider value={{ isClient }}>
+    <ClientOnlyContext.Provider value={isClient ? CLIENT_VALUE : SERVER_VALUE}>
       {children}
     </ClientOnlyContext.Provider>
   );

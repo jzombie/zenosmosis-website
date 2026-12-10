@@ -81,7 +81,7 @@ jobs:
         if: steps.gate.outputs.should_build == 'true'
         uses: actions/setup-node@v4
         with:
-          node-version: '>=22.18.0'
+          node-version: '26'
           cache: npm
 
       - name: Install dependencies

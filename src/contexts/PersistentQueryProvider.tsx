@@ -16,8 +16,11 @@ const DEFAULT_OPTIONS: DefaultOptions = {
     staleTime: queryCacheConfig.staleTimeMs,
     gcTime: queryCacheConfig.gcTimeMs,
     retry: (failureCount, error: unknown) => {
-      const err = error as { status?: unknown; response?: { status?: unknown } };
-      const rawStatus = typeof err.status === 'number' ? err.status : err.response?.status;
+      const err =
+        error !== null && typeof error === 'object'
+          ? (error as { status?: unknown; response?: { status?: unknown } })
+          : undefined;
+      const rawStatus = typeof err?.status === 'number' ? err.status : err?.response?.status;
       const status = typeof rawStatus === 'number' ? rawStatus : undefined;
       if (status === 403 || status === 429) {
         return false;
