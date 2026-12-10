@@ -2,7 +2,7 @@ import { projects } from '../projects'
 import { appConfig, cratesPersonalProfileUrl, devtoPersonalUrl, githubPersonalUrl } from '../config/appConfig'
 import { getBaseUrl, toAbsoluteUrl } from './urlHelpers'
 import { graphSnapshot, } from '../data/graphSnapshot'
-import { repoIdForUrl } from './graphMeta'
+import { graphProjects, repoIdForUrl, markdownToPlainText, truncateText } from './graphMeta'
 import logoPath from '../assets/zenOSmosis-logo.svg'
 
 export function generateStructuredData() {
@@ -138,8 +138,28 @@ export function generateStructuredData() {
         const crateUrls = (project.crates ?? []).map(
           (crate) => `https://crates.io/crates/${crate}`
         )
-        const meta = (graphSnapshot.projects as unknown as Record<string, { stars: number; pushedAt: string | null; releasesTotal: number; releases: { tag: string; name: string; publishedAt: string | null; url: string | null; track: string; description: string | null }[] }>)[repoIdForUrl(project.repoUrl)] ?? null
+        const meta = graphProjects[repoIdForUrl(project.repoUrl)] ?? null
         const primary = meta?.releases?.[0] ?? null
+        // Concise JSON-LD summaries: the full capped notes already live in
+        // the SSR <body> <details> DOM for crawlers, so <head> JSON-LD stays
+        // lean (<=500 chars per Article) to avoid delaying <body> parsing
+        // and LCP. Canonical release URLs remain the source of truth.
+        const JSONLD_ARTICLE_BODY_CAP = 500
+        const releaseArticles = (meta?.releases ?? [])
+          .filter((r) => typeof r.description === 'string' && r.description.trim())
+          .slice(0, 4)
+          .map((r) => ({
+            '@type': 'Article' as const,
+            headline: r.name && r.name !== r.tag ? `${project.name} ${r.tag} — ${r.name}` : `${project.name} ${r.tag}`,
+            ...(r.url ? { url: r.url } : {}),
+            ...(r.publishedAt ? { datePublished: r.publishedAt } : {}),
+            author: { '@id': authorId },
+            articleBody: truncateText(
+              markdownToPlainText(r.description as string),
+              JSONLD_ARTICLE_BODY_CAP,
+            ),
+          }))
+          .filter((a) => a.articleBody.length > 0)
 
         return {
           '@type': 'SoftwareSourceCode',
@@ -165,6 +185,12 @@ export function generateStructuredData() {
           ...(meta?.pushedAt ? { dateModified: meta.pushedAt } : {}),
           ...(primary?.tag ? { softwareVersion: primary.tag } : {}),
           ...(primary?.url ? { releaseNotes: primary.url } : {}),
+          ...(releaseArticles.length > 0
+            ? {
+                subjectOf:
+                  releaseArticles.length === 1 ? releaseArticles[0] : releaseArticles,
+              }
+            : {}),
           author: { '@id': authorId },
           maintainer: { '@id': authorId },
           isPartOf: { '@id': websiteId },

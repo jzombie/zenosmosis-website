@@ -2,7 +2,7 @@ import { projects } from '../projects';
 import { LinkOut } from './LinkOut';
 import { githubPersonalUrl } from '../config/appConfig';
 import { FeedMark } from './icons/BrandIcons';
-import { graphProjects, graphGeneratedAt, repoIdForUrl, formatShortDate, formatPollDateTime, markdownExcerpt, markdownToPlainText, type GraphReleaseMeta } from '../utils/graphMeta';
+import { graphProjects, graphGeneratedAt, repoIdForUrl, formatShortDate, formatPollDateTime, markdownToPlainText, truncateText, FULL_RELEASE_NOTES_CAP, type GraphReleaseMeta } from '../utils/graphMeta';
 import './LatestReleases.css';
 
 const MAX_GROUPS = 8;
@@ -109,37 +109,69 @@ export function LatestReleases() {
                   typeof release.description === 'string' && release.description.trim()
                     ? release.description.trim()
                     : null;
-                const excerpt = description ? markdownExcerpt(description) : null;
-                const fullText = description ? markdownToPlainText(description) : null;
-                const body = (
-                  <>
-                    <span className="release-track-row">
-                      <span className="release-bracket" aria-hidden="true">
-                        └─
-                      </span>
-                      <span className="release-tag">{label}</span>
-                      {date && <span className="release-date">{date}</span>}
+                // Single-pass parse: plain text once, then derive both the
+                // visible excerpt and the capped <details> body from it.
+                const rawFull = description ? markdownToPlainText(description) : null;
+                const excerpt = rawFull ? truncateText(rawFull, 220) : null;
+                // Crawler-visible full text: plain-text body capped so a huge
+                // upstream changelog can't bloat SSR HTML (LCP). Shown via
+                // native <details> — no JS needed, keyboard-accessible, and
+                // present in the DOM for search engines (unlike title="").
+                const fullText = rawFull ? truncateText(rawFull, FULL_RELEASE_NOTES_CAP) : null;
+                const wasCapped = Boolean(rawFull && rawFull.length > FULL_RELEASE_NOTES_CAP);
+                const hasMore = Boolean(rawFull && excerpt && rawFull !== excerpt);
+                const heading = (
+                  <span className="release-track-row">
+                    <span className="release-bracket" aria-hidden="true">
+                      └─
                     </span>
-                    {excerpt && (
-                      <span className="release-description" title={fullText ?? excerpt}>
-                        {excerpt}
-                      </span>
-                    )}
-                  </>
+                    <span className="release-tag">{label}</span>
+                    {date && <span className="release-date">{date}</span>}
+                  </span>
                 );
                 return (
                   <li key={`${group.repoId}@${release.tag}`} className="release-track">
-                    {release.url ? (
-                      <LinkOut
-                        href={release.url}
-                        allowReferrer={true}
-                        className="release-track-link"
-                      >
-                        {body}
-                      </LinkOut>
-                    ) : (
-                      <span className="release-track-link">{body}</span>
-                    )}
+                    <div className="release-track-link">
+                      {release.url ? (
+                        <LinkOut
+                          href={release.url}
+                          allowReferrer={true}
+                          className="release-track-heading-link"
+                        >
+                          {heading}
+                        </LinkOut>
+                      ) : (
+                        heading
+                      )}
+                      {excerpt && (
+                        <span className="release-description">
+                          {excerpt}
+                        </span>
+                      )}
+                      {hasMore && fullText && (
+                        <details className="release-more">
+                          <summary
+                            className="release-more-summary"
+                            aria-label={`Show full release notes for ${name} ${label}`}
+                          >
+                            Show full notes
+                          </summary>
+                          <p className="release-full">{fullText}</p>
+                          {release.url && (
+                            <LinkOut
+                              href={release.url}
+                              allowReferrer={true}
+                              className="release-more-link"
+                              aria-label={`Read full release notes for ${name} ${label} on GitHub`}
+                            >
+                              {wasCapped
+                                ? 'Continued on GitHub — read full notes'
+                                : 'Read full notes on GitHub'}
+                            </LinkOut>
+                          )}
+                        </details>
+                      )}
+                    </div>
                   </li>
                 );
               })}

@@ -2,7 +2,7 @@
 
 > Open-source infrastructure, terminals, storage, and ML pipelines — reusable pieces of one cohesive system, built in the open. Built for systems engineers and curious builders.
 
-zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://zenosmosis.com, with long-form notes at https://blog.zenosmosis.com. This is the complete version of https://zenosmosis.com/llms.txt, generated at build time from the site’s own data (src/projects.ts, src/config/appConfig.ts) — the same sources behind the homepage and its JSON-LD graph — spliced with portfolio-graph.json schema v14, generated 2026-12-10T04:41:55.816454416Z.
+zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://zenosmosis.com, with long-form notes at https://blog.zenosmosis.com. This is the complete version of https://zenosmosis.com/llms.txt, generated at build time from the site’s own data (src/projects.ts, src/config/appConfig.ts) — the same sources behind the homepage and its JSON-LD graph — spliced with portfolio-graph.json schema v15, generated 2026-12-10T19:30:41.442241491Z.
 
 ## Main
 
@@ -16,7 +16,7 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - languages: Rust
   - stack: WASM, WebSocket, Real-time Networking
   - crate: https://crates.io/crates/muxio
-  - stars: 37
+  - stars: 38
   - updated: 2026-12-07T10:53:23Z
   - topics: rpc-framework, wasm-rpc, websocket-client, websocket-server
   - license: Apache-2.0
@@ -28,13 +28,13 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - stack: MCP, SSH, Remote Execution
   - crate: https://crates.io/crates/oxdock
   - stars: 1
-  - updated: 2026-12-10T03:40:49Z
+  - updated: 2026-12-10T16:13:01Z
   - release: v0.50.1-alpha (2026-12-10T02:43:50Z) https://github.com/jzombie/rust-oxdock/releases/tag/v0.50.1-alpha
     ## [0.50.1-alpha] - 2026-12-09 ### Dependencies - Routine dependency refresh with no script-visible changes.
   - topics: build-tools, containerless-build, dockerfile-syntax, dsl, mcp-server, process-orchestration, rust-macro
   - license: Apache-2.0
-  - layer: middleware
-  - connects to: [rust-line-ending](https://github.com/jzombie/rust-line-ending) (manifest), [rust-muxio](https://github.com/jzombie/rust-muxio) (manifest)
+  - layer: middleware+application
+  - connects to: [rust-cache-manager](https://github.com/jzombie/rust-cache-manager) (manifest), [rust-line-ending](https://github.com/jzombie/rust-line-ending) (manifest), [rust-muxio](https://github.com/jzombie/rust-muxio) (manifest)
   - used by: [jzombie](https://github.com/jzombie/jzombie) (workflow), [jzombie](https://github.com/jzombie/jzombie) (docs), [jzombie-graph](https://github.com/jzombie/jzombie-graph) (manifest), [jzombie-graph](https://github.com/jzombie/jzombie-graph) (workflow), [jzombie-graph](https://github.com/jzombie/jzombie-graph) (docs), [term-wm](https://github.com/jzombie/term-wm) (manifest), [zenosmosis-website](https://github.com/jzombie/zenosmosis-website) (workflow)
 - [reqwest-drive](https://github.com/jzombie/rust-reqwest-drive): Caching, throttling, and backoff middleware for reqwest backed by a SIMD single-file store.
   - languages: Rust
@@ -83,7 +83,7 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - stack: QEMU, Windows 11, OpenSSH
   - crate: https://crates.io/crates/windows-headless
   - stars: 1
-  - updated: 2026-12-06T04:23:16Z
+  - updated: 2026-12-10T18:28:03Z
   - topics: command-line-utilities, headless, provisioning, ssh, unattended-installation, virtualization, windows-11, windows-headless
   - license: Apache-2.0
   - layer: application
@@ -216,7 +216,7 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - topics: artifact-cache, cache, caching, development-tools, eviction-policy, filesystem, workspace
   - license: Apache-2.0
   - layer: foundation
-  - used by: [jzombie](https://github.com/jzombie/jzombie) (docs), [rust-reqwest-drive](https://github.com/jzombie/rust-reqwest-drive) (manifest), [rust-triplets](https://github.com/jzombie/rust-triplets) (manifest), [windows-headless](https://github.com/jzombie/windows-headless) (manifest)
+  - used by: [jzombie](https://github.com/jzombie/jzombie) (docs), [rust-oxdock](https://github.com/jzombie/rust-oxdock) (manifest), [rust-reqwest-drive](https://github.com/jzombie/rust-reqwest-drive) (manifest), [rust-triplets](https://github.com/jzombie/rust-triplets) (manifest), [windows-headless](https://github.com/jzombie/windows-headless) (manifest)
 - [rust-cargo-pkg-info-struct-builder](https://github.com/jzombie/rust-cargo-pkg-info-struct-builder): A Rust build-time dependency injector that provides structured access to Cargo package metadata at runtime.
   - language: Rust
   - homepage: https://crates.io/crates/cargo-pkg-info-struct-builder

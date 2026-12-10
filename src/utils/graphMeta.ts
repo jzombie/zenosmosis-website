@@ -99,3 +99,11 @@ export function markdownToPlainText(markdown: string): string {
 export function markdownExcerpt(markdown: string, maxLength = 220): string {
   return truncateText(markdownToPlainText(markdown), maxLength);
 }
+
+/**
+ * Cap for crawler-visible full release text (UI <details> + JSON-LD
+ * articleBody). Upstream bodies (e.g. QEMU changelog) can run many KB;
+ * beyond this we cut and link out to the canonical GitHub release so
+ * SSR HTML stays lean (LCP) and we don't try to outrank upstream.
+ */
+export const FULL_RELEASE_NOTES_CAP = 4000;

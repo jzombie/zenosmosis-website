@@ -152,12 +152,13 @@
   font-size: 0.85rem;
 }
 
-a.release-track-link:hover .release-tag {
-  color: var(--accent-primary);
+.release-track-heading-link {
+  color: inherit;
+  text-decoration: none;
 }
 
-span.release-track-link {
-  cursor: default;
+a.release-track-heading-link:hover .release-tag {
+  color: var(--accent-primary);
 }
 
 .release-track-row {
@@ -173,6 +174,48 @@ span.release-track-link {
   font-size: 0.8rem;
   line-height: 1.55;
   color: var(--color-white-soft);
+}
+
+.release-more {
+  margin: 0 0 0.4rem 1.7rem;
+  padding-left: 0.7rem;
+  border-left: 2px solid var(--border-accent-primary);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--color-white-soft);
+}
+
+.release-more-summary {
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-size: 0.78rem;
+  color: inherit;
+}
+
+.release-more[open] > .release-more-summary {
+  font-weight: 600;
+}
+
+.release-more-summary:hover {
+  color: var(--accent-primary);
+}
+
+.release-full {
+  margin: 0.35rem 0 0.25rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.release-more-link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-size: 0.78rem;
+}
+
+.release-more-link:hover {
+  color: var(--accent-primary);
 }
 
 .release-bracket {
