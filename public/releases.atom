@@ -4,13 +4,61 @@
   <link rel="alternate" type="text/html" href="https://zenosmosis.com/" />
   <link rel="self" type="application/atom+xml" href="https://zenosmosis.com/releases.atom" />
   <id>https://zenosmosis.com/releases.atom</id>
-  <updated>2026-12-09T19:11:31.000Z</updated>
+  <updated>2026-12-10T02:43:50.000Z</updated>
   <author>
     <name>Jeremy Harris</name>
     <uri>https://zenosmosis.com</uri>
     <email>info@zenosmosis.com</email>
   </author>
   <subtitle>GitHub releases across the zenOSmosis portfolio (portfolio-graph.json) merged with long-form notes from the blog.</subtitle>
+  <entry>
+    <title>OxDock v0.50.1-alpha — 0.50.1-alpha</title>
+    <link rel="alternate" type="text/html" href="https://github.com/jzombie/rust-oxdock/releases/tag/v0.50.1-alpha" />
+    <id>https://github.com/jzombie/rust-oxdock/releases/tag/v0.50.1-alpha</id>
+    <updated>2026-12-10T02:43:50.000Z</updated>
+    <category term="release" />
+    <category term="jzombie/rust-oxdock" />
+    <summary>Routine dependency refresh with no script-visible changes.</summary>
+  </entry>
+  <entry>
+    <title>OxDock v0.50.0-alpha — 0.50.0-alpha</title>
+    <link rel="alternate" type="text/html" href="https://github.com/jzombie/rust-oxdock/releases/tag/v0.50.0-alpha" />
+    <id>https://github.com/jzombie/rust-oxdock/releases/tag/v0.50.0-alpha</id>
+    <updated>2026-12-10T00:32:50.000Z</updated>
+    <category term="release" />
+    <category term="jzombie/rust-oxdock" />
+    <summary>Host-module types and record schemas are strictly import-scoped: HostModule entries no longer register globally visible bare NAME entries. Unimported modules leave both bare NAME and MODULE::TYPE unknown. After IMPORT [MOD], MODULE::TYPE resolves directly and bare NAME resolves w…</summary>
+  </entry>
+  <entry>
+    <title>lab-qemu-portable qemu-v11.1.4-77 — QEMU 11.1.4 portable rebuild 77 (native)</title>
+    <link rel="alternate" type="text/html" href="https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.1.4-77" />
+    <id>https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.1.4-77</id>
+    <updated>2026-12-09T23:44:18.000Z</updated>
+    <category term="release" />
+    <category term="jzombie/lab-qemu-portable" />
+    <category term="qemu" />
+    <summary>Add bare upstream release notes generation and publishing (#13) (#13) Add support for generating unformatted bare upstream release notes and publishing them as standalone release assets (upstream-release-notes.md) across QEMU, wimlib, and virtio-win build workflows. Portable zero…</summary>
+  </entry>
+  <entry>
+    <title>lab-qemu-portable wimlib-v1.14.5-62 — wimlib 1.14.5 portable rebuild 62</title>
+    <link rel="alternate" type="text/html" href="https://github.com/jzombie/lab-qemu-portable/releases/tag/wimlib-v1.14.5-62" />
+    <id>https://github.com/jzombie/lab-qemu-portable/releases/tag/wimlib-v1.14.5-62</id>
+    <updated>2026-12-09T22:16:57.000Z</updated>
+    <category term="release" />
+    <category term="jzombie/lab-qemu-portable" />
+    <category term="wimlib" />
+    <summary>Add bare upstream release notes generation and publishing (#13) (#13) Add support for generating unformatted bare upstream release notes and publishing them as standalone release assets (upstream-release-notes.md) across QEMU, wimlib, and virtio-win build workflows. Portable zero…</summary>
+  </entry>
+  <entry>
+    <title>lab-qemu-portable qemu-v11.1.4-75 — QEMU 11.1.4 portable rebuild 75 (native)</title>
+    <link rel="alternate" type="text/html" href="https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.1.4-75" />
+    <id>https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.1.4-75</id>
+    <updated>2026-12-09T21:15:30.000Z</updated>
+    <category term="release" />
+    <category term="jzombie/lab-qemu-portable" />
+    <category term="qemu" />
+    <summary>Add automated upstream release notes fetching and testing (#12) Automate fetching and converting release notes for QEMU, wimlib, and virtio-win. Portable zero-install QEMU 11.1.4 (native targets). Native: host-arch emulator only (x86_64 on Intel, aarch64 on ARM) + qemu-img + SeaB…</summary>
+  </entry>
   <entry>
     <title>lab-qemu-portable wimlib-v1.14.5-60 — wimlib 1.14.5 portable rebuild 60</title>
     <link rel="alternate" type="text/html" href="https://github.com/jzombie/lab-qemu-portable/releases/tag/wimlib-v1.14.5-60" />
@@ -163,16 +211,6 @@
     <summary>[breaking] FUNC callee isolation (#322): the only thing crossing a function boundary is explicit arguments. Same module or across modules, no distinction: no ambient WORKSPACE, WORKDIR, ENV, or outer-variable leakage. Module init runs isolated in the snapshot jail, and the select…</summary>
   </entry>
   <entry>
-    <title>lab-qemu-portable drivers-20261123 — virtio-win driver pack (drivers-20261123)</title>
-    <link rel="alternate" type="text/html" href="https://github.com/jzombie/lab-qemu-portable/releases/tag/drivers-20261123" />
-    <id>https://github.com/jzombie/lab-qemu-portable/releases/tag/drivers-20261123</id>
-    <updated>2026-11-23T07:15:12.000Z</updated>
-    <category term="release" />
-    <category term="jzombie/lab-qemu-portable" />
-    <category term="drivers" />
-    <summary>Verified mirror of the virtio-win driver ISO (virtio-win.iso + virtio-win.iso.sha256 + SOURCES.txt) rsynced from fedorapeople stable-virtio. For headless Windows installs: attach as a second cdrom alongside the installer ISO and your Autounattend.xml drive. Drop-in replacement fo…</summary>
-  </entry>
-  <entry>
     <title>My GitHub Profile Updates Itself While I Sleep</title>
     <link rel="alternate" type="text/html" href="https://blog.zenosmosis.com/posts/14-github-profile-that-updates-itself/" />
     <id>https://blog.zenosmosis.com/posts/14-github-profile-that-updates-itself/</id>
@@ -194,34 +232,6 @@
     <category term="release" />
     <category term="jzombie/rust-oxdock" />
     <summary>STD::IS_FILE($path), STD::IS_DIR($path), and STD::EXISTS($path) predicates (#310): no-follow workspace probes sharing PATH_TYPE&apos;s rule, so a symlink is neither file nor directory (false for IS_FILE/IS_DIR, true for EXISTS). Missing or unresolvable paths read false, never error. A…</summary>
-  </entry>
-  <entry>
-    <title>OxDock v0.42.0-alpha — 0.42.0-alpha</title>
-    <link rel="alternate" type="text/html" href="https://github.com/jzombie/rust-oxdock/releases/tag/v0.42.0-alpha" />
-    <id>https://github.com/jzombie/rust-oxdock/releases/tag/v0.42.0-alpha</id>
-    <updated>2026-11-19T02:21:29.000Z</updated>
-    <category term="release" />
-    <category term="jzombie/rust-oxdock" />
-    <summary>STD::GET($map, $key, $default) function (pure) (#307): reads one map entry with a default for missing keys, so optional flags cost one line instead of a HAS_KEY plus index plus rebind triple. Present keys return their value verbatim with no coercion; absent keys return default. T…</summary>
-  </entry>
-  <entry>
-    <title>OxDock v0.41.0-alpha — 0.41.0-alpha</title>
-    <link rel="alternate" type="text/html" href="https://github.com/jzombie/rust-oxdock/releases/tag/v0.41.0-alpha" />
-    <id>https://github.com/jzombie/rust-oxdock/releases/tag/v0.41.0-alpha</id>
-    <updated>2026-11-18T00:12:01.000Z</updated>
-    <category term="release" />
-    <category term="jzombie/rust-oxdock" />
-    <summary>Verbatim script arguments with STD::ARGV() (#226): everything after SCRIPT is a script arg, never an interpreter flag, so oxdock [OPTIONS] [--] [SCRIPT] [-- script-args...] stages the tail per run and LET $args: LIST&lt;STRING&gt; = ARGV() reads it script-side. One leading -- after the…</summary>
-  </entry>
-  <entry>
-    <title>lab-qemu-portable drivers-20261116 — virtio-win driver pack (drivers-20261116)</title>
-    <link rel="alternate" type="text/html" href="https://github.com/jzombie/lab-qemu-portable/releases/tag/drivers-20261116" />
-    <id>https://github.com/jzombie/lab-qemu-portable/releases/tag/drivers-20261116</id>
-    <updated>2026-11-16T07:07:29.000Z</updated>
-    <category term="release" />
-    <category term="jzombie/lab-qemu-portable" />
-    <category term="drivers" />
-    <summary>Verified mirror of the virtio-win driver ISO (virtio-win.iso + virtio-win.iso.sha256 + SOURCES.txt) rsynced from fedorapeople stable-virtio. For headless Windows installs: attach as a second cdrom alongside the installer ISO and your Autounattend.xml drive. Drop-in replacement fo…</summary>
   </entry>
   <entry>
     <title>windows-headless Alpha: An SSH-ready Windows 11 VM from a Retail ISO</title>
@@ -252,16 +262,6 @@
     <category term="systems-design" />
     <category term="magnet-vector" />
     <summary>For engineers who blank in interviews: I turned police interview tactics on myself to capture dense, auditable career history in plain text.</summary>
-  </entry>
-  <entry>
-    <title>lab-qemu-portable qemu-v11.1.3-62 — QEMU 11.1.3 portable rebuild 62 (native)</title>
-    <link rel="alternate" type="text/html" href="https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.1.3-62" />
-    <id>https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.1.3-62</id>
-    <updated>2026-11-12T21:19:47.000Z</updated>
-    <category term="release" />
-    <category term="jzombie/lab-qemu-portable" />
-    <category term="qemu" />
-    <summary>Fix Windows ARM64 arch detection: use $MSYSTEM, not uname (#9) Fix Windows ARM64 arch detection: use $MSYSTEM, not uname On the windows-11-arm runner the MSYS2 runtime is an x86_64 build running under emulation, so uname -m reports x86_64 even though the host and the compiled exe…</summary>
   </entry>
   <entry>
     <title>How to Force Unmount SSHFS on Mac (And Fix &quot;Device Busy&quot; Frozen Terminals)</title>
