@@ -174,7 +174,7 @@ export async function generateLlms(graphInput: PortfolioGraph | null | undefined
       graph = await fetchGraph();
     } catch (err) {
       if (process.env.CI) {
-        throw new Error(`portfolio graph fetch failed: ${(err as Error).message}`);
+        throw new Error(`portfolio graph fetch failed: ${(err as Error).message}`, { cause: err });
       }
       console.warn(`[llms] graph fetch failed (${(err as Error).message}); local data only.`);
     }

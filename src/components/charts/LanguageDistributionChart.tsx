@@ -30,7 +30,27 @@ export function LanguageDistributionChart({ data }: LanguageDistributionChartPro
 
   const radius = 42;
   const circumference = 2 * Math.PI * radius;
-  let accumulatedLength = 0;
+
+  // Precompute each segment's dash geometry up front in a single pass so
+  // rendering stays pure (no reassignment of a running offset while mapping).
+  interface ChartSegment {
+    language: string;
+    dashArray: string;
+    dashOffset: number;
+  }
+
+  const { segments } = data.reduce<{ offset: number; segments: ChartSegment[] }>(
+    (acc, slice) => {
+      const length = circumference * (slice.bytes / totalBytes);
+      acc.segments.push({
+        language: slice.language,
+        dashArray: `${length} ${circumference - length}`,
+        dashOffset: -acc.offset,
+      });
+      return { offset: acc.offset + length, segments: acc.segments };
+    },
+    { offset: 0, segments: [] },
+  );
 
   return (
     <div className="chart-card language-chart">
@@ -41,26 +61,20 @@ export function LanguageDistributionChart({ data }: LanguageDistributionChartPro
         aria-label="Language distribution pie chart"
       >
         <circle className="language-chart-background" cx="60" cy="60" r={radius} strokeWidth={18} />
-        {data.map((slice, index) => {
-          const length = circumference * (slice.bytes / totalBytes);
-          const dashArray = `${length} ${circumference - length}`;
-          const circle = (
-            <circle
-              key={slice.language}
-              className="language-chart-segment"
-              cx="60"
-              cy="60"
-              r={radius}
-              stroke={CHART_COLORS[index % CHART_COLORS.length]}
-              strokeWidth={18}
-              strokeDasharray={dashArray}
-              strokeDashoffset={-accumulatedLength}
-              transform="rotate(-90 60 60)"
-            />
-          );
-          accumulatedLength += length;
-          return circle;
-        })}
+        {segments.map((segment, index) => (
+          <circle
+            key={segment.language}
+            className="language-chart-segment"
+            cx="60"
+            cy="60"
+            r={radius}
+            stroke={CHART_COLORS[index % CHART_COLORS.length]}
+            strokeWidth={18}
+            strokeDasharray={segment.dashArray}
+            strokeDashoffset={segment.dashOffset}
+            transform="rotate(-90 60 60)"
+          />
+        ))}
       </svg>
 
       <ul className="language-chart-legend">

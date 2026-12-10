@@ -1,37 +1,40 @@
-import { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
+import { useSyncExternalStore, type ReactNode } from 'react';
+import { ClientOnlyContext, useClientOnly } from './useClientOnly';
 
-interface ClientOnlyContextValue {
-  isClient: boolean;
+function subscribe() {
+  // The client-only snapshot never changes within an environment, so there
+  // is nothing to subscribe to.
+  return function unsubscribe() {
+    // No cleanup needed.
+  };
 }
 
-const ClientOnlyContext = createContext<ClientOnlyContextValue>({ isClient: false });
+const CLIENT_VALUE = { isClient: true } as const;
+const SERVER_VALUE = { isClient: false } as const;
 
 export function ClientOnlyProvider({ children }: { children: ReactNode }) {
-  const [isClient, setIsClient] = useState(false);
-
-  useEffect(() => {
-    // This only runs in the browser after hydration
-    setIsClient(true);
-  }, []);
+  // True in the browser, false during server rendering. Unlike setState in an
+  // effect, this is tearing-safe and hydration-safe by design.
+  const isClient = useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => false,
+  );
 
   return (
-    <ClientOnlyContext.Provider value={{ isClient }}>
+    <ClientOnlyContext.Provider value={isClient ? CLIENT_VALUE : SERVER_VALUE}>
       {children}
     </ClientOnlyContext.Provider>
   );
 }
 
-export function useClientOnly() {
-  return useContext(ClientOnlyContext);
-}
-
 // Wrapper component that only renders children on the client
 export function ClientOnly({ children }: { children: ReactNode }) {
   const { isClient } = useClientOnly();
-  
+
   if (!isClient) {
     return null;
   }
-  
+
   return <>{children}</>;
 }

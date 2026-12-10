@@ -26,7 +26,7 @@ async function prepareData(): Promise<void> {
     graph = await fetchGraph();
   } catch (err) {
     if (process.env.CI) {
-      throw new Error(`portfolio graph fetch failed: ${(err as Error).message}`);
+      throw new Error(`portfolio graph fetch failed: ${(err as Error).message}`, { cause: err });
     }
     console.warn(`[prepare] graph fetch failed (${(err as Error).message}); generators use fallbacks.`);
   }

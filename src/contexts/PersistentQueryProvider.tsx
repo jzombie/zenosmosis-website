@@ -15,12 +15,17 @@ const DEFAULT_OPTIONS: DefaultOptions = {
   queries: {
     staleTime: queryCacheConfig.staleTimeMs,
     gcTime: queryCacheConfig.gcTimeMs,
-    retry: (failureCount, error: any) => {
-      const status = typeof error?.status === 'number' ? error.status : error?.response?.status
+    retry: (failureCount, error: unknown) => {
+      const err =
+        error !== null && typeof error === 'object'
+          ? (error as { status?: unknown; response?: { status?: unknown } })
+          : undefined;
+      const rawStatus = typeof err?.status === 'number' ? err.status : err?.response?.status;
+      const status = typeof rawStatus === 'number' ? rawStatus : undefined;
       if (status === 403 || status === 429) {
-        return false
+        return false;
       }
-      return failureCount < queryCacheConfig.maxRetryAttempts
+      return failureCount < queryCacheConfig.maxRetryAttempts;
     },
     refetchOnWindowFocus: false,
   },
@@ -34,28 +39,31 @@ export function PersistentQueryProvider({ children }: { children: ReactNode }) {
   const [queryClient] = useState(() => createClient())
   const [isRestoring, setIsRestoring] = useState(true)
 
-  if (typeof window === 'undefined') {
-    return <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
-  }
-
   const persister = useMemo(() => {
+    if (typeof window === 'undefined') {
+      return undefined;
+    }
     const storage = {
       getItem: async (key: string) => window.localStorage.getItem(key),
       setItem: async (key: string, value: string) => {
-        window.localStorage.setItem(key, value)
+        window.localStorage.setItem(key, value);
       },
       removeItem: async (key: string) => {
-        window.localStorage.removeItem(key)
+        window.localStorage.removeItem(key);
       },
-    }
+    };
 
     return createAsyncStoragePersister({
       storage,
       key: queryCacheConfig.storageKey,
-    })
-  }, [])
+    });
+  }, []);
 
-  const maxAge = useMemo(() => queryCacheConfig.persistedMaxAgeMs, [])
+  const maxAge = useMemo(() => queryCacheConfig.persistedMaxAgeMs, []);
+
+  if (typeof window === 'undefined' || !persister) {
+    return <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>;
+  }
 
   return (
     <PersistQueryClientProvider
