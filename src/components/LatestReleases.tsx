@@ -105,20 +105,19 @@ export function LatestReleases() {
                   release.track && !release.tag.startsWith(release.track)
                     ? `${release.track}: ${release.tag}`
                     : release.tag;
-                // Snapshot fields are pre-parsed plain text (build time, real
-                // markdown pipeline) with line breaks retained — render
-                // verbatim with `white-space: pre-wrap` (see CSS). No
-                // client-side parsing.
+                // Snapshot fields are build-time output (real markdown
+                // pipeline): `preview` is plain text, `fullHtml` is
+                // sanitized HTML. Render verbatim — no client-side parsing.
                 const excerpt =
                   typeof release.preview === 'string' && release.preview.length > 0
                     ? release.preview
                     : null;
-                const fullText =
-                  typeof release.full === 'string' && release.full.length > 0
-                    ? release.full
+                const fullHtml =
+                  typeof release.fullHtml === 'string' && release.fullHtml.length > 0
+                    ? release.fullHtml
                     : null;
                 const wasCapped = release.wasCapped === true;
-                const hasMore = Boolean(excerpt && fullText && fullText !== excerpt);
+                const hasMore = release.hasMore === true && fullHtml !== null;
                 const heading = (
                   <span className="release-track-row">
                     <span className="release-bracket" aria-hidden="true">
@@ -147,7 +146,7 @@ export function LatestReleases() {
                           {excerpt}
                         </div>
                       )}
-                      {hasMore && fullText && (
+                      {hasMore && fullHtml && (
                         <details className="release-more">
                           <summary
                             className="release-more-summary"
@@ -155,7 +154,10 @@ export function LatestReleases() {
                           >
                             Show full notes
                           </summary>
-                          <p className="release-full">{fullText}</p>
+                          <div
+                            className="release-full"
+                            dangerouslySetInnerHTML={{ __html: fullHtml }}
+                          />
                           {release.url && (
                             <LinkOut
                               href={release.url}

@@ -6,12 +6,14 @@ export interface GraphReleaseMeta {
   publishedAt: string | null;
   url: string | null;
   track: string;
-  /** Display-ready preview (upstream changelog when present, else body). */
+  /** Display-ready preview: first substantive upstream/body block. */
   preview: string | null;
-  /** Display-ready full notes (complete release body). */
-  full: string | null;
-  /** True when `full` was truncated from a longer body. */
+  /** Display-ready full notes as sanitized HTML (headings demoted). */
+  fullHtml: string | null;
+  /** True when the full-notes text exceeds the text budget. */
   wasCapped: boolean;
+  /** False when the full notes add nothing over the preview. */
+  hasMore: boolean;
 }
 
 export interface GraphProjectMeta {

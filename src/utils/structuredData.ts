@@ -3,7 +3,30 @@ import { appConfig, cratesPersonalProfileUrl, devtoPersonalUrl, githubPersonalUr
 import { getBaseUrl, toAbsoluteUrl } from './urlHelpers'
 import { graphSnapshot, } from '../data/graphSnapshot'
 import { graphProjects, repoIdForUrl, truncateText } from './graphMeta'
+import type { GraphReleaseMeta } from './graphMeta'
 import logoPath from '../assets/zenOSmosis-logo.svg'
+
+/**
+ * Plain-text summary for JSON-LD: precomputed `preview` first; fallback
+ * strips our own build-time sanitized HTML (known allowlist, validated
+ * hrefs, escaped text — tag-stripping is safe here, unlike parsing
+ * markdown). Decodes the five entities the sanitizer emits.
+ */
+function releaseSummaryText(r: Pick<GraphReleaseMeta, 'preview' | 'fullHtml'>): string {
+  if (typeof r.preview === 'string' && r.preview.trim()) return r.preview;
+  if (typeof r.fullHtml === 'string' && r.fullHtml.trim()) {
+    return r.fullHtml
+      .replace(/<[^>]*>/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>')
+      .replace(/&quot;/g, '"')
+      .replace(/&apos;/g, "'")
+      .replace(/&amp;/g, '&');
+  }
+  return '';
+}
 
 export function generateStructuredData() {
   const { site, github } = appConfig
@@ -152,14 +175,9 @@ export function generateStructuredData() {
             // carries it, else the release-body excerpt — parity with
             // feeds, llms-full, and the UI. Collapse to single-line for
             // the JSON string value.
-            const src =
-              typeof r.preview === 'string' && r.preview.trim()
-                ? r.preview
-                : typeof r.full === 'string' && r.full.trim()
-                  ? r.full
-                  : null;
-            if (!src) return [];
-            const flat = src.replace(/\s+/g, ' ').trim();
+            const summary = releaseSummaryText(r);
+            if (!summary) return [];
+            const flat = summary.replace(/\s+/g, ' ').trim();
             if (!flat) return [];
             return [
               {

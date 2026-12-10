@@ -18,7 +18,8 @@ import {
   fetchGraph,
   repoId,
   trackForTag,
-  markdownToPlainTextMultiline,
+  renderSanitizedBlocks,
+  pickPreviewText,
   excerpt,
 } from './lib/build-utils.ts';
 import type { PortfolioGraph, PortfolioGraphNode } from './lib/build-utils.ts';
@@ -28,7 +29,7 @@ const OUT_PATH = join(ROOT, 'src', 'data', 'graphSnapshot.ts');
 
 /** Plain-text lengths baked into the snapshot (chars, Unicode code points). */
 const PREVIEW_CAP = 220;
-const FULL_CAP = 4000;
+const FULL_TEXT_CAP = 4000;
 
 interface TrimmedRelease {
   tag: string;
@@ -36,12 +37,14 @@ interface TrimmedRelease {
   publishedAt: string | null;
   url: string | null;
   track: string;
-  /** Display-ready preview: upstream changelog when present, else release body. */
+  /** Display-ready preview: first substantive upstream/body block. */
   preview: string | null;
-  /** Display-ready full notes: complete release body. Rendered in <details>. */
-  full: string | null;
-  /** True when `full` was truncated from a longer body. */
+  /** Display-ready full notes as sanitized HTML (headings demoted). */
+  fullHtml: string | null;
+  /** True when the full-notes text exceeds the text budget. */
   wasCapped: boolean;
+  /** False when the full notes add nothing over the preview. */
+  hasMore: boolean;
 }
 
 function trimRelease(r: {
@@ -63,21 +66,38 @@ function trimRelease(r: {
     typeof r.upstream_release_notes === 'string' && r.upstream_release_notes.trim()
       ? r.upstream_release_notes.trim()
       : null;
-  // Parse once at build time with the real markdown pipeline — the client
-  // renders these strings verbatim, so no client-side parsing is needed.
-  // Preview prefers the clean upstream changelog (schema v15+, optional).
+  // Parse once per distinct source at build time with the real markdown
+  // pipeline — the client renders these strings verbatim, so no
+  // client-side parsing is needed. Preview prefers the clean upstream
+  // changelog (schema v15+, optional).
   const previewSource = rawUpstream ?? rawDescription;
-  const previewPlain = previewSource ? markdownToPlainTextMultiline(previewSource) : '';
-  const preview = previewPlain ? excerpt(previewPlain, PREVIEW_CAP) : null;
   const fullSource = rawDescription ?? rawUpstream;
-  const fullPlain =
+  const previewBlocks = previewSource ? renderSanitizedBlocks(previewSource) : [];
+  const fullBlocks =
     fullSource === previewSource
-      ? previewPlain
+      ? previewBlocks
       : fullSource
-        ? markdownToPlainTextMultiline(fullSource)
-        : '';
-  const full = fullPlain ? excerpt(fullPlain, FULL_CAP) : null;
-  const wasCapped = Array.from(fullPlain).length > FULL_CAP;
+        ? renderSanitizedBlocks(fullSource)
+        : [];
+  const previewText = pickPreviewText(previewBlocks);
+  const preview = previewText ? excerpt(previewText, PREVIEW_CAP) : null;
+  // Full HTML capped by text budget at block granularity so tags are
+  // never sliced mid-element. The first block is always kept.
+  let used = 0;
+  const htmlParts: string[] = [];
+  for (const b of fullBlocks) {
+    if (used >= FULL_TEXT_CAP && htmlParts.length > 0) break;
+    htmlParts.push(b.html);
+    used += Array.from(b.text).length + 1;
+  }
+  const fullHtml = htmlParts.length > 0 ? htmlParts.join('\n') : null;
+  const totalText = fullBlocks.reduce((acc, b) => acc + Array.from(b.text).length + 1, 0);
+  const wasCapped = totalText > FULL_TEXT_CAP;
+  const fullText = fullBlocks
+    .map((b) => b.text)
+    .filter(Boolean)
+    .join(' ');
+  const hasMore = Boolean(preview && fullText && fullText !== preview);
   return {
     tag: r.tag_name,
     name: typeof r.name === 'string' ? r.name : r.tag_name,
@@ -85,8 +105,9 @@ function trimRelease(r: {
     url: typeof r.url === 'string' ? r.url : null,
     track: trackForTag(r.tag_name),
     preview,
-    full,
+    fullHtml,
     wasCapped,
+    hasMore,
   };
 }
 

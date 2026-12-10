@@ -235,23 +235,23 @@ export async function generateFeeds({
         publishedAt: string | null;
         url: string | null;
         preview: string | null;
-        full: string | null;
+        fullHtml: string | null;
       };
       graph = {
         nodes: Object.entries(snap.projects).map(([id, p]) => ({
           id,
           name: id.split('/')[1] ?? id,
           visible: true,
-          // Snapshot stores display-ready plain text; the feed pipeline
-          // reuses `full` as the release body (plaintext passes through
-          // the markdown pipeline unharmed).
-          recent_releases: ((p.releases ?? []) as SnapshotRelease[]).map(
+          // Snapshot stores display-ready plain-text previews; the feed
+          // pipeline reuses `preview` as the release summary (already
+          // single-line, no markdown parsing needed — see below).
+          recent_releases: ((p.releases ?? []) as readonly SnapshotRelease[]).map(
             (r): PortfolioGraphRelease => ({
               tag_name: r.tag,
               name: r.name,
               published_at: r.publishedAt,
               url: r.url,
-              description: r.full ?? r.preview ?? null,
+              description: r.preview ?? null,
               upstream_release_notes: null,
             }),
           ),
