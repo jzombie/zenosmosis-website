@@ -2,7 +2,7 @@ import { projects } from '../projects';
 import { LinkOut } from './LinkOut';
 import { githubPersonalUrl } from '../config/appConfig';
 import { FeedMark } from './icons/BrandIcons';
-import { graphProjects, graphGeneratedAt, repoIdForUrl, formatShortDate, formatPollDateTime, markdownToPlainText, truncateText, FULL_RELEASE_NOTES_CAP, type GraphReleaseMeta } from '../utils/graphMeta';
+import { graphProjects, graphGeneratedAt, repoIdForUrl, formatShortDate, formatPollDateTime, type GraphReleaseMeta } from '../utils/graphMeta';
 import './LatestReleases.css';
 
 const MAX_GROUPS = 8;
@@ -105,21 +105,20 @@ export function LatestReleases() {
                   release.track && !release.tag.startsWith(release.track)
                     ? `${release.track}: ${release.tag}`
                     : release.tag;
-                const description =
-                  typeof release.description === 'string' && release.description.trim()
-                    ? release.description.trim()
+                // Snapshot fields are pre-parsed plain text (build time, real
+                // markdown pipeline) with line breaks retained — render
+                // verbatim with `white-space: pre-wrap` (see CSS). No
+                // client-side parsing.
+                const excerpt =
+                  typeof release.preview === 'string' && release.preview.length > 0
+                    ? release.preview
                     : null;
-                // Single-pass parse: plain text once, then derive both the
-                // visible excerpt and the capped <details> body from it.
-                const rawFull = description ? markdownToPlainText(description) : null;
-                const excerpt = rawFull ? truncateText(rawFull, 220) : null;
-                // Crawler-visible full text: plain-text body capped so a huge
-                // upstream changelog can't bloat SSR HTML (LCP). Shown via
-                // native <details> — no JS needed, keyboard-accessible, and
-                // present in the DOM for search engines (unlike title="").
-                const fullText = rawFull ? truncateText(rawFull, FULL_RELEASE_NOTES_CAP) : null;
-                const wasCapped = Boolean(rawFull && rawFull.length > FULL_RELEASE_NOTES_CAP);
-                const hasMore = Boolean(rawFull && excerpt && rawFull !== excerpt);
+                const fullText =
+                  typeof release.full === 'string' && release.full.length > 0
+                    ? release.full
+                    : null;
+                const wasCapped = release.wasCapped === true;
+                const hasMore = Boolean(excerpt && fullText && fullText !== excerpt);
                 const heading = (
                   <span className="release-track-row">
                     <span className="release-bracket" aria-hidden="true">
@@ -144,9 +143,9 @@ export function LatestReleases() {
                         heading
                       )}
                       {excerpt && (
-                        <span className="release-description">
+                        <div className="release-description">
                           {excerpt}
-                        </span>
+                        </div>
                       )}
                       {hasMore && fullText && (
                         <details className="release-more">

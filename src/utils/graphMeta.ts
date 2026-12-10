@@ -6,7 +6,12 @@ export interface GraphReleaseMeta {
   publishedAt: string | null;
   url: string | null;
   track: string;
-  description: string | null;
+  /** Display-ready preview (upstream changelog when present, else body). */
+  preview: string | null;
+  /** Display-ready full notes (complete release body). */
+  full: string | null;
+  /** True when `full` was truncated from a longer body. */
+  wasCapped: boolean;
 }
 
 export interface GraphProjectMeta {
@@ -72,38 +77,3 @@ export function truncateText(value: string, maxLength = 180): string {
   const truncated = value.slice(0, maxLength).trimEnd();
   return `${truncated.replace(/[\s.,;:-]*$/, '')}…`;
 }
-
-/**
- * Release bodies are markdown (headers, bullets, code spans). Render a
- * plain-text excerpt: drop header lines, unwrap bullets/quotes, keep link
- * text, then collapse and truncate. Full plain text (no cap) is for tooltips.
- */
-export function markdownToPlainText(markdown: string): string {
-  return markdown
-    .split('\n')
-    .map((line) => line.trim())
-    .filter((line) => line.length > 0 && !line.startsWith('#'))
-    .map((line) =>
-      line
-        .replace(/^\s*(>\s*|[-*+]\s+|\d+\.\s+)/, '')
-        .replace(/`([^`]*)`/g, '$1')
-        .replace(/\[(.*?)\]\(.*?\)/g, '$1')
-        .replace(/(\*\*|__|\*|~~)/g, ''),
-    )
-    .join(' ')
-    .replace(/\s+/g, ' ')
-    .replace(/\s-{3,}\s/g, ' — ')
-    .trim();
-}
-
-export function markdownExcerpt(markdown: string, maxLength = 220): string {
-  return truncateText(markdownToPlainText(markdown), maxLength);
-}
-
-/**
- * Cap for crawler-visible full release text (UI <details> + JSON-LD
- * articleBody). Upstream bodies (e.g. QEMU changelog) can run many KB;
- * beyond this we cut and link out to the canonical GitHub release so
- * SSR HTML stays lean (LCP) and we don't try to outrank upstream.
- */
-export const FULL_RELEASE_NOTES_CAP = 4000;

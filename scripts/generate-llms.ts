@@ -313,11 +313,13 @@ export async function generateLlms(graphInput: PortfolioGraph | null | undefined
           const track = latest.track ? ` (${latest.track})` : '';
           full.push(`  - ${labels.release}${track}: ${latest.tag_name}${when}${where}`);
           const rawDesc =
-            typeof latest.description === 'string' && latest.description.trim()
-              ? latest.description.trim()
-              : typeof latest.body === 'string' && latest.body.trim()
-                ? latest.body.trim()
-                : '';
+            typeof latest.upstream_release_notes === 'string' && latest.upstream_release_notes.trim()
+              ? latest.upstream_release_notes.trim()
+              : typeof latest.description === 'string' && latest.description.trim()
+                ? latest.description.trim()
+                : typeof latest.body === 'string' && latest.body.trim()
+                  ? latest.body.trim()
+                  : '';
           if (rawDesc) {
             // Single-line continuation so the file stays one-fact-per-line;
             // llms-full is the complete variant, so allow generous length.

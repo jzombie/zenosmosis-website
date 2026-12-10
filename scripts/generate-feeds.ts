@@ -37,6 +37,7 @@ import {
   trackForTag,
   stripHtml,
   sanitizeText,
+  collapseWs,
   markdownToPlainText,
   excerpt,
   escapeXml,
@@ -228,18 +229,30 @@ export async function generateFeeds({
       // would couple module load to a generated file (and crash clean
       // checkouts before generation runs).
       const { graphSnapshot: snap } = await import('../src/data/graphSnapshot.ts');
+      type SnapshotRelease = {
+        tag: string;
+        name: string;
+        publishedAt: string | null;
+        url: string | null;
+        preview: string | null;
+        full: string | null;
+      };
       graph = {
         nodes: Object.entries(snap.projects).map(([id, p]) => ({
           id,
           name: id.split('/')[1] ?? id,
           visible: true,
-          recent_releases: (p.releases ?? []).map(
+          // Snapshot stores display-ready plain text; the feed pipeline
+          // reuses `full` as the release body (plaintext passes through
+          // the markdown pipeline unharmed).
+          recent_releases: ((p.releases ?? []) as SnapshotRelease[]).map(
             (r): PortfolioGraphRelease => ({
               tag_name: r.tag,
               name: r.name,
               published_at: r.publishedAt,
               url: r.url,
-              description: r.description,
+              description: r.full ?? r.preview ?? null,
+              upstream_release_notes: null,
             }),
           ),
         })),
@@ -271,13 +284,19 @@ export async function generateFeeds({
         name && name !== r.tag_name ? `${display} ${r.tag_name} — ${name}` : `${display} ${r.tag_name}`,
       );
       const rawDesc =
-        typeof r.description === 'string' && r.description.trim()
-          ? r.description
-          : typeof r.body === 'string'
-            ? r.body
-            : '';
+        typeof r.upstream_release_notes === 'string' && r.upstream_release_notes.trim()
+          ? r.upstream_release_notes
+          : typeof r.description === 'string' && r.description.trim()
+            ? r.description
+            : typeof r.body === 'string'
+              ? r.body
+              : '';
       const track = trackForTag(r.tag_name);
-      const plain = markdownToPlainText(rawDesc);
+      // Offline snapshot data is already display-ready plain text —
+      // never run it back through the markdown pipeline (code-span
+      // backticks are gone, so `<arch>`-style placeholders would parse
+      // as HTML tags and be stripped). Collapse whitespace directly.
+      const plain = graphOffline ? collapseWs(rawDesc) : markdownToPlainText(rawDesc);
       releaseItems.push({
         kind: 'release',
         title,

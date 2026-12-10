@@ -18,11 +18,17 @@ import {
   fetchGraph,
   repoId,
   trackForTag,
+  markdownToPlainTextMultiline,
+  excerpt,
 } from './lib/build-utils.ts';
 import type { PortfolioGraph, PortfolioGraphNode } from './lib/build-utils.ts';
 import { projects } from '../src/projects.ts';
 
 const OUT_PATH = join(ROOT, 'src', 'data', 'graphSnapshot.ts');
+
+/** Plain-text lengths baked into the snapshot (chars, Unicode code points). */
+const PREVIEW_CAP = 220;
+const FULL_CAP = 4000;
 
 interface TrimmedRelease {
   tag: string;
@@ -30,7 +36,12 @@ interface TrimmedRelease {
   publishedAt: string | null;
   url: string | null;
   track: string;
-  description: string | null;
+  /** Display-ready preview: upstream changelog when present, else release body. */
+  preview: string | null;
+  /** Display-ready full notes: complete release body. Rendered in <details>. */
+  full: string | null;
+  /** True when `full` was truncated from a longer body. */
+  wasCapped: boolean;
 }
 
 function trimRelease(r: {
@@ -40,20 +51,42 @@ function trimRelease(r: {
   url?: string | null;
   description?: string | null;
   body?: string | null;
+  upstream_release_notes?: string | null;
 }): TrimmedRelease {
-  const description =
+  const rawDescription =
     typeof r.description === 'string' && r.description.trim()
       ? r.description.trim()
       : typeof r.body === 'string' && r.body.trim()
         ? r.body.trim()
         : null;
+  const rawUpstream =
+    typeof r.upstream_release_notes === 'string' && r.upstream_release_notes.trim()
+      ? r.upstream_release_notes.trim()
+      : null;
+  // Parse once at build time with the real markdown pipeline — the client
+  // renders these strings verbatim, so no client-side parsing is needed.
+  // Preview prefers the clean upstream changelog (schema v15+, optional).
+  const previewSource = rawUpstream ?? rawDescription;
+  const previewPlain = previewSource ? markdownToPlainTextMultiline(previewSource) : '';
+  const preview = previewPlain ? excerpt(previewPlain, PREVIEW_CAP) : null;
+  const fullSource = rawDescription ?? rawUpstream;
+  const fullPlain =
+    fullSource === previewSource
+      ? previewPlain
+      : fullSource
+        ? markdownToPlainTextMultiline(fullSource)
+        : '';
+  const full = fullPlain ? excerpt(fullPlain, FULL_CAP) : null;
+  const wasCapped = Array.from(fullPlain).length > FULL_CAP;
   return {
     tag: r.tag_name,
     name: typeof r.name === 'string' ? r.name : r.tag_name,
     publishedAt: typeof r.published_at === 'string' ? r.published_at : null,
     url: typeof r.url === 'string' ? r.url : null,
     track: trackForTag(r.tag_name),
-    description,
+    preview,
+    full,
+    wasCapped,
   };
 }
 

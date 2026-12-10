@@ -2,7 +2,7 @@ import { projects } from '../projects'
 import { appConfig, cratesPersonalProfileUrl, devtoPersonalUrl, githubPersonalUrl } from '../config/appConfig'
 import { getBaseUrl, toAbsoluteUrl } from './urlHelpers'
 import { graphSnapshot, } from '../data/graphSnapshot'
-import { graphProjects, repoIdForUrl, markdownToPlainText, truncateText } from './graphMeta'
+import { graphProjects, repoIdForUrl, truncateText } from './graphMeta'
 import logoPath from '../assets/zenOSmosis-logo.svg'
 
 export function generateStructuredData() {
@@ -146,19 +146,35 @@ export function generateStructuredData() {
         // and LCP. Canonical release URLs remain the source of truth.
         const JSONLD_ARTICLE_BODY_CAP = 500
         const releaseArticles = (meta?.releases ?? [])
-          .filter((r) => typeof r.description === 'string' && r.description.trim())
           .slice(0, 4)
-          .map((r) => ({
-            '@type': 'Article' as const,
-            headline: r.name && r.name !== r.tag ? `${project.name} ${r.tag} — ${r.name}` : `${project.name} ${r.tag}`,
-            ...(r.url ? { url: r.url } : {}),
-            ...(r.publishedAt ? { datePublished: r.publishedAt } : {}),
-            author: { '@id': authorId },
-            articleBody: truncateText(
-              markdownToPlainText(r.description as string),
-              JSONLD_ARTICLE_BODY_CAP,
-            ),
-          }))
+          .flatMap((r) => {
+            // Preview first: clean upstream changelog when the graph
+            // carries it, else the release-body excerpt — parity with
+            // feeds, llms-full, and the UI. Collapse to single-line for
+            // the JSON string value.
+            const src =
+              typeof r.preview === 'string' && r.preview.trim()
+                ? r.preview
+                : typeof r.full === 'string' && r.full.trim()
+                  ? r.full
+                  : null;
+            if (!src) return [];
+            const flat = src.replace(/\s+/g, ' ').trim();
+            if (!flat) return [];
+            return [
+              {
+                '@type': 'Article' as const,
+                headline:
+                  r.name && r.name !== r.tag
+                    ? `${project.name} ${r.tag} — ${r.name}`
+                    : `${project.name} ${r.tag}`,
+                ...(r.url ? { url: r.url } : {}),
+                ...(r.publishedAt ? { datePublished: r.publishedAt } : {}),
+                author: { '@id': authorId },
+                articleBody: truncateText(flat, JSONLD_ARTICLE_BODY_CAP),
+              },
+            ];
+          })
           .filter((a) => a.articleBody.length > 0)
 
         return {

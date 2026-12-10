@@ -30,6 +30,8 @@ export interface PortfolioGraphRelease {
   url?: string | null;
   description?: string | null;
   body?: string | null;
+  /** Optional clean upstream changelog (schema v15+); only some releases carry it. */
+  upstream_release_notes?: string | null;
 }
 
 export interface PortfolioGraphEdge {
@@ -204,7 +206,7 @@ export function stripHtml(html: string | null | undefined, opts?: { dropHeadings
   }
 }
 
-function collapseWs(s: string): string {
+export function collapseWs(s: string): string {
   return s.replace(/\s+/g, ' ').replace(/\s-{3,}\s/g, ' — ').trim();
 }
 
@@ -234,6 +236,72 @@ export function excerpt(text: string | null | undefined, maxLength: number): str
   const chars = Array.from(t);
   if (chars.length <= maxLength) return t;
   return `${chars.slice(0, maxLength).join('').trimEnd().replace(/[\s.,;:-]*$/, '')}…`;
+}
+
+function walkDomMultiline(nodes: DomNode[] | undefined, buf: string[]): void {
+  for (const n of nodes ?? []) {
+    if (!n || typeof n !== 'object') continue;
+    if (n.type === 'text') {
+      if (typeof n.data === 'string') buf.push(n.data);
+      continue;
+    }
+    if (n.type === 'cdata') {
+      walkDomMultiline(n.children, buf);
+      continue;
+    }
+    if (n.type !== 'tag' && n.type !== 'script' && n.type !== 'style') continue;
+    const name = typeof n.name === 'string' ? n.name.toLowerCase() : '';
+    if (DROP_TAGS.has(name)) continue;
+    if (name === 'img' && typeof n.attribs?.alt === 'string' && n.attribs.alt.trim()) {
+      buf.push(n.attribs.alt);
+      continue;
+    }
+    if (name === 'br') {
+      buf.push('\n');
+      continue;
+    }
+    if (name === 'hr') {
+      buf.push('\n—\n');
+      continue;
+    }
+    const block = BLOCK_TAGS.has(name);
+    if (block) buf.push('\n');
+    walkDomMultiline(n.children, buf);
+    if (block) buf.push('\n');
+  }
+}
+
+/**
+ * Render markdown as multi-line plain text: same `marked` + `htmlparser2`
+ * pipeline as {@link markdownToPlainText}, but block boundaries become
+ * newlines instead of spaces. Callers render with `white-space: pre-wrap`.
+ * Inline markup (emphasis, links, code, inline HTML, images) resolves to
+ * its text content via the parser — no regex stripping involved.
+ */
+export function markdownToPlainTextMultiline(markdown: string | null | undefined): string {
+  const src = sanitizeText(String(markdown ?? ''));
+  if (!src.trim()) return '';
+  try {
+    const rendered = marked.parse(src, { async: false }) as string;
+    const doc = parseDocument(rendered, { decodeEntities: true });
+    const buf: string[] = [];
+    walkDomMultiline(doc.children as unknown as DomNode[], buf);
+    const lines = buf
+      .join('')
+      .split('\n')
+      .map((line) => line.replace(/\s+/g, ' ').trim());
+    const out: string[] = [];
+    for (const line of lines) {
+      if (line === '' && (out.length === 0 || out[out.length - 1] === '')) continue;
+      out.push(line);
+    }
+    while (out.length > 0 && out[0] === '') out.shift();
+    while (out.length > 0 && out[out.length - 1] === '') out.pop();
+    if (out.length > 0) return out.join('\n');
+    return collapseWs(stripHtml(rendered));
+  } catch {
+    return collapseWs(src);
+  }
 }
 
 export function escapeXml(s: string | null | undefined): string {
