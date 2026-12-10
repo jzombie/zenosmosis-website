@@ -2,8 +2,31 @@ import { projects } from '../projects'
 import { appConfig, cratesPersonalProfileUrl, devtoPersonalUrl, githubPersonalUrl } from '../config/appConfig'
 import { getBaseUrl, toAbsoluteUrl } from './urlHelpers'
 import { graphSnapshot, } from '../data/graphSnapshot'
-import { repoIdForUrl } from './graphMeta'
+import { graphProjects, repoIdForUrl, truncateText } from './graphMeta'
+import type { GraphReleaseMeta } from './graphMeta'
 import logoPath from '../assets/zenOSmosis-logo.svg'
+
+/**
+ * Plain-text summary for JSON-LD: precomputed `preview` first; fallback
+ * strips our own build-time sanitized HTML (known allowlist, validated
+ * hrefs, escaped text — tag-stripping is safe here, unlike parsing
+ * markdown). Decodes the five entities the sanitizer emits.
+ */
+function releaseSummaryText(r: Pick<GraphReleaseMeta, 'preview' | 'fullHtml'>): string {
+  if (typeof r.preview === 'string' && r.preview.trim()) return r.preview;
+  if (typeof r.fullHtml === 'string' && r.fullHtml.trim()) {
+    return r.fullHtml
+      .replace(/<[^>]*>/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>')
+      .replace(/&quot;/g, '"')
+      .replace(/&apos;/g, "'")
+      .replace(/&amp;/g, '&');
+  }
+  return '';
+}
 
 export function generateStructuredData() {
   const { site, github } = appConfig
@@ -138,8 +161,39 @@ export function generateStructuredData() {
         const crateUrls = (project.crates ?? []).map(
           (crate) => `https://crates.io/crates/${crate}`
         )
-        const meta = (graphSnapshot.projects as unknown as Record<string, { stars: number; pushedAt: string | null; releasesTotal: number; releases: { tag: string; name: string; publishedAt: string | null; url: string | null; track: string; description: string | null }[] }>)[repoIdForUrl(project.repoUrl)] ?? null
+        const meta = graphProjects[repoIdForUrl(project.repoUrl)] ?? null
         const primary = meta?.releases?.[0] ?? null
+        // Concise JSON-LD summaries: the full capped notes already live in
+        // the SSR <body> <details> DOM for crawlers, so <head> JSON-LD stays
+        // lean (<=500 chars per Article) to avoid delaying <body> parsing
+        // and LCP. Canonical release URLs remain the source of truth.
+        const JSONLD_ARTICLE_BODY_CAP = 500
+        const releaseArticles = (meta?.releases ?? [])
+          .slice(0, 4)
+          .flatMap((r) => {
+            // Preview first: clean upstream changelog when the graph
+            // carries it, else the release-body excerpt — parity with
+            // feeds, llms-full, and the UI. Collapse to single-line for
+            // the JSON string value.
+            const summary = releaseSummaryText(r);
+            if (!summary) return [];
+            const flat = summary.replace(/\s+/g, ' ').trim();
+            if (!flat) return [];
+            return [
+              {
+                '@type': 'Article' as const,
+                headline:
+                  r.name && r.name !== r.tag
+                    ? `${project.name} ${r.tag} — ${r.name}`
+                    : `${project.name} ${r.tag}`,
+                ...(r.url ? { url: r.url } : {}),
+                ...(r.publishedAt ? { datePublished: r.publishedAt } : {}),
+                author: { '@id': authorId },
+                articleBody: truncateText(flat, JSONLD_ARTICLE_BODY_CAP),
+              },
+            ];
+          })
+          .filter((a) => a.articleBody.length > 0)
 
         return {
           '@type': 'SoftwareSourceCode',
@@ -165,6 +219,12 @@ export function generateStructuredData() {
           ...(meta?.pushedAt ? { dateModified: meta.pushedAt } : {}),
           ...(primary?.tag ? { softwareVersion: primary.tag } : {}),
           ...(primary?.url ? { releaseNotes: primary.url } : {}),
+          ...(releaseArticles.length > 0
+            ? {
+                subjectOf:
+                  releaseArticles.length === 1 ? releaseArticles[0] : releaseArticles,
+              }
+            : {}),
           author: { '@id': authorId },
           maintainer: { '@id': authorId },
           isPartOf: { '@id': websiteId },
