@@ -51,10 +51,13 @@ jobs:
         uses: actions/checkout@v4
         with:
           # Explicit ref ONLY for workflow_run (branch tip includes the
-          # refresh commit; head_sha predates it). Empty string restores
-          # checkout's default immutable github.sha / merge-commit behavior
-          # on push, pull_request, workflow_dispatch, and workflow_call.
-          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_branch || '' }}
+          # refresh commit; head_sha predates it). Pinned to static 'main'
+          # (job-level if already guarantees head_branch == 'main') to avoid
+          # checking out an attacker-controlled head_branch expression.
+          # Empty string restores checkout's default immutable github.sha /
+          # merge-commit behavior on push, pull_request, workflow_dispatch,
+          # and workflow_call.
+          ref: ${{ github.event_name == 'workflow_run' && 'main' || '' }}
 
       - name: Gate no-op nightly runs
         id: gate
@@ -95,7 +98,10 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '26'
-          cache: npm
+          # No `cache: npm`: this workflow checks out workflow_run code and
+          # is dispatchable/callable from main, so a shared npm cache would
+          # be a CodeQL cache-poisoning sink (privileged context executing
+          # untrusted code). Trade a few seconds of install time for safety.
 
       - name: Install dependencies
         if: steps.gate.outputs.should_build == 'true'
