@@ -13,6 +13,17 @@
   ],
   "items": [
     {
+      "id": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.51.0-alpha",
+      "url": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.51.0-alpha",
+      "title": "OxDock v0.51.0-alpha — 0.51.0-alpha",
+      "content_text": "[breaking] Host Rust API only, scripts are unaffected: execution runs entirely from the compile-once bound program. Raw &[Step] execution is deleted. The public run_steps_* wrappers keep their signatures and compile through the static gate before the first step runs, so valid scr…",
+      "date_published": "2026-12-10T23:41:59.000Z",
+      "tags": [
+        "release",
+        "jzombie/rust-oxdock"
+      ]
+    },
+    {
       "id": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.50.1-alpha",
       "url": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.50.1-alpha",
       "title": "OxDock v0.50.1-alpha — 0.50.1-alpha",
@@ -38,7 +49,7 @@
       "id": "https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.1.4-77",
       "url": "https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.1.4-77",
       "title": "lab-qemu-portable qemu-v11.1.4-77 — QEMU 11.1.4 portable rebuild 77 (native)",
-      "content_text": "Add bare upstream release notes generation and publishing (#13) (#13) Add support for generating unformatted bare upstream release notes and publishing them as standalone release assets (upstream-release-notes.md) across QEMU, wimlib, and virtio-win build workflows. Portable zero…",
+      "content_text": "Release schedule: Planning/11.1. glusterfs (which was deprecated since v9.2) has been removed. The low level -mon argument is obsoleted by the new -object support with 'monitor-qmp' and 'monitor-hmp' types. The virt board now allows users to specify the cache topology for virtual…",
       "date_published": "2026-12-09T23:44:18.000Z",
       "tags": [
         "release",
@@ -50,7 +61,7 @@
       "id": "https://github.com/jzombie/lab-qemu-portable/releases/tag/wimlib-v1.14.5-62",
       "url": "https://github.com/jzombie/lab-qemu-portable/releases/tag/wimlib-v1.14.5-62",
       "title": "lab-qemu-portable wimlib-v1.14.5-62 — wimlib 1.14.5 portable rebuild 62",
-      "content_text": "Add bare upstream release notes generation and publishing (#13) (#13) Add support for generating unformatted bare upstream release notes and publishing them as standalone release assets (upstream-release-notes.md) across QEMU, wimlib, and virtio-win build workflows. Portable zero…",
+      "content_text": "Fixed excessive progress messages from wimlib-imagex. It now prints the progress updates at a more reasonable rate, improving performance. Fixed build error with the latest version of Mingw-w64. Fixed build error in mount_image.c on some old Linux distros. Changed the NTFS-3G ima…",
       "date_published": "2026-12-09T22:16:57.000Z",
       "tags": [
         "release",
@@ -266,17 +277,6 @@
         "systems-design",
         "rust",
         "magnet-vector"
-      ]
-    },
-    {
-      "id": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.43.0-alpha",
-      "url": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.43.0-alpha",
-      "title": "OxDock v0.43.0-alpha — 0.43.0-alpha",
-      "content_text": "STD::IS_FILE($path), STD::IS_DIR($path), and STD::EXISTS($path) predicates (#310): no-follow workspace probes sharing PATH_TYPE's rule, so a symlink is neither file nor directory (false for IS_FILE/IS_DIR, true for EXISTS). Missing or unresolvable paths read false, never error. A…",
-      "date_published": "2026-11-19T20:28:38.000Z",
-      "tags": [
-        "release",
-        "jzombie/rust-oxdock"
       ]
     },
     {
