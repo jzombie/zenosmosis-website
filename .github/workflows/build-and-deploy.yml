@@ -1,6 +1,8 @@
 name: Build and Deploy
 
 on:
+  workflow_dispatch: {}
+  workflow_call: {}
   pull_request:
     branches:
       - main
@@ -24,14 +26,17 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event_name == 'workflow_run' && format('refs/heads/{0}', github.event.workflow_run.head_branch) || github.ref }}
   cancel-in-progress: false
 
-# Deploy-worthy events: pushes to main, plus successful nightly-refresh runs
-# on main that actually advanced it. PRs build but never upload or deploy.
+# Deploy-worthy events: pushes to main, manual dispatches / reusable calls
+# on main, plus successful nightly-refresh runs on main that actually
+# advanced it. PRs and non-main dispatches/calls build but never deploy.
 # NOTE: workflow_run.head_sha is the pre-refresh commit, so checkout uses
 # the branch tip instead, and the gate step skips no-op refreshes.
 jobs:
   build:
     if: >-
       github.event_name == 'pull_request' ||
+      github.event_name == 'workflow_dispatch' ||
+      github.event_name == 'workflow_call' ||
       (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
       (github.event_name == 'workflow_run' &&
         github.event.workflow_run.conclusion == 'success' &&
@@ -48,7 +53,7 @@ jobs:
           # Explicit ref ONLY for workflow_run (branch tip includes the
           # refresh commit; head_sha predates it). Empty string restores
           # checkout's default immutable github.sha / merge-commit behavior
-          # on push and pull_request.
+          # on push, pull_request, workflow_dispatch, and workflow_call.
           ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_branch || '' }}
 
       - name: Gate no-op nightly runs
@@ -56,6 +61,7 @@ jobs:
         env:
           EVENT_NAME: ${{ github.event_name }}
           BASE_SHA: ${{ github.event.workflow_run.head_sha }}
+          REF: ${{ github.ref }}
         run: |
           head_now="$(git rev-parse HEAD)"
           should_build=true
@@ -70,12 +76,19 @@ jobs:
               should_build=false
             fi
           else
-            # push to main (ref already filtered by the job-level if)
-            should_deploy=true
+            # push (already filtered to main by job-level if),
+            # workflow_dispatch / workflow_call (any ref allowed for
+            # build verification): only deploy from main, other refs
+            # are build-only like PRs.
+            if [ "$REF" = "refs/heads/main" ]; then
+              should_deploy=true
+            else
+              should_deploy=false
+            fi
           fi
           echo "should_build=$should_build" >> "$GITHUB_OUTPUT"
           echo "should_deploy=$should_deploy" >> "$GITHUB_OUTPUT"
-          echo "gate: event=$EVENT_NAME head=$head_now base=${BASE_SHA:-n/a} build=$should_build deploy=$should_deploy"
+          echo "gate: event=$EVENT_NAME ref=$REF head=$head_now base=${BASE_SHA:-n/a} build=$should_build deploy=$should_deploy"
 
       - name: Set up Node.js
         if: steps.gate.outputs.should_build == 'true'
