@@ -13,6 +13,22 @@
   ],
   "items": [
     {
+      "id": "https://blog.zenosmosis.com/posts/16-the-story-of-two-banks/",
+      "url": "https://blog.zenosmosis.com/posts/16-the-story-of-two-banks/",
+      "title": "Two Banks Failed at Once. Neither Said a Word.",
+      "content_text": "Is your bank hemorrhaging cash over a dead login button? Two silent failures, a useless support call, and the ten-minute fix nobody ships.",
+      "date_published": "2026-12-11T00:00:00.000Z",
+      "tags": [
+        "post",
+        "webdev",
+        "javascript",
+        "react",
+        "html",
+        "progressive-enhancement",
+        "accessibility"
+      ]
+    },
+    {
       "id": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.51.0-alpha",
       "url": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.51.0-alpha",
       "title": "OxDock v0.51.0-alpha — 0.51.0-alpha",

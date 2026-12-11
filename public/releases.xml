@@ -5,8 +5,22 @@
     <link>https://zenosmosis.com/</link>
     <description>GitHub releases across the zenOSmosis portfolio (portfolio-graph.json) merged with long-form notes from the blog.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 10 Dec 2026 23:41:59 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link rel="self" href="https://zenosmosis.com/releases.xml" type="application/rss+xml" />
+    <item>
+      <title>Two Banks Failed at Once. Neither Said a Word.</title>
+      <link>https://blog.zenosmosis.com/posts/16-the-story-of-two-banks/</link>
+      <guid isPermaLink="true">https://blog.zenosmosis.com/posts/16-the-story-of-two-banks/</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+      <category>post</category>
+      <category>webdev</category>
+      <category>javascript</category>
+      <category>react</category>
+      <category>html</category>
+      <category>progressive-enhancement</category>
+      <category>accessibility</category>
+      <description>Is your bank hemorrhaging cash over a dead login button? Two silent failures, a useless support call, and the ten-minute fix nobody ships.</description>
+    </item>
     <item>
       <title>OxDock v0.51.0-alpha — 0.51.0-alpha</title>
       <link>https://github.com/jzombie/rust-oxdock/releases/tag/v0.51.0-alpha</link>
