@@ -2,7 +2,7 @@
 
 > Open-source infrastructure, terminals, storage, and ML pipelines — reusable pieces of one cohesive system, built in the open. Built for systems engineers and curious builders.
 
-zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://zenosmosis.com, with long-form notes at https://blog.zenosmosis.com. This is the complete version of https://zenosmosis.com/llms.txt, generated at build time from the site’s own data (src/projects.ts, src/config/appConfig.ts) — the same sources behind the homepage and its JSON-LD graph — spliced with portfolio-graph.json schema v15, generated 2026-12-11T04:35:03.161381479Z.
+zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://zenosmosis.com, with long-form notes at https://blog.zenosmosis.com. This is the complete version of https://zenosmosis.com/llms.txt, generated at build time from the site’s own data (src/projects.ts, src/config/appConfig.ts) — the same sources behind the homepage and its JSON-LD graph — spliced with portfolio-graph.json schema v15, generated 2026-12-12T04:34:23.495981122Z.
 
 ## Main
 
@@ -28,7 +28,7 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - stack: MCP, SSH, Remote Execution
   - crate: https://crates.io/crates/oxdock
   - stars: 1
-  - updated: 2026-12-11T03:22:17Z
+  - updated: 2026-12-12T02:08:58Z
   - release: v0.51.0-alpha (2026-12-10T23:41:59Z) https://github.com/jzombie/rust-oxdock/releases/tag/v0.51.0-alpha
     ## [0.51.0-alpha] - 2026-12-10 ### Changed - [breaking] Host Rust API only, scripts are unaffected: execution runs entirely from the compile-once bound program. Raw `&[Step]` execution is deleted. The public `run_steps_*` wrappers keep their signatures and compile through the static gate before the first step runs, so valid scripts behave exactly as before and invalid scripts fail at the same gate. - [breaking] Host Rust API only, scripts are unaffected: the `pipeline` module, the `define_pipeline!` macro, the generated `execute_command`, and `ExecState::resolve_tag` are removed. Register host functions through `#[oxdock_func]` and `HostModule`, and resolve declaration types with `ExecState::resolve_tag_for_unit`, which scopes the lookup to the defining unit instead of live import state. - Script introspection reads the bound retention table: `FUNCTIONS()` and `DESCRIBE()` list exactly the defined-and-live script functions with identical output. ### Dependencies - Routine dependency refresh with no script-visible changes.
   - topics: build-tools, containerless-build, dockerfile-syntax, dsl, mcp-server, process-orchestration, rust-macro
@@ -72,7 +72,7 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - stack: PTY, SSH, TUI
   - crate: https://crates.io/crates/term-wm
   - stars: 7
-  - updated: 2026-12-08T16:39:48Z
+  - updated: 2026-12-11T19:33:15Z
   - topics: gui, spatial-desktop, ssh, terminal-ui, window-managers, workspace
   - license: Apache-2.0
   - layer: middleware+application
