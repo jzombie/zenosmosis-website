@@ -110,6 +110,25 @@ export const projects: Project[] = [
     technologies: ['Docker'],
   },
   {
+    name: 'Line Ending',
+    repoUrl: 'https://github.com/jzombie/rust-line-ending',
+    description:
+      'Detect, normalize, and convert line endings across platforms, including support for character streams. Ensures consistent handling of LF, CRLF, and CR line endings in text processing.',
+    category: 'Developer Tooling',
+    languages: ['Rust'],
+    technologies: ['Text Processing', 'no-std'],
+    crates: ['line-ending'],
+  },
+  {
+    name: 'Cache Manager',
+    repoUrl: 'https://github.com/jzombie/rust-cache-manager',
+    description: 'Managed caches, with optional eviction, for Rust project artifacts.',
+    category: 'Developer Tooling',
+    languages: ['Rust'],
+    technologies: ['Caching', 'Build Artifacts'],
+    crates: ['cache-manager'],
+  },
+  {
     name: 'argtuner',
     repoUrl: 'https://github.com/jzombie/rust-argtuner',
     description: 'Language-agnostic black-box hyperparameter tuner CLI with PSO and successive halving over a TOML spec.',

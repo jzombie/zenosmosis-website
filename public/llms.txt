@@ -24,6 +24,8 @@ zenOSmosis is Jeremy Harris's open-source studio and project hub at https://zeno
 - [LLKV](https://github.com/jzombie/rust-llkv): Experimental SQL engine that layers Apache Arrow buffers, a streaming executor, and MVCC over pluggable key-value pagers.
 - [SQLite sqllogictest Corpus](https://github.com/jzombie/sqlite-sqllogictest-corpus): Docker helper that snapshots the official sqllogictest Fossil repo and extracts the full SQLite regression corpus.
 - [deepwiki-to-mdbook](https://github.com/jzombie/deepwiki-to-mdbook): Transforms DeepWiki spaces into polished mdBook documentation sites through a repeatable Rust pipeline.
+- [Line Ending](https://github.com/jzombie/rust-line-ending): Detect, normalize, and convert line endings across platforms, including support for character streams. Ensures consistent handling of LF, CRLF, and CR line endings in text processing.
+- [Cache Manager](https://github.com/jzombie/rust-cache-manager): Managed caches, with optional eviction, for Rust project artifacts.
 - [argtuner](https://github.com/jzombie/rust-argtuner): Language-agnostic black-box hyperparameter tuner CLI with PSO and successive halving over a TOML spec.
 - [triplets](https://github.com/jzombie/rust-triplets): Composable deterministic text data pipeline for building reproducible triplets and pairs with BM25 hard negatives.
 - [SEC Fetcher](https://github.com/jzombie/rust-sec-fetcher): Research-grade Rust tooling experimenting with efficient retrieval pipelines for SEC filings data.

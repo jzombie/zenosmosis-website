@@ -117,6 +117,21 @@
   font-style: italic;
 }
 
+.project-crates {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.project-crate {
+  font-size: 0.75rem;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--border-accent-primary);
+  border-radius: 999px;
+  color: var(--color-white-soft);
+}
+
 .project-graph-meta {
   margin: 0;
   font-size: 0.8rem;
