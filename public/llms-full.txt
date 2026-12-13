@@ -150,6 +150,25 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - topics: deepwiki, docker, mdbook
   - layer: isolated
   - used by: [docker-mqtt-mosquitto-cloudflare-tunnel](https://github.com/jzombie/docker-mqtt-mosquitto-cloudflare-tunnel) (workflow), [rust-llkv](https://github.com/jzombie/rust-llkv) (workflow), [rust-muxio](https://github.com/jzombie/rust-muxio) (workflow), [rust-sec-fetcher](https://github.com/jzombie/rust-sec-fetcher) (workflow), [rust-simd-r-drive](https://github.com/jzombie/rust-simd-r-drive) (workflow), [sqlite-sqllogictest-corpus](https://github.com/jzombie/sqlite-sqllogictest-corpus) (workflow), [sshfs-mac-docker](https://github.com/jzombie/sshfs-mac-docker) (workflow)
+- [Line Ending](https://github.com/jzombie/rust-line-ending): Detect, normalize, and convert line endings across platforms, including support for character streams. Ensures consistent handling of LF, CRLF, and CR line endings in text processing.
+  - languages: Rust
+  - stack: Text Processing, no-std
+  - crate: https://crates.io/crates/line-ending
+  - stars: 5
+  - updated: 2026-10-28T16:04:11Z
+  - topics: line-ending-conversion, line-ending-normalization, line-endings, no-std, rust, text-processing, zero-dependency
+  - license: Apache-2.0
+  - layer: foundation
+  - used by: [jzombie](https://github.com/jzombie/jzombie) (docs), [rust-argtuner](https://github.com/jzombie/rust-argtuner) (manifest), [rust-oxdock](https://github.com/jzombie/rust-oxdock) (manifest), [rust-string-auto-indent](https://github.com/jzombie/rust-string-auto-indent) (manifest), [rust-triplets](https://github.com/jzombie/rust-triplets) (manifest), [term-wm](https://github.com/jzombie/term-wm) (manifest)
+- [Cache Manager](https://github.com/jzombie/rust-cache-manager): Managed caches, with optional eviction, for Rust project artifacts.
+  - languages: Rust
+  - stack: Caching, Build Artifacts
+  - crate: https://crates.io/crates/cache-manager
+  - updated: 2026-10-08T05:58:28Z
+  - topics: artifact-cache, cache, caching, development-tools, eviction-policy, filesystem, workspace
+  - license: Apache-2.0
+  - layer: foundation
+  - used by: [jzombie](https://github.com/jzombie/jzombie) (docs), [rust-oxdock](https://github.com/jzombie/rust-oxdock) (manifest), [rust-reqwest-drive](https://github.com/jzombie/rust-reqwest-drive) (manifest), [rust-triplets](https://github.com/jzombie/rust-triplets) (manifest), [windows-headless](https://github.com/jzombie/windows-headless) (manifest)
 
 ## AI & ML
 
@@ -210,13 +229,6 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - layer: foundation
   - connects to: [rust-reqwest-drive](https://github.com/jzombie/rust-reqwest-drive) (docs)
   - used by: [jzombie](https://github.com/jzombie/jzombie) (docs), [jzombie-graph](https://github.com/jzombie/jzombie-graph) (manifest), [rust-reqwest-drive](https://github.com/jzombie/rust-reqwest-drive) (manifest)
-- [rust-cache-manager](https://github.com/jzombie/rust-cache-manager): Managed caches, with optional eviction, for Rust project artifacts.
-  - language: Rust
-  - homepage: https://crates.io/crates/cache-manager
-  - topics: artifact-cache, cache, caching, development-tools, eviction-policy, filesystem, workspace
-  - license: Apache-2.0
-  - layer: foundation
-  - used by: [jzombie](https://github.com/jzombie/jzombie) (docs), [rust-oxdock](https://github.com/jzombie/rust-oxdock) (manifest), [rust-reqwest-drive](https://github.com/jzombie/rust-reqwest-drive) (manifest), [rust-triplets](https://github.com/jzombie/rust-triplets) (manifest), [windows-headless](https://github.com/jzombie/windows-headless) (manifest)
 - [rust-cargo-pkg-info-struct-builder](https://github.com/jzombie/rust-cargo-pkg-info-struct-builder): A Rust build-time dependency injector that provides structured access to Cargo package metadata at runtime.
   - language: Rust
   - homepage: https://crates.io/crates/cargo-pkg-info-struct-builder
@@ -230,13 +242,6 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - license: MIT
   - layer: foundation
   - used by: [rust-ticker-sniffer](https://github.com/jzombie/rust-ticker-sniffer) (manifest)
-- [rust-line-ending](https://github.com/jzombie/rust-line-ending): A Rust crate to detect, normalize, and convert line endings across platforms. Ensures consistent handling of LF, CRLF, and CR line endings in text processing.
-  - language: Rust
-  - homepage: https://crates.io/crates/line-ending
-  - topics: line-ending-conversion, line-ending-normalization, line-endings, no-std, rust, text-processing, zero-dependency
-  - license: Apache-2.0
-  - layer: foundation
-  - used by: [jzombie](https://github.com/jzombie/jzombie) (docs), [rust-argtuner](https://github.com/jzombie/rust-argtuner) (manifest), [rust-oxdock](https://github.com/jzombie/rust-oxdock) (manifest), [rust-string-auto-indent](https://github.com/jzombie/rust-string-auto-indent) (manifest), [rust-triplets](https://github.com/jzombie/rust-triplets) (manifest), [term-wm](https://github.com/jzombie/term-wm) (manifest)
 - [rust-string-auto-indent](https://github.com/jzombie/rust-string-auto-indent): A Rust utility for automatically normalizing multi-line string indentation while preserving platform-specific line endings.
   - language: Rust
   - homepage: https://crates.io/crates/string-auto-indent

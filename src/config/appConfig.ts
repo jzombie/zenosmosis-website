@@ -61,7 +61,7 @@ export const appConfig = {
   },
   crates: {
     personalUsername: 'jzombie',
-    maxCrates: 4,
+    maxCrates: 8,
     historyDays: 30,
   },
   devto: {

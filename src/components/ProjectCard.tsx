@@ -35,6 +35,15 @@ export function ProjectCard({ project }: ProjectCardProps) {
         {project.technologies.length > 0 && (
           <p className="project-technologies">{project.technologies.join(', ')}</p>
         )}
+        {project.crates && project.crates.length > 0 && (
+          <p className="project-crates">
+            {project.crates.map((crate) => (
+              <span key={crate} className="project-crate">
+                {crate}
+              </span>
+            ))}
+          </p>
+        )}
         {meta && (
           <p className="project-graph-meta">
             <span>★ {meta.stars}</span>

@@ -179,6 +179,26 @@ export const graphSnapshot = {
         "HTML"
       ]
     },
+    "jzombie/rust-line-ending": {
+      "stars": 5,
+      "pushedAt": "2026-10-28T16:04:11Z",
+      "releasesTotal": 0,
+      "releases": [],
+      "description": "A Rust crate to detect, normalize, and convert line endings across platforms. Ensures consistent handling of LF, CRLF, and CR line endings in text processing.",
+      "languages": [
+        "Rust"
+      ]
+    },
+    "jzombie/rust-cache-manager": {
+      "stars": 0,
+      "pushedAt": "2026-10-08T05:58:28Z",
+      "releasesTotal": 0,
+      "releases": [],
+      "description": "Managed caches, with optional eviction, for Rust project artifacts.",
+      "languages": [
+        "Rust"
+      ]
+    },
     "jzombie/rust-argtuner": {
       "stars": 0,
       "pushedAt": "2026-11-30T03:39:01Z",
