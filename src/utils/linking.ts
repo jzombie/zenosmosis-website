@@ -62,7 +62,14 @@ export function scrollToHighlightedSection(
     return false;
   }
 
-  target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  const prefersReducedMotion =
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  target.scrollIntoView({
+    behavior: prefersReducedMotion ? 'auto' : 'smooth',
+    block: 'start',
+  });
 
   window.setTimeout(() => {
     target.classList.add(highlightClassName);

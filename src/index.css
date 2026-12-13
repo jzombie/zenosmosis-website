@@ -86,5 +86,18 @@
 	--data-color-10: #1b253d;
 
 	color-scheme: dark;
+
+	/* Offset for fixed header (.logo-bar ~72px + breathing room) so native anchor jumps do not slide under it. */
+	--header-offset: 96px;
+}
+
+html {
+	scroll-padding-top: var(--header-offset);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
+	}
 }
 
