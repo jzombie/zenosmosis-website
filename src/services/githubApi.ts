@@ -22,6 +22,11 @@ export interface GitHubActivityItem {
   repo: string;
   summary: string;
   date: string;
+  /** Raw ISO-8601 timestamp from the GitHub event (`created_at`).
+   * Kept alongside the localized `date` display string so the feed can be
+   * sorted chronologically — the events API does not guarantee that results
+   * arrive in timestamp order. */
+  createdAt: string;
   url: string;
   branch?: string;
   commits?: GitHubActivityCommit[];
@@ -134,11 +139,16 @@ export async function fetchGitHubStats(): Promise<GitHubStats> {
     const recentActivity: GitHubActivityItem[] = [];
 
     if (Array.isArray(events)) {
-      for (const event of events) {
-        if (recentActivity.length >= recentActivityLimit) {
-          break;
-        }
+      // The events endpoint orders by event id, which does not always agree
+      // with `created_at` (delayed ingestion / clock skew can interleave
+      // timestamps). Collect every Push/PullRequest match first, then sort by
+      // timestamp and slice — never trust API order and never stop at the
+      // first `recentActivityLimit` matches, or the newest items can be
+      // dropped while older ones are shown.
+      const collectedActivity: GitHubActivityItem[] = [];
+      const pendingPrHydrations: Array<{ item: GitHubActivityItem; prApiUrl: string }> = [];
 
+      for (const event of events) {
         if (event.type === 'PushEvent') {
           const commits: GitHubActivityCommit[] = Array.isArray(event.payload?.commits)
             ? event.payload.commits.slice(0, 5).map((commit: GitHubCommitPayload) => {
@@ -176,12 +186,13 @@ export async function fetchGitHubStats(): Promise<GitHubStats> {
             summary = `Updates on ${branch}`;
           }
 
-          recentActivity.push({
+          collectedActivity.push({
             id: event.id,
             type: 'push',
             repo: event.repo.name,
             summary,
             date: formatTimestamp(event.created_at),
+            createdAt: typeof event.created_at === 'string' ? event.created_at : '',
             url: branch
               ? `https://github.com/${event.repo.name}/tree/${encodeURIComponent(branch)}`
               : `https://github.com/${event.repo.name}`,
@@ -195,25 +206,9 @@ export async function fetchGitHubStats(): Promise<GitHubStats> {
           if (!pr) continue;
 
           const repoName = typeof event.repo?.name === 'string' ? event.repo.name : '';
-          let state: 'open' | 'closed' = pr.state === 'closed' ? 'closed' : 'open';
-          let isMerged = Boolean(pr.merged_at);
+          const state: 'open' | 'closed' = pr.state === 'closed' ? 'closed' : 'open';
+          const isMerged = Boolean(pr.merged_at);
           let pullRequestUrl = typeof pr.html_url === 'string' ? pr.html_url : undefined;
-
-          if (typeof pr.url === 'string') {
-            try {
-              const prResponse = await fetch(pr.url);
-              if (prResponse.ok) {
-                const prDetails = await prResponse.json();
-                state = prDetails?.state === 'closed' ? 'closed' : 'open';
-                isMerged = Boolean(prDetails?.merged_at);
-                if (typeof prDetails?.html_url === 'string') {
-                  pullRequestUrl = prDetails.html_url;
-                }
-              }
-            } catch (prError) {
-              console.warn('Failed to hydrate PR details for event', pr.number, prError);
-            }
-          }
 
           if (!pullRequestUrl && repoName && typeof pr.number === 'number') {
             pullRequestUrl = `https://github.com/${repoName}/pull/${pr.number}`;
@@ -222,12 +217,13 @@ export async function fetchGitHubStats(): Promise<GitHubStats> {
           const resolvedPullRequestUrl = pullRequestUrl ?? `https://github.com/${repoName || githubPersonalUsername}`;
           const summaryState = isMerged ? 'merged' : state === 'open' ? 'open' : 'closed';
 
-          recentActivity.push({
+          const item: GitHubActivityItem = {
             id: event.id,
             type: 'pull_request',
             repo: repoName || event.repo.name,
             summary: `PR #${pr.number} ${summaryState}`,
             date: formatTimestamp(event.created_at),
+            createdAt: typeof event.created_at === 'string' ? event.created_at : '',
             url: resolvedPullRequestUrl,
             pullRequest: {
               number: pr.number,
@@ -236,9 +232,69 @@ export async function fetchGitHubStats(): Promise<GitHubStats> {
               isMerged,
               url: resolvedPullRequestUrl,
             },
-          });
+          };
+          collectedActivity.push(item);
+
+          if (typeof pr.url === 'string') {
+            pendingPrHydrations.push({ item, prApiUrl: pr.url });
+          }
         }
       }
+
+      const toTime = (isoDate: string) => {
+        const time = Date.parse(isoDate);
+        return Number.isNaN(time) ? 0 : time;
+      };
+      collectedActivity.sort((a, b) => toTime(b.createdAt) - toTime(a.createdAt));
+      const visibleActivity = collectedActivity.slice(0, recentActivityLimit);
+
+      // Hydrate live PR state only for the items actually shown, in parallel.
+      // Entries are grouped by `prApiUrl` so multiple lifecycle events for
+      // the same PR (opened, closed, ...) share a single fetch — GitHub's
+      // unauthenticated REST quota is only 60 req/hr. Each hydration mutates
+      // its items in place, so sorted order is kept.
+      const visibleItems = new Set(visibleActivity);
+      const hydrationsByUrl = new Map<string, GitHubActivityItem[]>();
+      for (const { item, prApiUrl } of pendingPrHydrations) {
+        if (!visibleItems.has(item)) continue;
+        const bucket = hydrationsByUrl.get(prApiUrl);
+        if (bucket) {
+          bucket.push(item);
+        } else {
+          hydrationsByUrl.set(prApiUrl, [item]);
+        }
+      }
+      await Promise.all(
+        Array.from(hydrationsByUrl.entries()).map(async ([prApiUrl, items]) => {
+          try {
+            const prResponse = await fetch(prApiUrl);
+            if (!prResponse.ok) return;
+            const prDetails = await prResponse.json();
+            const state = prDetails?.state === 'closed' ? 'closed' : 'open';
+            const isMerged = Boolean(prDetails?.merged_at);
+            const htmlUrl = typeof prDetails?.html_url === 'string' ? prDetails.html_url : undefined;
+            for (const item of items) {
+              if (!item.pullRequest) continue;
+              item.pullRequest.state = state;
+              item.pullRequest.isMerged = isMerged;
+              if (htmlUrl) {
+                item.pullRequest.url = htmlUrl;
+                item.url = htmlUrl;
+              }
+              const summaryState = isMerged ? 'merged' : state === 'open' ? 'open' : 'closed';
+              item.summary = `PR #${item.pullRequest.number} ${summaryState}`;
+            }
+          } catch (prError) {
+            console.warn(
+              'Failed to hydrate PR details for event',
+              items.map((item) => item.pullRequest?.number),
+              prError
+            );
+          }
+        })
+      );
+
+      recentActivity.push(...visibleActivity);
     }
 
     let totalStars = 0;
