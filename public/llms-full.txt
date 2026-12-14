@@ -2,7 +2,7 @@
 
 > Open-source infrastructure, terminals, storage, and ML pipelines — reusable pieces of one cohesive system, built in the open. Built for systems engineers and curious builders.
 
-zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://zenosmosis.com, with long-form notes at https://blog.zenosmosis.com. This is the complete version of https://zenosmosis.com/llms.txt, generated at build time from the site’s own data (src/projects.ts, src/config/appConfig.ts) — the same sources behind the homepage and its JSON-LD graph — spliced with portfolio-graph.json schema v15, generated 2026-12-13T04:34:57.860815592Z.
+zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://zenosmosis.com, with long-form notes at https://blog.zenosmosis.com. This is the complete version of https://zenosmosis.com/llms.txt, generated at build time from the site’s own data (src/projects.ts, src/config/appConfig.ts) — the same sources behind the homepage and its JSON-LD graph — spliced with portfolio-graph.json schema v15, generated 2026-12-14T04:39:03.492058432Z.
 
 ## Main
 
@@ -28,7 +28,7 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - stack: MCP, SSH, Remote Execution
   - crate: https://crates.io/crates/oxdock
   - stars: 1
-  - updated: 2026-12-12T17:48:39Z
+  - updated: 2026-12-14T04:05:24Z
   - release: v0.51.0-alpha (2026-12-10T23:41:59Z) https://github.com/jzombie/rust-oxdock/releases/tag/v0.51.0-alpha
     ## [0.51.0-alpha] - 2026-12-10 ### Changed - [breaking] Host Rust API only, scripts are unaffected: execution runs entirely from the compile-once bound program. Raw `&[Step]` execution is deleted. The public `run_steps_*` wrappers keep their signatures and compile through the static gate before the first step runs, so valid scripts behave exactly as before and invalid scripts fail at the same gate. - [breaking] Host Rust API only, scripts are unaffected: the `pipeline` module, the `define_pipeline!` macro, the generated `execute_command`, and `ExecState::resolve_tag` are removed. Register host functions through `#[oxdock_func]` and `HostModule`, and resolve declaration types with `ExecState::resolve_tag_for_unit`, which scopes the lookup to the defining unit instead of live import state. - Script introspection reads the bound retention table: `FUNCTIONS()` and `DESCRIBE()` list exactly the defined-and-live script functions with identical output. ### Dependencies - Routine dependency refresh with no script-visible changes.
   - topics: build-tools, containerless-build, dockerfile-syntax, dsl, mcp-server, process-orchestration, rust-macro
@@ -41,7 +41,7 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - stack: HTTP, Caching, Middleware
   - crate: https://crates.io/crates/reqwest-drive
   - stars: 2
-  - updated: 2026-12-07T02:25:34Z
+  - updated: 2026-12-14T02:23:50Z
   - topics: cache-storage, caching-library, http-cache, reqwest-middleware, rust-http, rust-reqwest, storage-container
   - license: Apache-2.0
   - layer: middleware
@@ -63,7 +63,6 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - topics: docker, macos, sshfs-mounting
   - layer: isolated
   - connects to: [deepwiki-to-mdbook](https://github.com/jzombie/deepwiki-to-mdbook) (workflow)
-  - used by: [jzombie](https://github.com/jzombie/jzombie) (docs)
 
 ## Virtualization & Terminal
 
@@ -83,7 +82,7 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - stack: QEMU, Windows 11, OpenSSH
   - crate: https://crates.io/crates/windows-headless
   - stars: 1
-  - updated: 2026-12-13T03:43:10Z
+  - updated: 2026-12-13T12:42:26Z
   - topics: command-line-utilities, headless, provisioning, ssh, unattended-installation, virtualization, windows-11, windows-headless
   - license: Apache-2.0
   - layer: application
@@ -200,7 +199,7 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - languages: Rust, Python
   - crate: https://crates.io/crates/sec-fetcher
   - stars: 2
-  - updated: 2026-12-03T02:34:14Z
+  - updated: 2026-12-14T04:32:17Z
   - topics: api-bindings, edgar-api, filings, finance, sec, stocks
   - layer: application
   - connects to: [deepwiki-to-mdbook](https://github.com/jzombie/deepwiki-to-mdbook) (workflow), [rust-reqwest-drive](https://github.com/jzombie/rust-reqwest-drive) (manifest), [rust-simd-r-drive](https://github.com/jzombie/rust-simd-r-drive) (manifest)
@@ -211,7 +210,7 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
 - [jzombie](https://github.com/jzombie/jzombie): No description.
   - language: Go Template
   - layer: isolated
-  - connects to: [jzombie-graph](https://github.com/jzombie/jzombie-graph) (docs), [lab-qemu-portable](https://github.com/jzombie/lab-qemu-portable) (docs), [reqwest-middleware](https://github.com/jzombie/reqwest-middleware) (docs), [rust-argtuner](https://github.com/jzombie/rust-argtuner) (docs), [rust-cache-manager](https://github.com/jzombie/rust-cache-manager) (docs), [rust-line-ending](https://github.com/jzombie/rust-line-ending) (docs), [rust-llkv](https://github.com/jzombie/rust-llkv) (docs), [rust-muxio](https://github.com/jzombie/rust-muxio) (docs), [rust-oxdock](https://github.com/jzombie/rust-oxdock) (workflow), [rust-oxdock](https://github.com/jzombie/rust-oxdock) (docs), [rust-reqwest-drive](https://github.com/jzombie/rust-reqwest-drive) (docs), [rust-sec-fetcher](https://github.com/jzombie/rust-sec-fetcher) (docs), [rust-simd-r-drive](https://github.com/jzombie/rust-simd-r-drive) (docs), [rust-triplets](https://github.com/jzombie/rust-triplets) (docs), [sshfs-mac-docker](https://github.com/jzombie/sshfs-mac-docker) (docs), [term-wm](https://github.com/jzombie/term-wm) (docs), [term-wm-vt100](https://github.com/jzombie/term-wm-vt100) (docs), [windows-headless](https://github.com/jzombie/windows-headless) (docs), [zenosmosis-blog](https://github.com/jzombie/zenosmosis-blog) (docs), [zenosmosis-website](https://github.com/jzombie/zenosmosis-website) (docs)
+  - connects to: [jzombie-graph](https://github.com/jzombie/jzombie-graph) (docs), [lab-qemu-portable](https://github.com/jzombie/lab-qemu-portable) (docs), [reqwest-middleware](https://github.com/jzombie/reqwest-middleware) (docs), [rust-argtuner](https://github.com/jzombie/rust-argtuner) (docs), [rust-cache-manager](https://github.com/jzombie/rust-cache-manager) (docs), [rust-line-ending](https://github.com/jzombie/rust-line-ending) (docs), [rust-llkv](https://github.com/jzombie/rust-llkv) (docs), [rust-muxio](https://github.com/jzombie/rust-muxio) (docs), [rust-oxdock](https://github.com/jzombie/rust-oxdock) (workflow), [rust-oxdock](https://github.com/jzombie/rust-oxdock) (docs), [rust-reqwest-drive](https://github.com/jzombie/rust-reqwest-drive) (docs), [rust-sec-fetcher](https://github.com/jzombie/rust-sec-fetcher) (docs), [rust-simd-r-drive](https://github.com/jzombie/rust-simd-r-drive) (docs), [rust-triplets](https://github.com/jzombie/rust-triplets) (docs), [term-wm](https://github.com/jzombie/term-wm) (docs), [term-wm-vt100](https://github.com/jzombie/term-wm-vt100) (docs), [windows-headless](https://github.com/jzombie/windows-headless) (docs), [zenosmosis-blog](https://github.com/jzombie/zenosmosis-blog) (docs), [zenosmosis-website](https://github.com/jzombie/zenosmosis-website) (docs)
 - [jzombie-graph](https://github.com/jzombie/jzombie-graph): Nightly map of my GitHub portfolio: real dependency edges plus a self-normalized Developer Focus gauge ranking where attention is going.
   - language: Rust
   - topics: automation, command-line, data-visualization, dependency-graph, developer-tools, github-actions, github-api, graphql, portfolio, productivity, rust, svg
