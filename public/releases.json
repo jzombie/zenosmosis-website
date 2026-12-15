@@ -13,6 +13,40 @@
   ],
   "items": [
     {
+      "id": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.52.1-alpha",
+      "url": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.52.1-alpha",
+      "title": "OxDock v0.52.1-alpha — 0.52.1-alpha",
+      "content_text": "Staging-branch release flow (#214): version bumps and CHANGELOG.md finalization land on a persistent staging branch (default pre-release) instead of main. Real publishes dispatch only from refs/heads/<branch> (full-ref comparison, so tags cannot pass); dry runs skip the gate so P…",
+      "date_published": "2026-12-15T03:31:13.000Z",
+      "tags": [
+        "release",
+        "jzombie/rust-oxdock"
+      ]
+    },
+    {
+      "id": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.52.0-alpha",
+      "url": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.52.0-alpha",
+      "title": "OxDock v0.52.0-alpha — 0.52.0-alpha",
+      "content_text": "Cargo dependency lock for the bound-program geometry (#373): new oxdock-binder and oxdock-exec crates complete a five-layer build graph, listed bottom-up (oxdock-types -> oxdock-parser -> oxdock-binder -> oxdock-exec -> oxdock-core), with oxdock-exec isolated from oxdock-parser…",
+      "date_published": "2026-12-14T23:55:05.000Z",
+      "tags": [
+        "release",
+        "jzombie/rust-oxdock"
+      ]
+    },
+    {
+      "id": "https://github.com/jzombie/lab-qemu-portable/releases/tag/drivers-20261214",
+      "url": "https://github.com/jzombie/lab-qemu-portable/releases/tag/drivers-20261214",
+      "title": "lab-qemu-portable drivers-20261214 — virtio-win driver pack (drivers-20261214)",
+      "content_text": "stdvga: Comment out unused code that causes warning C4505/error C2220 [NO-SDV] by @kostyanf14 in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1601 RHEL-211166: viofs: Misc fixes by @alexfs in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1604 RHEL-1…",
+      "date_published": "2026-12-14T07:19:15.000Z",
+      "tags": [
+        "release",
+        "jzombie/lab-qemu-portable",
+        "drivers"
+      ]
+    },
+    {
       "id": "https://blog.zenosmosis.com/posts/16-the-story-of-two-banks/",
       "url": "https://blog.zenosmosis.com/posts/16-the-story-of-two-banks/",
       "title": "Two Banks Failed at Once. Neither Said a Word.",
@@ -77,7 +111,7 @@
       "id": "https://github.com/jzombie/lab-qemu-portable/releases/tag/wimlib-v1.14.5-62",
       "url": "https://github.com/jzombie/lab-qemu-portable/releases/tag/wimlib-v1.14.5-62",
       "title": "lab-qemu-portable wimlib-v1.14.5-62 — wimlib 1.14.5 portable rebuild 62",
-      "content_text": "Fixed excessive progress messages from wimlib-imagex. It now prints the progress updates at a more reasonable rate, improving performance. Fixed build error with the latest version of Mingw-w64. Fixed build error in mount_image.c on some old Linux distros. Changed the NTFS-3G ima…",
+      "content_text": "Add bare upstream release notes generation and publishing (#13) (#13) Add support for generating unformatted bare upstream release notes and publishing them as standalone release assets (upstream-release-notes.md) across QEMU, wimlib, and virtio-win build workflows. Portable zero…",
       "date_published": "2026-12-09T22:16:57.000Z",
       "tags": [
         "release",
@@ -214,18 +248,6 @@
       ]
     },
     {
-      "id": "https://github.com/jzombie/lab-qemu-portable/releases/tag/wimlib-v1.14.5-54",
-      "url": "https://github.com/jzombie/lab-qemu-portable/releases/tag/wimlib-v1.14.5-54",
-      "title": "lab-qemu-portable wimlib-v1.14.5-54 — wimlib 1.14.5 portable rebuild 54",
-      "content_text": "Add pkgconf to QEMU and wimlib build dependencies (#10) Portable zero-install wimlib 1.14.5 (wimlib-imagex + bundled libs). Overlays onto qemu-portable: copy bin/wimlib-imagex (Linux/macOS) or wimlib-imagex.exe (Windows, extracted folder root with no bin/) next to the qemu binari…",
-      "date_published": "2026-11-30T04:53:26.000Z",
-      "tags": [
-        "release",
-        "jzombie/lab-qemu-portable",
-        "wimlib"
-      ]
-    },
-    {
       "id": "https://blog.zenosmosis.com/posts/15-term-wm-spatial-desktop-over-ssh/",
       "url": "https://blog.zenosmosis.com/posts/15-term-wm-spatial-desktop-over-ssh/",
       "title": "A Floating Window Manager Over Plain SSH Without X11 or VNC (term-wm)",
@@ -252,28 +274,6 @@
       "title": "OxDock v0.45.0-alpha — 0.45.0-alpha",
       "content_text": "oxdock-diagnostics crate (#168): one keyed constructor per user-facing DSL/CLI failure (stable dotted key, structured fields, whole-sentence template). New Diagnostic / DiagnosticResult types with staged anyhow interop (anyhow stays only as the carrier where a boundary forces it)…",
       "date_published": "2026-11-26T23:34:00.000Z",
-      "tags": [
-        "release",
-        "jzombie/rust-oxdock"
-      ]
-    },
-    {
-      "id": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.44.1-alpha",
-      "url": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.44.1-alpha",
-      "title": "OxDock v0.44.1-alpha — 0.44.1-alpha",
-      "content_text": "Replace ECHO ... + EXIT 1 error sequences with FAIL across installer, gha-* scripts, oxdock-render lifecycle, prototypes, and doc/test fences (#311). Messages now go to stderr; no exit-code change.",
-      "date_published": "2026-11-23T23:54:19.000Z",
-      "tags": [
-        "release",
-        "jzombie/rust-oxdock"
-      ]
-    },
-    {
-      "id": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.44.0-alpha",
-      "url": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.44.0-alpha",
-      "title": "OxDock v0.44.0-alpha — 0.44.0-alpha",
-      "content_text": "[breaking] FUNC callee isolation (#322): the only thing crossing a function boundary is explicit arguments. Same module or across modules, no distinction: no ambient WORKSPACE, WORKDIR, ENV, or outer-variable leakage. Module init runs isolated in the snapshot jail, and the select…",
-      "date_published": "2026-11-23T14:30:59.000Z",
       "tags": [
         "release",
         "jzombie/rust-oxdock"

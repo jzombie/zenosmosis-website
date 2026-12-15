@@ -2,7 +2,7 @@
 
 > Open-source infrastructure, terminals, storage, and ML pipelines — reusable pieces of one cohesive system, built in the open. Built for systems engineers and curious builders.
 
-zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://zenosmosis.com, with long-form notes at https://blog.zenosmosis.com. This is the complete version of https://zenosmosis.com/llms.txt, generated at build time from the site’s own data (src/projects.ts, src/config/appConfig.ts) — the same sources behind the homepage and its JSON-LD graph — spliced with portfolio-graph.json schema v15, generated 2026-12-14T04:39:03.492058432Z.
+zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://zenosmosis.com, with long-form notes at https://blog.zenosmosis.com. This is the complete version of https://zenosmosis.com/llms.txt, generated at build time from the site’s own data (src/projects.ts, src/config/appConfig.ts) — the same sources behind the homepage and its JSON-LD graph — spliced with portfolio-graph.json schema v15, generated 2026-12-15T04:36:08.563530892Z.
 
 ## Main
 
@@ -17,7 +17,7 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - stack: WASM, WebSocket, Real-time Networking
   - crate: https://crates.io/crates/muxio
   - stars: 38
-  - updated: 2026-12-07T10:53:23Z
+  - updated: 2026-12-14T10:53:25Z
   - topics: rpc-framework, wasm-rpc, websocket-client, websocket-server
   - license: Apache-2.0
   - layer: foundation
@@ -28,9 +28,9 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - stack: MCP, SSH, Remote Execution
   - crate: https://crates.io/crates/oxdock
   - stars: 1
-  - updated: 2026-12-14T04:05:24Z
-  - release: v0.51.0-alpha (2026-12-10T23:41:59Z) https://github.com/jzombie/rust-oxdock/releases/tag/v0.51.0-alpha
-    ## [0.51.0-alpha] - 2026-12-10 ### Changed - [breaking] Host Rust API only, scripts are unaffected: execution runs entirely from the compile-once bound program. Raw `&[Step]` execution is deleted. The public `run_steps_*` wrappers keep their signatures and compile through the static gate before the first step runs, so valid scripts behave exactly as before and invalid scripts fail at the same gate. - [breaking] Host Rust API only, scripts are unaffected: the `pipeline` module, the `define_pipeline!` macro, the generated `execute_command`, and `ExecState::resolve_tag` are removed. Register host functions through `#[oxdock_func]` and `HostModule`, and resolve declaration types with `ExecState::resolve_tag_for_unit`, which scopes the lookup to the defining unit instead of live import state. - Script introspection reads the bound retention table: `FUNCTIONS()` and `DESCRIBE()` list exactly the defined-and-live script functions with identical output. ### Dependencies - Routine dependency refresh with no script-visible changes.
+  - updated: 2026-12-15T03:32:21Z
+  - release: v0.52.1-alpha (2026-12-15T03:31:13Z) https://github.com/jzombie/rust-oxdock/releases/tag/v0.52.1-alpha
+    ## [0.52.1-alpha] - 2026-12-15 ### Added - Staging-branch release flow (#214): version bumps and `CHANGELOG.md` finalization land on a persistent staging branch (default `pre-release`) instead of `main`. Real publishes dispatch only from `refs/heads/<branch>` (full-ref comparison, so tags cannot pass); dry runs skip the gate so PRs prove the pipeline from anywhere. Branch pick is `staging_branch:` input, else `workspace.metadata.oxdock.release_branch` in the root `Cargo.toml`, else `pre-release`. The `resolve` job exposes the pick as its `staging_branch` output, and the `release` job enforces it in a workflow-level `Enforce staging branch for real publishes` step before the release script runs. Green releases merge back to `main` by hand; failed publishes leave `main` untouched. - Single-owner staging-branch gate (`CI_HELPERS::ENFORCE_STAGING_BRANCH`) enforced in the validate job (pre-matrix, seconds-fast), surfaced through the `resolve` job's `staging_branch` output, re-checked by the `release` job's workflow-level `Enforce staging branch for real publishes` step, and enforced again inside the release script itself (standalone runs stay gated). ### Changed - [breaking] Strict `REL…
   - topics: build-tools, containerless-build, dockerfile-syntax, dsl, mcp-server, process-orchestration, rust-macro
   - license: Apache-2.0
   - layer: middleware+application
@@ -82,7 +82,7 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - stack: QEMU, Windows 11, OpenSSH
   - crate: https://crates.io/crates/windows-headless
   - stars: 1
-  - updated: 2026-12-13T12:42:26Z
+  - updated: 2026-12-15T04:29:58Z
   - topics: command-line-utilities, headless, provisioning, ssh, unattended-installation, virtualization, windows-11, windows-headless
   - license: Apache-2.0
   - layer: application
@@ -92,13 +92,13 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - languages: Shell, Python, YAML
   - stack: QEMU, KVM, HVF, wimlib
   - stars: 5
-  - updated: 2026-12-09T23:44:18Z
+  - updated: 2026-12-14T07:19:14Z
+  - release (drivers): drivers-20261214 (2026-12-14T07:19:15Z) https://github.com/jzombie/lab-qemu-portable/releases/tag/drivers-20261214
+    ## What's Changed * stdvga: Comment out unused code that causes warning C4505/error C2220 [NO-SDV] by `@kostyanf14` in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1601 * RHEL-211166: viofs: Misc fixes by `@alexfs` in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1604 * RHEL-192599: netkvm: fix iSCSI connectivity problem by MDL length adjustment by `@ybendito` in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1605 * Add GetVirtioWinInfo.ps1 - Fast virtio-win version diagnostic tool by `@jamepark4` in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1606 * Update status.txt with release mm322 by `@kostyanf14` in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1610 ## New Contributors * `@alexfs` made their first contribution in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1604 * `@jamepark4` made their first contribution in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1606 Untested binary: https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/upstream-virtio/attestation-virtio-win-prewhql-0.1-302.zip **Full Changelog**: https://github.com/virtio-win/kvm-guest-drivers-wind…
   - release (qemu): qemu-v11.1.4-77 (2026-12-09T23:44:18Z) https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.1.4-77
     Release schedule: Planning/11.1. # System emulation ## Removed features and incompatible changes - glusterfs (which was deprecated since v9.2) has been removed. ## New deprecated options and features - The low level `-mon` argument is obsoleted by the new `-object` support with 'monitor-qmp' and 'monitor-hmp' types. ## Guest CPUs ### 68k ### Alpha ### Arm - The virt board now allows users to specify the cache topology for virtual machines. - New machine type: imx8mp-evk models the i.MX 8MM EVK(Evaluation Kit) board - qemu-system-aarch64 now allows you to boot a 32-bit guest on a 64-bit TCG CPU with "-cpu <type>,aarch64=off" - fsl-imx6ul: The LCDIF display device is now implemented - hvf: now supports the platform vGIC for the virt board - hvf: support nested virtualization for the virt board - There is now an experimental emulation of the GICv5 interrupt controller. Consult the documentation of the "gic-version=x-5" option in docs/system/arm/virt.rst for more information and details of what its experimental status means. - On NVIDIA Tegra241 hardware, Command Queue Virtualisation (CMDQV) support is now available via "-device arm-smmuv3,accel=on,cmdqv=on", giving each VM dedicated h…
   - release (wimlib): wimlib-v1.14.5-62 (2026-12-09T22:16:57Z) https://github.com/jzombie/lab-qemu-portable/releases/tag/wimlib-v1.14.5-62
-    ## Version 1.14.5 - Fixed excessive progress messages from `wimlib-imagex`. It now prints the progress updates at a more reasonable rate, improving performance. - Fixed build error with the latest version of Mingw-w64. - Fixed build error in `mount_image.c` on some old Linux distros. - Changed the NTFS-3G image capture mode to no longer mark absolute symlink targets as having been fixed. This improves compatibility with DISM. - Removed unhelpful warning messages when capturing hard-linked symlinks to directories on Linux. - The license for the library has been relaxed from LGPLv3+ to LGPLv2.1+.
-  - release (drivers): drivers-20261209 (2026-12-09T19:09:02Z) https://github.com/jzombie/lab-qemu-portable/releases/tag/drivers-20261209
-    Add automated upstream release notes fetching and testing (#12) Automate fetching and converting release notes for QEMU, wimlib, and virtio-win. --- Verified mirror of the virtio-win driver ISO (`virtio-win.iso` + `virtio-win.iso.sha256` + `SOURCES.txt`) rsynced from fedorapeople `stable-virtio`. For headless Windows installs: attach as a second cdrom alongside the installer ISO and your `Autounattend.xml` drive. Drop-in replacement for fetching from upstream at install time. --- ## Upstream virtio-win driver release notes Stable virtio-win 0.1.302 (upstream build b302 / mm322). Source: https://github.com/virtio-win/kvm-guest-drivers-windows/releases/tag/mm322 ### What's Changed * stdvga: Comment out unused code that causes warning C4505/error C2220 [NO-SDV] by `@kostyanf14` in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1601 * RHEL-211166: viofs: Misc fixes by `@alexfs` in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1604 * RHEL-192599: netkvm: fix iSCSI connectivity problem by MDL length adjustment by `@ybendito` in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1605 * Add GetVirtioWinInfo.ps1 - Fast virtio-win version diagnostic too…
+    Add bare upstream release notes generation and publishing (#13) (#13) Add support for generating unformatted bare upstream release notes and publishing them as standalone release assets (`upstream-release-notes.md`) across QEMU, wimlib, and virtio-win build workflows. --- Portable zero-install wimlib 1.14.5 (wimlib-imagex + bundled libs). Overlays onto qemu-portable: copy `bin/wimlib-imagex` (Linux/macOS) or `wimlib-imagex.exe` (Windows, extracted folder root with no `bin/`) next to the qemu binaries. Built from pinned source (https://wimlib.net/downloads); no admin/install needed. macOS adhoc-signed (`xattr -cr` may be needed after download). Each archive ships with a `BUILD-INFO-wimlib-<platform>.txt` provenance record. --- ## Upstream wimlib 1.14.5 release notes Source: wimlib-1.14.5.tar.gz NEWS.md (pinned build source; also at https://wimlib.net/downloads/) - Fixed excessive progress messages from `wimlib-imagex`. It now prints the progress updates at a more reasonable rate, improving performance. - Fixed build error with the latest version of Mingw-w64. - Fixed build error in `mount_image.c` on some old Linux distros. - Changed the NTFS-3G image capture mode to no longer mark…
   - topics: emulation, headless, hvf, kvm, portable, qemu, unattended-installation, virtio-win, virtualization, whpx, wimlib, windows
   - layer: isolated
   - connects to: [windows-headless](https://github.com/jzombie/windows-headless) (docs)
@@ -111,7 +111,7 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - stack: SIMD, Storage Engine
   - crate: https://crates.io/crates/simd-r-drive
   - stars: 13
-  - updated: 2026-12-07T10:13:09Z
+  - updated: 2026-12-14T10:13:08Z
   - topics: append-only, binary-storage, key-value-store, mmap, simd-optimized, storage-backend, storage-container, storage-engine, zero-copy
   - license: Apache-2.0
   - layer: middleware+application
@@ -186,7 +186,7 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - stack: Hugging Face, BM25, Embeddings
   - crate: https://crates.io/crates/triplets
   - stars: 1
-  - updated: 2026-12-07T08:44:23Z
+  - updated: 2026-12-14T08:44:05Z
   - topics: algorithms, artificial-intelligence, bm25, dataset-sampling, science, text-processing, train-test-split, training-data, triplet-mining
   - license: Apache-2.0
   - layer: middleware
@@ -199,7 +199,7 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - languages: Rust, Python
   - crate: https://crates.io/crates/sec-fetcher
   - stars: 2
-  - updated: 2026-12-14T04:32:17Z
+  - updated: 2026-12-15T03:47:17Z
   - topics: api-bindings, edgar-api, filings, finance, sec, stocks
   - layer: application
   - connects to: [deepwiki-to-mdbook](https://github.com/jzombie/deepwiki-to-mdbook) (workflow), [rust-reqwest-drive](https://github.com/jzombie/rust-reqwest-drive) (manifest), [rust-simd-r-drive](https://github.com/jzombie/rust-simd-r-drive) (manifest)
