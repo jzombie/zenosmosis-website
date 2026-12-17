@@ -5,8 +5,17 @@
     <link>https://zenosmosis.com/</link>
     <description>GitHub releases across the zenOSmosis portfolio (portfolio-graph.json) merged with long-form notes from the blog.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 15 Dec 2026 03:31:13 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 02:13:17 GMT</lastBuildDate>
     <atom:link rel="self" href="https://zenosmosis.com/releases.xml" type="application/rss+xml" />
+    <item>
+      <title>OxDock v0.53.0-alpha — 0.53.0-alpha</title>
+      <link>https://github.com/jzombie/rust-oxdock/releases/tag/v0.53.0-alpha</link>
+      <guid isPermaLink="true">https://github.com/jzombie/rust-oxdock/releases/tag/v0.53.0-alpha</guid>
+      <pubDate>Thu, 17 Dec 2026 02:13:17 GMT</pubDate>
+      <category>release</category>
+      <category>jzombie/rust-oxdock</category>
+      <description>ECHO_STDERR &lt;message&gt; command: prints its message (words joined, $var and {{ }} interpolation like ECHO) to stderr, so diagnostics ride the error stream while stdout stays machine-readable for pipes and captures. Stderr assertions scan the stream tree without capture sinks, inclu…</description>
+    </item>
     <item>
       <title>OxDock v0.52.1-alpha — 0.52.1-alpha</title>
       <link>https://github.com/jzombie/rust-oxdock/releases/tag/v0.52.1-alpha</link>
@@ -219,15 +228,6 @@
       <category>tmux-alternative</category>
       <category>terminal-multiplexer</category>
       <description>Single-binary Rust terminal window manager with floating windows, BSP tiling, and mouse-driven multi-viewer collaboration, running natively on Windows, macOS, Linux, and raw Linux VTs.</description>
-    </item>
-    <item>
-      <title>OxDock v0.45.0-alpha — 0.45.0-alpha</title>
-      <link>https://github.com/jzombie/rust-oxdock/releases/tag/v0.45.0-alpha</link>
-      <guid isPermaLink="true">https://github.com/jzombie/rust-oxdock/releases/tag/v0.45.0-alpha</guid>
-      <pubDate>Thu, 26 Nov 2026 23:34:00 GMT</pubDate>
-      <category>release</category>
-      <category>jzombie/rust-oxdock</category>
-      <description>oxdock-diagnostics crate (#168): one keyed constructor per user-facing DSL/CLI failure (stable dotted key, structured fields, whole-sentence template). New Diagnostic / DiagnosticResult types with staged anyhow interop (anyhow stays only as the carrier where a boundary forces it)…</description>
     </item>
     <item>
       <title>My GitHub Profile Updates Itself While I Sleep</title>

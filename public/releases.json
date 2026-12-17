@@ -13,6 +13,17 @@
   ],
   "items": [
     {
+      "id": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.53.0-alpha",
+      "url": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.53.0-alpha",
+      "title": "OxDock v0.53.0-alpha — 0.53.0-alpha",
+      "content_text": "ECHO_STDERR <message> command: prints its message (words joined, $var and {{ }} interpolation like ECHO) to stderr, so diagnostics ride the error stream while stdout stays machine-readable for pipes and captures. Stderr assertions scan the stream tree without capture sinks, inclu…",
+      "date_published": "2026-12-17T02:13:17.000Z",
+      "tags": [
+        "release",
+        "jzombie/rust-oxdock"
+      ]
+    },
+    {
       "id": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.52.1-alpha",
       "url": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.52.1-alpha",
       "title": "OxDock v0.52.1-alpha — 0.52.1-alpha",
@@ -266,17 +277,6 @@
         "cross-platform",
         "tmux-alternative",
         "terminal-multiplexer"
-      ]
-    },
-    {
-      "id": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.45.0-alpha",
-      "url": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.45.0-alpha",
-      "title": "OxDock v0.45.0-alpha — 0.45.0-alpha",
-      "content_text": "oxdock-diagnostics crate (#168): one keyed constructor per user-facing DSL/CLI failure (stable dotted key, structured fields, whole-sentence template). New Diagnostic / DiagnosticResult types with staged anyhow interop (anyhow stays only as the carrier where a boundary forces it)…",
-      "date_published": "2026-11-26T23:34:00.000Z",
-      "tags": [
-        "release",
-        "jzombie/rust-oxdock"
       ]
     },
     {

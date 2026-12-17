@@ -2,7 +2,7 @@
 
 > Open-source infrastructure, terminals, storage, and ML pipelines — reusable pieces of one cohesive system, built in the open. Built for systems engineers and curious builders.
 
-zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://zenosmosis.com, with long-form notes at https://blog.zenosmosis.com. This is the complete version of https://zenosmosis.com/llms.txt, generated at build time from the site’s own data (src/projects.ts, src/config/appConfig.ts) — the same sources behind the homepage and its JSON-LD graph — spliced with portfolio-graph.json schema v15, generated 2026-12-16T04:30:24.438151780Z.
+zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://zenosmosis.com, with long-form notes at https://blog.zenosmosis.com. This is the complete version of https://zenosmosis.com/llms.txt, generated at build time from the site’s own data (src/projects.ts, src/config/appConfig.ts) — the same sources behind the homepage and its JSON-LD graph — spliced with portfolio-graph.json schema v15, generated 2026-12-17T04:30:09.451038570Z.
 
 ## Main
 
@@ -28,14 +28,14 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - stack: MCP, SSH, Remote Execution
   - crate: https://crates.io/crates/oxdock
   - stars: 1
-  - updated: 2026-12-16T04:16:02Z
-  - release: v0.52.1-alpha (2026-12-15T03:31:13Z) https://github.com/jzombie/rust-oxdock/releases/tag/v0.52.1-alpha
-    ## [0.52.1-alpha] - 2026-12-15 ### Added - Staging-branch release flow (#214): version bumps and `CHANGELOG.md` finalization land on a persistent staging branch (default `pre-release`) instead of `main`. Real publishes dispatch only from `refs/heads/<branch>` (full-ref comparison, so tags cannot pass); dry runs skip the gate so PRs prove the pipeline from anywhere. Branch pick is `staging_branch:` input, else `workspace.metadata.oxdock.release_branch` in the root `Cargo.toml`, else `pre-release`. The `resolve` job exposes the pick as its `staging_branch` output, and the `release` job enforces it in a workflow-level `Enforce staging branch for real publishes` step before the release script runs. Green releases merge back to `main` by hand; failed publishes leave `main` untouched. - Single-owner staging-branch gate (`CI_HELPERS::ENFORCE_STAGING_BRANCH`) enforced in the validate job (pre-matrix, seconds-fast), surfaced through the `resolve` job's `staging_branch` output, re-checked by the `release` job's workflow-level `Enforce staging branch for real publishes` step, and enforced again inside the release script itself (standalone runs stay gated). ### Changed - [breaking] Strict `REL…
+  - updated: 2026-12-17T02:23:06Z
+  - release: v0.53.0-alpha (2026-12-17T02:13:17Z) https://github.com/jzombie/rust-oxdock/releases/tag/v0.53.0-alpha
+    ## [0.53.0-alpha] - 2026-12-16 ### Added - `ECHO_STDERR <message>` command: prints its message (words joined, `$var` and `{{ }}` interpolation like `ECHO`) to stderr, so diagnostics ride the error stream while stdout stays machine-readable for pipes and captures. Stderr assertions scan the stream tree without capture sinks, including inside nested `FUNC` bodies. - `oxdock --call <FUNC> <script> [-- <args>...]` CLI mode: runs the script's top-level setup once, then invokes one `EXPORT`ed `FUNC` instead of running the script linearly, sharing the core `call_once` export gate with MCP dispatch (unknown or unexported names fail closed). Non-`VOID` return values print as single-line JSON on stdout for pipeline capture (`VOID` prints nothing, so file-writing entry points stay byte-identical); string arguments targeting compound parameters are JSON-decoded automatically, and every argument binds verbatim (see Fixed). - Caller-ready reusable release pipeline (#379): `.github/workflows/prepare-release.yml` is now the reusable half (resolve, validate, build, stage) with zero registry secrets, and `.github/actions/finalize-release` is the caller-owned finalize half (download the verified bund…
   - topics: build-tools, containerless-build, dockerfile-syntax, dsl, mcp-server, process-orchestration, rust-macro
   - license: Apache-2.0
   - layer: middleware+application
   - connects to: [rust-cache-manager](https://github.com/jzombie/rust-cache-manager) (manifest), [rust-line-ending](https://github.com/jzombie/rust-line-ending) (manifest), [rust-muxio](https://github.com/jzombie/rust-muxio) (manifest)
-  - used by: [jzombie](https://github.com/jzombie/jzombie) (workflow), [jzombie](https://github.com/jzombie/jzombie) (docs), [jzombie-graph](https://github.com/jzombie/jzombie-graph) (manifest), [jzombie-graph](https://github.com/jzombie/jzombie-graph) (workflow), [jzombie-graph](https://github.com/jzombie/jzombie-graph) (docs), [term-wm](https://github.com/jzombie/term-wm) (manifest), [term-wm](https://github.com/jzombie/term-wm) (workflow), [zenosmosis-website](https://github.com/jzombie/zenosmosis-website) (workflow)
+  - used by: [jzombie](https://github.com/jzombie/jzombie) (workflow), [jzombie](https://github.com/jzombie/jzombie) (docs), [jzombie-graph](https://github.com/jzombie/jzombie-graph) (manifest), [jzombie-graph](https://github.com/jzombie/jzombie-graph) (workflow), [jzombie-graph](https://github.com/jzombie/jzombie-graph) (docs), [rust-schema-seal](https://github.com/jzombie/rust-schema-seal) (workflow), [term-wm](https://github.com/jzombie/term-wm) (manifest), [term-wm](https://github.com/jzombie/term-wm) (workflow), [zenosmosis-website](https://github.com/jzombie/zenosmosis-website) (workflow)
 - [reqwest-drive](https://github.com/jzombie/rust-reqwest-drive): Caching, throttling, and backoff middleware for reqwest backed by a SIMD single-file store.
   - languages: Rust
   - stack: HTTP, Caching, Middleware
@@ -71,7 +71,7 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - stack: PTY, SSH, TUI
   - crate: https://crates.io/crates/term-wm
   - stars: 7
-  - updated: 2026-12-15T23:56:12Z
+  - updated: 2026-12-17T02:44:35Z
   - topics: gui, spatial-desktop, ssh, terminal-ui, window-managers, workspace
   - license: Apache-2.0
   - layer: middleware+application
@@ -82,11 +82,11 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - stack: QEMU, Windows 11, OpenSSH
   - crate: https://crates.io/crates/windows-headless
   - stars: 2
-  - updated: 2026-12-15T17:28:31Z
+  - updated: 2026-12-16T07:28:54Z
   - topics: command-line-utilities, headless, provisioning, ssh, unattended-installation, virtualization, windows-11, windows-headless
   - license: Apache-2.0
   - layer: application
-  - connects to: [lab-qemu-portable](https://github.com/jzombie/lab-qemu-portable) (docs), [rust-cache-manager](https://github.com/jzombie/rust-cache-manager) (manifest)
+  - connects to: [lab-qemu-portable](https://github.com/jzombie/lab-qemu-portable) (docs), [rust-cache-manager](https://github.com/jzombie/rust-cache-manager) (manifest), [rust-schema-seal](https://github.com/jzombie/rust-schema-seal) (manifest)
   - used by: [jzombie](https://github.com/jzombie/jzombie) (docs), [lab-qemu-portable](https://github.com/jzombie/lab-qemu-portable) (docs)
 - [lab-qemu-portable](https://github.com/jzombie/lab-qemu-portable): Portable zero-install builds of QEMU and wimlib for Windows, Linux, and macOS, plus a mirrored virtio-win driver pack.
   - languages: Shell, Python, YAML
@@ -199,7 +199,7 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - languages: Rust, Python
   - crate: https://crates.io/crates/sec-fetcher
   - stars: 2
-  - updated: 2026-12-15T03:47:17Z
+  - updated: 2026-12-16T20:57:33Z
   - topics: api-bindings, edgar-api, filings, finance, sec, stocks
   - layer: application
   - connects to: [deepwiki-to-mdbook](https://github.com/jzombie/deepwiki-to-mdbook) (workflow), [rust-reqwest-drive](https://github.com/jzombie/rust-reqwest-drive) (manifest), [rust-simd-r-drive](https://github.com/jzombie/rust-simd-r-drive) (manifest)
@@ -246,8 +246,9 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - homepage: https://crates.io/crates/schema-seal
   - topics: compatibility, cryptography, data-structures, development-tools, ed25519, lockfile, schema, versioning
   - license: Apache-2.0
-  - layer: application+isolated
-  - used by: [jzombie](https://github.com/jzombie/jzombie) (docs)
+  - layer: foundation+application
+  - connects to: [rust-oxdock](https://github.com/jzombie/rust-oxdock) (workflow)
+  - used by: [jzombie](https://github.com/jzombie/jzombie) (docs), [windows-headless](https://github.com/jzombie/windows-headless) (manifest)
 - [rust-string-auto-indent](https://github.com/jzombie/rust-string-auto-indent): A Rust utility for automatically normalizing multi-line string indentation while preserving platform-specific line endings.
   - language: Rust
   - homepage: https://crates.io/crates/string-auto-indent
