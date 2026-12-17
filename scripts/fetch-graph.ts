@@ -182,7 +182,7 @@ function trimNode(n: PortfolioGraphNode | undefined): TrimmedProject | null {
  *   (undefined = standalone CLI), or offline fallback (null = upstream
  *   already failed — never refetch, go straight to the local path).
  */
-export async function fetchGraphSnapshot(graphInput: PortfolioGraph | null | undefined = undefined) {
+export async function fetchGraphSnapshot(graphInput?: PortfolioGraph | null) {
   let graph = graphInput ?? null;
   if (graph === null && graphInput === undefined) {
     try {

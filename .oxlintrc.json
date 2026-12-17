@@ -1,0 +1,86 @@
+{
+  // Oxlint replacement for the previous ESLint + typescript-eslint stack,
+  // which cannot run on TypeScript 7 (typescript-eslint hard-throws on
+  // TS >= 7 and peers typescript <6.1.0 in every published version).
+  // Rule tiers below mirror the previous config at equal or higher severity:
+  //   @eslint/js recommended            -> correctness category (deny/error)
+  //   tseslint recommended              -> typescript/* rules, all error
+  //   eslint-plugin-react-hooks v7
+  //     recommended-latest              -> react/* rules (see notes)
+  //   eslint-plugin-react-refresh vite  -> react/only-export-components
+  // Type-aware checking (tsgolint, typescript-go based) is enabled via the
+  // `oxlint --type-aware` lint script, on top of the tiers above.
+  // Rules with no oxlint equivalent: eslint/no-dupe-args and eslint/no-octal
+  // (rejected by the parser/tsc in strict module code) and the React
+  // Compiler config/gating rules from react-hooks (inert without the
+  // React Compiler in the build).
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "oxc"],
+  "categories": {
+    // Covers @eslint/js recommended plus the correctness-tier majority of
+    // tseslint recommended and the react-hooks compiler rules.
+    "correctness": "error"
+  },
+  "rules": {
+    // --- tseslint recommended (all were error) ---
+    // Correctness-tier members (no-duplicate-enum-values,
+    // no-extra-non-null-assertion, no-misused-new,
+    // no-non-null-asserted-optional-chain, no-this-alias,
+    // no-unsafe-declaration-merging, no-wrapper-object-types,
+    // prefer-as-const, prefer-namespace-keyword, triple-slash-reference)
+    // are already error via the correctness category above.
+    "typescript/ban-ts-comment": "error",
+    "no-array-constructor": "error",
+    "typescript/no-empty-object-type": "error",
+    "typescript/no-explicit-any": "error",
+    "typescript/no-namespace": "error",
+    "typescript/no-require-imports": "error",
+    "typescript/no-unnecessary-type-constraint": "error",
+    "typescript/no-unsafe-function-type": "error",
+
+    // --- @eslint/js recommended rules outside the correctness category ---
+    "no-case-declarations": "error",
+    "no-empty": "error",
+    "no-fallthrough": "error",
+    "no-prototype-builtins": "error",
+    "no-regex-spaces": "error",
+    "no-unexpected-multiline": "error",
+    "no-useless-assignment": "error",
+    "preserve-caught-error": "error",
+
+    // --- tseslint eslint-recommended additions for TS files (were error) ---
+    "no-var": "error",
+    "prefer-const": "error",
+    "prefer-rest-params": "error",
+    "prefer-spread": "error",
+
+    // --- eslint-plugin-react-hooks recommended-latest ---
+    // rules-of-hooks/exhaustive-deps keep their previous severities;
+    // the compiler rules are correctness-tier (error via category) except
+    // unsupported-syntax, set here explicitly. Compiler rules that were
+    // preset=off in react-hooks v7 (hooks, exhaustive-effect-dependencies,
+    // no-deriving-state-in-effects, rule-suppression) stay off.
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "warn",
+    "react/unsupported-syntax": "error",
+
+    // --- eslint-plugin-react-refresh vite preset (was error) ---
+    "react/only-export-components": [
+      "error",
+      { "allowConstantExport": true, "allowCompoundComponents": true }
+    ]
+  },
+  "overrides": [
+    {
+      // tseslint's eslint-recommended disabled these for TS files because
+      // the TypeScript checker reports them (tsc -b runs in every build);
+      // they stay enabled for plain JS files, matching js recommended.
+      "files": ["**/*.js", "**/*.jsx", "**/*.mjs", "**/*.cjs"],
+      "rules": {
+        "no-redeclare": "error",
+        "no-undef": "error"
+      }
+    }
+  ],
+  "ignorePatterns": ["dist", "dist-ssr"]
+}
