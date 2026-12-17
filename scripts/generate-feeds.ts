@@ -187,8 +187,8 @@ function categoriesXml(mode: 'rss' | 'atom', tags: string[]): string {
 }
 
 export async function generateFeeds({
-  graph: graphInput = undefined,
-  blogFeed: blogInput = undefined,
+  graph: graphInput,
+  blogFeed: blogInput,
 }: {
   graph?: PortfolioGraph | null;
   blogFeed?: BlogItemInput[] | null;
@@ -328,7 +328,9 @@ export async function generateFeeds({
         updatedDate: validIsoDate(post.updatedDate) ?? publishedDate,
         description:
           excerpt(
-            sanitizeText(String(post.description ?? '').replace(/\s+/g, ' ').trim()),
+            sanitizeText(
+              (typeof post.description === 'string' ? post.description : '').replace(/\s+/g, ' ').trim(),
+            ),
             DESCRIPTION_EXCERPT,
           ) || sanitizeText(post.title),
         tags: Array.isArray(post.tags) ? post.tags.map((t) => sanitizeText(String(t))) : [],

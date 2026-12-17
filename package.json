@@ -12,7 +12,7 @@
     "generate:llms": "node scripts/generate-llms.ts",
     "generate:feeds": "node scripts/generate-feeds.ts",
     "generate:sitemap": "node scripts/generate-sitemap.ts",
-    "lint": "eslint .",
+    "lint": "oxlint --type-aware",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -23,19 +23,15 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
-    "eslint": "^10.16.0",
-    "eslint-plugin-react-hooks": "^7.1.1",
-    "eslint-plugin-react-refresh": "^0.5.8",
-    "globals": "^17.15.0",
     "htmlparser2": "^12.0.0",
     "marked": "^18.4.1",
-    "typescript": "^6.0.3",
-    "typescript-eslint": "^8.75.0",
+    "oxlint": "^1.98.0",
+    "oxlint-tsgolint": "^7.0.2009",
+    "typescript": "^7.0.2",
     "vite": "^8.4.2"
   }
 }

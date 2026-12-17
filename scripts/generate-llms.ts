@@ -75,7 +75,7 @@ function releasesPerTrack(
 
 
 
-export async function generateLlms(graphInput: PortfolioGraph | null | undefined = undefined) {
+export async function generateLlms(graphInput?: PortfolioGraph | null) {
   if (!Array.isArray(projects) || projects.length === 0) {
     throw new Error('src/projects.ts exported no projects');
   }
