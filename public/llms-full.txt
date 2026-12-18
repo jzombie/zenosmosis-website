@@ -2,7 +2,7 @@
 
 > Open-source infrastructure, terminals, storage, and ML pipelines — reusable pieces of one cohesive system, built in the open. Built for systems engineers and curious builders.
 
-zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://zenosmosis.com, with long-form notes at https://blog.zenosmosis.com. This is the complete version of https://zenosmosis.com/llms.txt, generated at build time from the site’s own data (src/projects.ts, src/config/appConfig.ts) — the same sources behind the homepage and its JSON-LD graph — spliced with portfolio-graph.json schema v15, generated 2026-12-17T04:30:09.451038570Z.
+zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://zenosmosis.com, with long-form notes at https://blog.zenosmosis.com. This is the complete version of https://zenosmosis.com/llms.txt, generated at build time from the site’s own data (src/projects.ts, src/config/appConfig.ts) — the same sources behind the homepage and its JSON-LD graph — spliced with portfolio-graph.json schema v15, generated 2026-12-18T05:07:23.989211174Z.
 
 ## Main
 
@@ -28,7 +28,7 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - stack: MCP, SSH, Remote Execution
   - crate: https://crates.io/crates/oxdock
   - stars: 1
-  - updated: 2026-12-17T02:23:06Z
+  - updated: 2026-12-18T03:47:05Z
   - release: v0.53.0-alpha (2026-12-17T02:13:17Z) https://github.com/jzombie/rust-oxdock/releases/tag/v0.53.0-alpha
     ## [0.53.0-alpha] - 2026-12-16 ### Added - `ECHO_STDERR <message>` command: prints its message (words joined, `$var` and `{{ }}` interpolation like `ECHO`) to stderr, so diagnostics ride the error stream while stdout stays machine-readable for pipes and captures. Stderr assertions scan the stream tree without capture sinks, including inside nested `FUNC` bodies. - `oxdock --call <FUNC> <script> [-- <args>...]` CLI mode: runs the script's top-level setup once, then invokes one `EXPORT`ed `FUNC` instead of running the script linearly, sharing the core `call_once` export gate with MCP dispatch (unknown or unexported names fail closed). Non-`VOID` return values print as single-line JSON on stdout for pipeline capture (`VOID` prints nothing, so file-writing entry points stay byte-identical); string arguments targeting compound parameters are JSON-decoded automatically, and every argument binds verbatim (see Fixed). - Caller-ready reusable release pipeline (#379): `.github/workflows/prepare-release.yml` is now the reusable half (resolve, validate, build, stage) with zero registry secrets, and `.github/actions/finalize-release` is the caller-owned finalize half (download the verified bund…
   - topics: build-tools, containerless-build, dockerfile-syntax, dsl, mcp-server, process-orchestration, rust-macro
@@ -71,7 +71,9 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - stack: PTY, SSH, TUI
   - crate: https://crates.io/crates/term-wm
   - stars: 7
-  - updated: 2026-12-17T02:44:35Z
+  - updated: 2026-12-18T01:51:24Z
+  - release: v0.10.21-alpha (2026-12-18T00:43:18Z) https://github.com/jzombie/term-wm/releases/tag/v0.10.21-alpha
+    ## [0.10.21-alpha] - 2026-12-17 ### Added - Initial cross-platform (macOS, Linux, Windows) prebuilt binaries (#425).
   - topics: gui, spatial-desktop, ssh, terminal-ui, window-managers, workspace
   - license: Apache-2.0
   - layer: middleware+application

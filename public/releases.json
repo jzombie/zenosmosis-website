@@ -13,6 +13,17 @@
   ],
   "items": [
     {
+      "id": "https://github.com/jzombie/term-wm/releases/tag/v0.10.21-alpha",
+      "url": "https://github.com/jzombie/term-wm/releases/tag/v0.10.21-alpha",
+      "title": "term-wm v0.10.21-alpha — 0.10.21-alpha",
+      "content_text": "Initial cross-platform (macOS, Linux, Windows) prebuilt binaries (#425).",
+      "date_published": "2026-12-18T00:43:18.000Z",
+      "tags": [
+        "release",
+        "jzombie/term-wm"
+      ]
+    },
+    {
       "id": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.53.0-alpha",
       "url": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.53.0-alpha",
       "title": "OxDock v0.53.0-alpha — 0.53.0-alpha",

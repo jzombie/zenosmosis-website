@@ -5,8 +5,17 @@
     <link>https://zenosmosis.com/</link>
     <description>GitHub releases across the zenOSmosis portfolio (portfolio-graph.json) merged with long-form notes from the blog.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 17 Dec 2026 02:13:17 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 00:43:18 GMT</lastBuildDate>
     <atom:link rel="self" href="https://zenosmosis.com/releases.xml" type="application/rss+xml" />
+    <item>
+      <title>term-wm v0.10.21-alpha — 0.10.21-alpha</title>
+      <link>https://github.com/jzombie/term-wm/releases/tag/v0.10.21-alpha</link>
+      <guid isPermaLink="true">https://github.com/jzombie/term-wm/releases/tag/v0.10.21-alpha</guid>
+      <pubDate>Fri, 18 Dec 2026 00:43:18 GMT</pubDate>
+      <category>release</category>
+      <category>jzombie/term-wm</category>
+      <description>Initial cross-platform (macOS, Linux, Windows) prebuilt binaries (#425).</description>
+    </item>
     <item>
       <title>OxDock v0.53.0-alpha — 0.53.0-alpha</title>
       <link>https://github.com/jzombie/rust-oxdock/releases/tag/v0.53.0-alpha</link>
