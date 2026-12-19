@@ -13,6 +13,83 @@
   ],
   "items": [
     {
+      "id": "https://github.com/jzombie/temp-hello-world-autorelease/releases/tag/v0.1.5",
+      "url": "https://github.com/jzombie/temp-hello-world-autorelease/releases/tag/v0.1.5",
+      "title": "temp-hello-world-autorelease v0.1.5 — 0.1.5",
+      "content_text": "Installer test release: no binary changes. This version exists only to exercise the installer scripts as they are currently generated and staged by the shared release pipeline.",
+      "date_published": "2026-12-19T03:29:39.000Z",
+      "tags": [
+        "release",
+        "jzombie/temp-hello-world-autorelease"
+      ]
+    },
+    {
+      "id": "https://github.com/jzombie/temp-hello-world-autorelease/releases/tag/v0.1.4",
+      "url": "https://github.com/jzombie/temp-hello-world-autorelease/releases/tag/v0.1.4",
+      "title": "temp-hello-world-autorelease v0.1.4 — 0.1.4",
+      "content_text": "Release workflow simplified to a single generic-release.yml reusable-workflow call: this repo only declares dispatch inputs and forwards them, with prepare and both finalize shapes owned by the shared pipeline.",
+      "date_published": "2026-12-18T23:10:26.000Z",
+      "tags": [
+        "release",
+        "jzombie/temp-hello-world-autorelease"
+      ]
+    },
+    {
+      "id": "https://github.com/jzombie/temp-hello-world-autorelease/releases/tag/v0.1.3",
+      "url": "https://github.com/jzombie/temp-hello-world-autorelease/releases/tag/v0.1.3",
+      "title": "temp-hello-world-autorelease v0.1.3 — 0.1.3",
+      "content_text": "Unix installer off-PATH guidance is now copy-pastable: separate commands for this shell and for future shells (macOS ~/.zprofile, Linux ~/.bashrc). Fixed the Unix installer aborting after a successful install when HOME is unset and the destination is off PATH.",
+      "date_published": "2026-12-18T22:00:37.000Z",
+      "tags": [
+        "release",
+        "jzombie/temp-hello-world-autorelease"
+      ]
+    },
+    {
+      "id": "https://github.com/jzombie/temp-hello-world-autorelease/releases/tag/v0.1.2",
+      "url": "https://github.com/jzombie/temp-hello-world-autorelease/releases/tag/v0.1.2",
+      "title": "temp-hello-world-autorelease v0.1.2 — 0.1.2",
+      "content_text": "PowerShell installer no longer hangs silently on Windows PowerShell 5.1: it now forces TLS 1.2 and times out stalled downloads after 60 seconds instead of waiting indefinitely.",
+      "date_published": "2026-12-18T21:44:15.000Z",
+      "tags": [
+        "release",
+        "jzombie/temp-hello-world-autorelease"
+      ]
+    },
+    {
+      "id": "https://github.com/jzombie/temp-hello-world-autorelease/releases/tag/v0.1.1",
+      "url": "https://github.com/jzombie/temp-hello-world-autorelease/releases/tag/v0.1.1",
+      "title": "temp-hello-world-autorelease v0.1.1 — 0.1.1",
+      "content_text": "Linux x86_64 and Windows x86_64 release targets in addition to macOS.",
+      "date_published": "2026-12-18T21:13:03.000Z",
+      "tags": [
+        "release",
+        "jzombie/temp-hello-world-autorelease"
+      ]
+    },
+    {
+      "id": "https://github.com/jzombie/temp-hello-world-autorelease/releases/tag/v0.1.0",
+      "url": "https://github.com/jzombie/temp-hello-world-autorelease/releases/tag/v0.1.0",
+      "title": "temp-hello-world-autorelease v0.1.0 — 0.1.0",
+      "content_text": "First temp release: hello-world binary plus generated installers.",
+      "date_published": "2026-12-18T20:38:45.000Z",
+      "tags": [
+        "release",
+        "jzombie/temp-hello-world-autorelease"
+      ]
+    },
+    {
+      "id": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.54.0-alpha",
+      "url": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.54.0-alpha",
+      "title": "OxDock v0.54.0-alpha — 0.54.0-alpha",
+      "content_text": "Reusable promotion gate (.github/workflows/generic-promotion-gate.yml): downstream repos certify a merge to main by proving the PR merge tree is bit-identical to the staging branch tip and that the tip already carries successful push runs for every check declared in [workspace.me…",
+      "date_published": "2026-12-18T16:49:58.000Z",
+      "tags": [
+        "release",
+        "jzombie/rust-oxdock"
+      ]
+    },
+    {
       "id": "https://github.com/jzombie/term-wm/releases/tag/v0.10.21-alpha",
       "url": "https://github.com/jzombie/term-wm/releases/tag/v0.10.21-alpha",
       "title": "term-wm v0.10.21-alpha — 0.10.21-alpha",
@@ -244,17 +321,6 @@
         "release",
         "jzombie/lab-qemu-portable",
         "qemu"
-      ]
-    },
-    {
-      "id": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.46.0-alpha",
-      "url": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.46.0-alpha",
-      "title": "OxDock v0.46.0-alpha — 0.46.0-alpha",
-      "content_text": "oxdock-diagnostics::flatten_chain promoted to the diagnostics leaf crate as the sanctioned primitive for rendering full error cause chains (the {anyhow:#}-equivalent that walks Error::source regardless of snapshot). Diagnostic gains snapshot provenance and native frame storage, a…",
-      "date_published": "2026-11-30T16:16:37.000Z",
-      "tags": [
-        "release",
-        "jzombie/rust-oxdock"
       ]
     },
     {
