@@ -13,6 +13,17 @@
   ],
   "items": [
     {
+      "id": "https://github.com/jzombie/temp-hello-world-autorelease/releases/tag/v0.1.7",
+      "url": "https://github.com/jzombie/temp-hello-world-autorelease/releases/tag/v0.1.7",
+      "title": "temp-hello-world-autorelease v0.1.7 — 0.1.7",
+      "content_text": "Release targets widened to the full generic-installer range: Intel Mac, ARM Linux, and ARM Windows legs added to the existing Mac, Linux, and Windows x86_64 legs. Test hardended OxDock installer recipes (409-installer-download-hardening-remaining-outer-fetch-engine-and-stall-time…",
+      "date_published": "2026-12-20T21:36:58.000Z",
+      "tags": [
+        "release",
+        "jzombie/temp-hello-world-autorelease"
+      ]
+    },
+    {
       "id": "https://github.com/jzombie/term-wm/releases/tag/v0.10.23-alpha",
       "url": "https://github.com/jzombie/term-wm/releases/tag/v0.10.23-alpha",
       "title": "term-wm v0.10.23-alpha — 0.10.23-alpha",

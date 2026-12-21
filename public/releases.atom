@@ -4,13 +4,22 @@
   <link rel="alternate" type="text/html" href="https://zenosmosis.com/" />
   <link rel="self" type="application/atom+xml" href="https://zenosmosis.com/releases.atom" />
   <id>https://zenosmosis.com/releases.atom</id>
-  <updated>2026-12-19T12:27:20.000Z</updated>
+  <updated>2026-12-20T21:36:58.000Z</updated>
   <author>
     <name>Jeremy Harris</name>
     <uri>https://zenosmosis.com</uri>
     <email>info@zenosmosis.com</email>
   </author>
   <subtitle>GitHub releases across the zenOSmosis portfolio (portfolio-graph.json) merged with long-form notes from the blog.</subtitle>
+  <entry>
+    <title>temp-hello-world-autorelease v0.1.7 — 0.1.7</title>
+    <link rel="alternate" type="text/html" href="https://github.com/jzombie/temp-hello-world-autorelease/releases/tag/v0.1.7" />
+    <id>https://github.com/jzombie/temp-hello-world-autorelease/releases/tag/v0.1.7</id>
+    <updated>2026-12-20T21:36:58.000Z</updated>
+    <category term="release" />
+    <category term="jzombie/temp-hello-world-autorelease" />
+    <summary>Release targets widened to the full generic-installer range: Intel Mac, ARM Linux, and ARM Windows legs added to the existing Mac, Linux, and Windows x86_64 legs. Test hardended OxDock installer recipes (409-installer-download-hardening-remaining-outer-fetch-engine-and-stall-time…</summary>
+  </entry>
   <entry>
     <title>term-wm v0.10.23-alpha — 0.10.23-alpha</title>
     <link rel="alternate" type="text/html" href="https://github.com/jzombie/term-wm/releases/tag/v0.10.23-alpha" />
