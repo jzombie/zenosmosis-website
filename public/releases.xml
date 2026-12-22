@@ -5,8 +5,63 @@
     <link>https://zenosmosis.com/</link>
     <description>GitHub releases across the zenOSmosis portfolio (portfolio-graph.json) merged with long-form notes from the blog.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 20 Dec 2026 21:36:58 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 01:36:33 GMT</lastBuildDate>
     <atom:link rel="self" href="https://zenosmosis.com/releases.xml" type="application/rss+xml" />
+    <item>
+      <title>term-wm v0.10.25-alpha — 0.10.25-alpha</title>
+      <link>https://github.com/jzombie/term-wm/releases/tag/v0.10.25-alpha</link>
+      <guid isPermaLink="true">https://github.com/jzombie/term-wm/releases/tag/v0.10.25-alpha</guid>
+      <pubDate>Tue, 22 Dec 2026 01:36:33 GMT</pubDate>
+      <category>release</category>
+      <category>jzombie/term-wm</category>
+      <description>term-wm now starts on accounts whose username contains spaces, dots, or non-ASCII characters, instead of failing at startup with &quot;Gateway exited during startup&quot;. On Windows, frame content no longer wraps to the opposite side of the terminal when a row touches the last column. Bui…</description>
+    </item>
+    <item>
+      <title>term-wm v0.10.24-alpha — 0.10.24-alpha</title>
+      <link>https://github.com/jzombie/term-wm/releases/tag/v0.10.24-alpha</link>
+      <guid isPermaLink="true">https://github.com/jzombie/term-wm/releases/tag/v0.10.24-alpha</guid>
+      <pubDate>Mon, 21 Dec 2026 23:35:13 GMT</pubDate>
+      <category>release</category>
+      <category>jzombie/term-wm</category>
+      <description>Windows builds no longer require the Microsoft C++ Redistributable to run (#446). Maintenance refresh of the automation engine, supporting libraries, and GitHub Actions with no visible behavior changes (#442, #443, #444).</description>
+    </item>
+    <item>
+      <title>temp-hello-world-autorelease v0.1.9 — 0.1.9</title>
+      <link>https://github.com/jzombie/temp-hello-world-autorelease/releases/tag/v0.1.9</link>
+      <guid isPermaLink="true">https://github.com/jzombie/temp-hello-world-autorelease/releases/tag/v0.1.9</guid>
+      <pubDate>Mon, 21 Dec 2026 22:23:20 GMT</pubDate>
+      <category>release</category>
+      <category>jzombie/temp-hello-world-autorelease</category>
+      <description>Test OxDock release pipeline at v0.55.1-alpha</description>
+    </item>
+    <item>
+      <title>OxDock v0.55.1-alpha — 0.55.1-alpha</title>
+      <link>https://github.com/jzombie/rust-oxdock/releases/tag/v0.55.1-alpha</link>
+      <guid isPermaLink="true">https://github.com/jzombie/rust-oxdock/releases/tag/v0.55.1-alpha</guid>
+      <pubDate>Mon, 21 Dec 2026 21:11:01 GMT</pubDate>
+      <category>release</category>
+      <category>jzombie/rust-oxdock</category>
+      <description>STD::COMPILE_INFO: reports how the running binary was built: OxDock engine version, target and host triples, Cargo profile, optimization level, debug info, enabled features, RUSTFLAGS, and whether the C runtime is linked statically. The result is a typed COMPILE_INFO record. STD…</description>
+    </item>
+    <item>
+      <title>temp-hello-world-autorelease v0.1.8 — 0.1.8</title>
+      <link>https://github.com/jzombie/temp-hello-world-autorelease/releases/tag/v0.1.8</link>
+      <guid isPermaLink="true">https://github.com/jzombie/temp-hello-world-autorelease/releases/tag/v0.1.8</guid>
+      <pubDate>Mon, 21 Dec 2026 18:55:39 GMT</pubDate>
+      <category>release</category>
+      <category>jzombie/temp-hello-world-autorelease</category>
+      <description>The program now prints a one-row table named CARGO_ENCODED_RUSTFLAGS showing the extra build flags used, or (none) if there were none. CI now runs the tests on every platform. Test Windows static-CRT build pipeline ([412-release-pipeline-env-rustflags-inside-if-in-cargo_build-is…</description>
+    </item>
+    <item>
+      <title>lab-qemu-portable drivers-20261221 — virtio-win driver pack (drivers-20261221)</title>
+      <link>https://github.com/jzombie/lab-qemu-portable/releases/tag/drivers-20261221</link>
+      <guid isPermaLink="true">https://github.com/jzombie/lab-qemu-portable/releases/tag/drivers-20261221</guid>
+      <pubDate>Mon, 21 Dec 2026 07:10:36 GMT</pubDate>
+      <category>release</category>
+      <category>jzombie/lab-qemu-portable</category>
+      <category>drivers</category>
+      <description>stdvga: Comment out unused code that causes warning C4505/error C2220 [NO-SDV] by @kostyanf14 in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1601 RHEL-211166: viofs: Misc fixes by @alexfs in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1604 RHEL-1…</description>
+    </item>
     <item>
       <title>temp-hello-world-autorelease v0.1.7 — 0.1.7</title>
       <link>https://github.com/jzombie/temp-hello-world-autorelease/releases/tag/v0.1.7</link>
@@ -210,7 +265,7 @@
       <category>release</category>
       <category>jzombie/lab-qemu-portable</category>
       <category>qemu</category>
-      <description>Release schedule: Planning/11.1. glusterfs (which was deprecated since v9.2) has been removed. The low level -mon argument is obsoleted by the new -object support with &apos;monitor-qmp&apos; and &apos;monitor-hmp&apos; types. The virt board now allows users to specify the cache topology for virtual…</description>
+      <description>Add bare upstream release notes generation and publishing (#13) (#13) Add support for generating unformatted bare upstream release notes and publishing them as standalone release assets (upstream-release-notes.md) across QEMU, wimlib, and virtio-win build workflows. Portable zero…</description>
     </item>
     <item>
       <title>lab-qemu-portable wimlib-v1.14.5-62 — wimlib 1.14.5 portable rebuild 62</title>
@@ -282,15 +337,6 @@
       <description>Key-path projections on $ALIAS::NAME reads (#328): $LIB::MAP.key, $LIB::LIST.0, and chained paths work everywhere bare key paths do (LET values, call args, math, FOR ... IN sources, and {{ }} templates including placeholder call args). Reads traverse the resolved CONST through th…</description>
     </item>
     <item>
-      <title>OxDock v0.48.0-alpha — 0.48.0-alpha</title>
-      <link>https://github.com/jzombie/rust-oxdock/releases/tag/v0.48.0-alpha</link>
-      <guid isPermaLink="true">https://github.com/jzombie/rust-oxdock/releases/tag/v0.48.0-alpha</guid>
-      <pubDate>Tue, 01 Dec 2026 17:25:19 GMT</pubDate>
-      <category>release</category>
-      <category>jzombie/rust-oxdock</category>
-      <description>Qualified ALIAS::NAME type spellings in TYPE, LET, FOR, and FUNC signatures (#341, #340, #338, #334): the parser accepts a single :: qualified tail on an uppercase base and stores the joined spelling so per-unit resolution can split it without re-parsing. Imports of distinct type…</description>
-    </item>
-    <item>
       <title>lab-qemu-portable qemu-v11.1.3-70 — QEMU 11.1.3 portable rebuild 70 (native)</title>
       <link>https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.1.3-70</link>
       <guid isPermaLink="true">https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.1.3-70</guid>
@@ -299,16 +345,6 @@
       <category>jzombie/lab-qemu-portable</category>
       <category>qemu</category>
       <description>Pin MSYS2 mingw-w64 to 13.x for Windows ARM64 QEMU build (#11) Pin the CRT and headers to the last 13.x release on the clangarm64 leg to restore the __mingw_setjmp symbol dropped in 14.x, fixing the TCG setjmp/longjmp build failure. Portable zero-install QEMU 11.1.3 (native targe…</description>
-    </item>
-    <item>
-      <title>lab-qemu-portable drivers-20261130 — virtio-win driver pack (drivers-20261130)</title>
-      <link>https://github.com/jzombie/lab-qemu-portable/releases/tag/drivers-20261130</link>
-      <guid isPermaLink="true">https://github.com/jzombie/lab-qemu-portable/releases/tag/drivers-20261130</guid>
-      <pubDate>Mon, 30 Nov 2026 07:23:34 GMT</pubDate>
-      <category>release</category>
-      <category>jzombie/lab-qemu-portable</category>
-      <category>drivers</category>
-      <description>Verified mirror of the virtio-win driver ISO (virtio-win.iso + virtio-win.iso.sha256 + SOURCES.txt) rsynced from fedorapeople stable-virtio. For headless Windows installs: attach as a second cdrom alongside the installer ISO and your Autounattend.xml drive. Drop-in replacement fo…</description>
     </item>
     <item>
       <title>A Floating Window Manager Over Plain SSH Without X11 or VNC (term-wm)</title>
@@ -495,15 +531,6 @@
       <category>post</category>
       <category>building</category>
       <description>This project did not start with some grand plan to build a database engine...</description>
-    </item>
-    <item>
-      <title>From zero to something</title>
-      <link>https://blog.zenosmosis.com/posts/1-from-zero-to-something/</link>
-      <guid isPermaLink="true">https://blog.zenosmosis.com/posts/1-from-zero-to-something/</guid>
-      <pubDate>Thu, 13 Nov 2025 09:00:00 GMT</pubDate>
-      <category>post</category>
-      <category>building</category>
-      <description>Going from zero to something at all is an infinite improvement...</description>
     </item>
   </channel>
 </rss>
