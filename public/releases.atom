@@ -4,13 +4,40 @@
   <link rel="alternate" type="text/html" href="https://zenosmosis.com/" />
   <link rel="self" type="application/atom+xml" href="https://zenosmosis.com/releases.atom" />
   <id>https://zenosmosis.com/releases.atom</id>
-  <updated>2026-12-22T01:36:33.000Z</updated>
+  <updated>2026-12-22T23:59:00.000Z</updated>
   <author>
     <name>Jeremy Harris</name>
     <uri>https://zenosmosis.com</uri>
     <email>info@zenosmosis.com</email>
   </author>
   <subtitle>GitHub releases across the zenOSmosis portfolio (portfolio-graph.json) merged with long-form notes from the blog.</subtitle>
+  <entry>
+    <title>term-wm v0.10.27-alpha — 0.10.27-alpha</title>
+    <link rel="alternate" type="text/html" href="https://github.com/jzombie/term-wm/releases/tag/v0.10.27-alpha" />
+    <id>https://github.com/jzombie/term-wm/releases/tag/v0.10.27-alpha</id>
+    <updated>2026-12-22T23:59:00.000Z</updated>
+    <category term="release" />
+    <category term="jzombie/term-wm" />
+    <summary>Sessions no longer stay shrunk to a disconnected viewer&apos;s size after an abrupt network drop; the stale viewer is now detected and removed automatically (#456). Detection through an SSH-attached terminal currently applies on Unix only.</summary>
+  </entry>
+  <entry>
+    <title>OxDock v0.56.0-alpha — 0.56.0-alpha</title>
+    <link rel="alternate" type="text/html" href="https://github.com/jzombie/rust-oxdock/releases/tag/v0.56.0-alpha" />
+    <id>https://github.com/jzombie/rust-oxdock/releases/tag/v0.56.0-alpha</id>
+    <updated>2026-12-22T22:10:20.000Z</updated>
+    <category term="release" />
+    <category term="jzombie/rust-oxdock" />
+    <summary>Modulo operator % for INT arithmetic (#381): same precedence and left associativity as * and /, INT only (a FLOAT operand fails statically with dsl.check.mod_type, an ANY holding a FLOAT fails at the runtime guard with dsl.eval.mod_operand_needs_int), remainder keeps the dividend…</summary>
+  </entry>
+  <entry>
+    <title>term-wm v0.10.26-alpha — 0.10.26-alpha</title>
+    <link rel="alternate" type="text/html" href="https://github.com/jzombie/term-wm/releases/tag/v0.10.26-alpha" />
+    <id>https://github.com/jzombie/term-wm/releases/tag/v0.10.26-alpha</id>
+    <updated>2026-12-22T17:27:19.000Z</updated>
+    <category term="release" />
+    <category term="jzombie/term-wm" />
+    <summary>On Windows, mouse movement no longer corrupts the display or overlaps rows anywhere, and full-screen editors and other full-width programs no longer sit one column inset from the edge compared with other editors.</summary>
+  </entry>
   <entry>
     <title>term-wm v0.10.25-alpha — 0.10.25-alpha</title>
     <link rel="alternate" type="text/html" href="https://github.com/jzombie/term-wm/releases/tag/v0.10.25-alpha" />
@@ -332,15 +359,6 @@
     <summary>Verified mirror of the virtio-win driver ISO (virtio-win.iso + virtio-win.iso.sha256 + SOURCES.txt) rsynced from fedorapeople stable-virtio. For headless Windows installs: attach as a second cdrom alongside the installer ISO and your Autounattend.xml drive. Drop-in replacement fo…</summary>
   </entry>
   <entry>
-    <title>OxDock v0.49.0-alpha — 0.49.0-alpha</title>
-    <link rel="alternate" type="text/html" href="https://github.com/jzombie/rust-oxdock/releases/tag/v0.49.0-alpha" />
-    <id>https://github.com/jzombie/rust-oxdock/releases/tag/v0.49.0-alpha</id>
-    <updated>2026-12-01T19:47:43.000Z</updated>
-    <category term="release" />
-    <category term="jzombie/rust-oxdock" />
-    <summary>Key-path projections on $ALIAS::NAME reads (#328): $LIB::MAP.key, $LIB::LIST.0, and chained paths work everywhere bare key paths do (LET values, call args, math, FOR ... IN sources, and {{ }} templates including placeholder call args). Reads traverse the resolved CONST through th…</summary>
-  </entry>
-  <entry>
     <title>lab-qemu-portable qemu-v11.1.3-70 — QEMU 11.1.3 portable rebuild 70 (native)</title>
     <link rel="alternate" type="text/html" href="https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.1.3-70" />
     <id>https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.1.3-70</id>
@@ -515,25 +533,5 @@
     <category term="performance" />
     <category term="audits" />
     <summary>What is &quot;fast&quot; anyway?...</summary>
-  </entry>
-  <entry>
-    <title>Why does anyone invent anything?</title>
-    <link rel="alternate" type="text/html" href="https://blog.zenosmosis.com/posts/3-why-does-anyone-invent-anything/" />
-    <id>https://blog.zenosmosis.com/posts/3-why-does-anyone-invent-anything/</id>
-    <updated>2025-11-14T08:00:00.000Z</updated>
-    <category term="post" />
-    <category term="building" />
-    <category term="reinventing-the-wheel" />
-    <category term="systems-design" />
-    <summary>Why are there multiple brands of [anything] with extremely similar features...</summary>
-  </entry>
-  <entry>
-    <title>A new set of tradeoffs</title>
-    <link rel="alternate" type="text/html" href="https://blog.zenosmosis.com/posts/2-a-new-set-of-tradeoffs/" />
-    <id>https://blog.zenosmosis.com/posts/2-a-new-set-of-tradeoffs/</id>
-    <updated>2025-11-14T00:00:00.000Z</updated>
-    <category term="post" />
-    <category term="building" />
-    <summary>This project did not start with some grand plan to build a database engine...</summary>
   </entry>
 </feed>

@@ -2,7 +2,7 @@
 
 > Open-source infrastructure, terminals, storage, and ML pipelines — reusable pieces of one cohesive system, built in the open. Built for systems engineers and curious builders.
 
-zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://zenosmosis.com, with long-form notes at https://blog.zenosmosis.com. This is the complete version of https://zenosmosis.com/llms.txt, generated at build time from the site’s own data (src/projects.ts, src/config/appConfig.ts) — the same sources behind the homepage and its JSON-LD graph — spliced with portfolio-graph.json schema v15, generated 2026-12-22T04:30:46.313405818Z.
+zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://zenosmosis.com, with long-form notes at https://blog.zenosmosis.com. This is the complete version of https://zenosmosis.com/llms.txt, generated at build time from the site’s own data (src/projects.ts, src/config/appConfig.ts) — the same sources behind the homepage and its JSON-LD graph — spliced with portfolio-graph.json schema v15, generated 2026-12-23T04:31:35.532178638Z.
 
 ## Main
 
@@ -17,7 +17,7 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - stack: WASM, WebSocket, Real-time Networking
   - crate: https://crates.io/crates/muxio
   - stars: 38
-  - updated: 2026-12-21T10:53:35Z
+  - updated: 2026-12-22T22:43:52Z
   - topics: rpc-framework, wasm-rpc, websocket-client, websocket-server
   - license: Apache-2.0
   - layer: foundation
@@ -28,9 +28,9 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - stack: MCP, SSH, Remote Execution
   - crate: https://crates.io/crates/oxdock
   - stars: 1
-  - updated: 2026-12-22T03:59:06Z
-  - release: v0.55.1-alpha (2026-12-21T21:11:01Z) https://github.com/jzombie/rust-oxdock/releases/tag/v0.55.1-alpha
-    ## [0.55.1-alpha] - 2026-12-21 ### Added - `STD::COMPILE_INFO`: reports how the running binary was built: OxDock engine version, target and host triples, Cargo profile, optimization level, debug info, enabled features, `RUSTFLAGS`, and whether the C runtime is linked statically. The result is a typed `COMPILE_INFO` record. - `STD::WINDOWS_PE_IMPORTS`: lists the DLLs a Windows Portable Executable (PE) image (`.exe` or `.dll`) imports, by reading the file without running it. Files that are not valid PE images fail with a clear error instead of silently reporting no imports. Windows release builds now fail instead of shipping binaries that depend on dynamic MSVC CRT DLLs. ### Fixed - Installers (`install.sh`/`install.ps1`) no longer hang forever when a connection stalls or a download stops mid-transfer: the transfer times out and fails with a clear error instead. Set `INSTALL_DOWNLOAD_TIMEOUT` (seconds, 1 to 86400, default 60) to tune it; an invalid value fails immediately instead of downloading. The copy-paste install commands are unchanged. - Installer downloads are checked before anything is installed: the checksum file is fetched first, incomplete or truncated downloads are reject…
+  - updated: 2026-12-23T03:42:26Z
+  - release: v0.56.0-alpha (2026-12-22T22:10:20Z) https://github.com/jzombie/rust-oxdock/releases/tag/v0.56.0-alpha
+    ## [0.56.0-alpha] - 2026-12-22 ### Added - Modulo operator `%` for INT arithmetic (#381): same precedence and left associativity as `*` and `/`, INT only (a `FLOAT` operand fails statically with `dsl.check.mod_type`, an `ANY` holding a `FLOAT` fails at the runtime guard with `dsl.eval.mod_operand_needs_int`), remainder keeps the dividend sign, and remainder by zero fails closed with `dsl.eval.arith_overflow_div_zero`. The release-notes leap-year helper now uses `% 4`, `% 100`, and `% 400` directly. - Leading-dot float literals (#351): `.5` parses as `FLOAT` `0.5` in expression positions including `LET`, assignment, math, `RETURN`, and call arguments, and `-.5` negates through the unary minus prefix. Grouped fraction separators ride along (`.5_0` is `0.5`), and type-spelled defaults accept the spelling and canonicalize it (`MAP<ratio: FLOAT = .5>` renders `MAP<ratio: FLOAT = 0.5>`). Gapless followers that cannot be part of a number (`.5s`, `.5.5`) fail with `invalid float literal` naming the attempted spelling instead of the generic missing-operand error. Bare words that merely start with digits (`30s`, `1.0.0`, `123/456`) keep their string reading. ### Fixed - [breaking] Scripts ar…
   - topics: build-tools, containerless-build, dockerfile-syntax, dsl, mcp-server, process-orchestration, rust-macro
   - license: Apache-2.0
   - layer: middleware+application
@@ -72,9 +72,9 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - stack: PTY, SSH, TUI
   - crate: https://crates.io/crates/term-wm
   - stars: 7
-  - updated: 2026-12-22T04:20:48Z
-  - release: v0.10.25-alpha (2026-12-22T01:36:33Z) https://github.com/jzombie/term-wm/releases/tag/v0.10.25-alpha
-    ## [0.10.25-alpha] - 2026-12-21 ### Fixed - term-wm now starts on accounts whose username contains spaces, dots, or non-ASCII characters, instead of failing at startup with "Gateway exited during startup". - On Windows, frame content no longer wraps to the opposite side of the terminal when a row touches the last column. ### Changed - Builds now fail instead of silently using a dependency version yanked by its publisher, and `pin-project-lite` was updated from 0.2.17 to 0.2.19 off its yanked release.
+  - updated: 2026-12-23T03:09:00Z
+  - release: v0.10.27-alpha (2026-12-22T23:59:00Z) https://github.com/jzombie/term-wm/releases/tag/v0.10.27-alpha
+    ## [0.10.27-alpha] - 2026-12-22 ### Fixed - Sessions no longer stay shrunk to a disconnected viewer's size after an abrupt network drop; the stale viewer is now detected and removed automatically (#456). Detection through an SSH-attached terminal currently applies on Unix only.
   - topics: gui, spatial-desktop, ssh, terminal-ui, window-managers, workspace
   - license: Apache-2.0
   - layer: middleware+application
@@ -84,7 +84,7 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - languages: Rust
   - stack: QEMU, Windows 11, OpenSSH
   - crate: https://crates.io/crates/windows-headless
-  - stars: 2
+  - stars: 3
   - updated: 2026-12-21T10:35:44Z
   - topics: command-line-utilities, headless, provisioning, ssh, unattended-installation, virtualization, windows-11, windows-headless
   - license: Apache-2.0

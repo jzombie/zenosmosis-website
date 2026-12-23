@@ -13,6 +13,39 @@
   ],
   "items": [
     {
+      "id": "https://github.com/jzombie/term-wm/releases/tag/v0.10.27-alpha",
+      "url": "https://github.com/jzombie/term-wm/releases/tag/v0.10.27-alpha",
+      "title": "term-wm v0.10.27-alpha — 0.10.27-alpha",
+      "content_text": "Sessions no longer stay shrunk to a disconnected viewer's size after an abrupt network drop; the stale viewer is now detected and removed automatically (#456). Detection through an SSH-attached terminal currently applies on Unix only.",
+      "date_published": "2026-12-22T23:59:00.000Z",
+      "tags": [
+        "release",
+        "jzombie/term-wm"
+      ]
+    },
+    {
+      "id": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.56.0-alpha",
+      "url": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.56.0-alpha",
+      "title": "OxDock v0.56.0-alpha — 0.56.0-alpha",
+      "content_text": "Modulo operator % for INT arithmetic (#381): same precedence and left associativity as * and /, INT only (a FLOAT operand fails statically with dsl.check.mod_type, an ANY holding a FLOAT fails at the runtime guard with dsl.eval.mod_operand_needs_int), remainder keeps the dividend…",
+      "date_published": "2026-12-22T22:10:20.000Z",
+      "tags": [
+        "release",
+        "jzombie/rust-oxdock"
+      ]
+    },
+    {
+      "id": "https://github.com/jzombie/term-wm/releases/tag/v0.10.26-alpha",
+      "url": "https://github.com/jzombie/term-wm/releases/tag/v0.10.26-alpha",
+      "title": "term-wm v0.10.26-alpha — 0.10.26-alpha",
+      "content_text": "On Windows, mouse movement no longer corrupts the display or overlaps rows anywhere, and full-screen editors and other full-width programs no longer sit one column inset from the edge compared with other editors.",
+      "date_published": "2026-12-22T17:27:19.000Z",
+      "tags": [
+        "release",
+        "jzombie/term-wm"
+      ]
+    },
+    {
       "id": "https://github.com/jzombie/term-wm/releases/tag/v0.10.25-alpha",
       "url": "https://github.com/jzombie/term-wm/releases/tag/v0.10.25-alpha",
       "title": "term-wm v0.10.25-alpha — 0.10.25-alpha",
@@ -401,17 +434,6 @@
       ]
     },
     {
-      "id": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.49.0-alpha",
-      "url": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.49.0-alpha",
-      "title": "OxDock v0.49.0-alpha — 0.49.0-alpha",
-      "content_text": "Key-path projections on $ALIAS::NAME reads (#328): $LIB::MAP.key, $LIB::LIST.0, and chained paths work everywhere bare key paths do (LET values, call args, math, FOR ... IN sources, and {{ }} templates including placeholder call args). Reads traverse the resolved CONST through th…",
-      "date_published": "2026-12-01T19:47:43.000Z",
-      "tags": [
-        "release",
-        "jzombie/rust-oxdock"
-      ]
-    },
-    {
       "id": "https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.1.3-70",
       "url": "https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.1.3-70",
       "title": "lab-qemu-portable qemu-v11.1.3-70 — QEMU 11.1.3 portable rebuild 70 (native)",
@@ -613,30 +635,6 @@
         "benchmarks",
         "performance",
         "audits"
-      ]
-    },
-    {
-      "id": "https://blog.zenosmosis.com/posts/3-why-does-anyone-invent-anything/",
-      "url": "https://blog.zenosmosis.com/posts/3-why-does-anyone-invent-anything/",
-      "title": "Why does anyone invent anything?",
-      "content_text": "Why are there multiple brands of [anything] with extremely similar features...",
-      "date_published": "2025-11-14T08:00:00.000Z",
-      "tags": [
-        "post",
-        "building",
-        "reinventing-the-wheel",
-        "systems-design"
-      ]
-    },
-    {
-      "id": "https://blog.zenosmosis.com/posts/2-a-new-set-of-tradeoffs/",
-      "url": "https://blog.zenosmosis.com/posts/2-a-new-set-of-tradeoffs/",
-      "title": "A new set of tradeoffs",
-      "content_text": "This project did not start with some grand plan to build a database engine...",
-      "date_published": "2025-11-14T00:00:00.000Z",
-      "tags": [
-        "post",
-        "building"
       ]
     }
   ]
