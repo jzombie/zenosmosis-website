@@ -2,7 +2,7 @@
 
 > Open-source infrastructure, terminals, storage, and ML pipelines — reusable pieces of one cohesive system, built in the open. Built for systems engineers and curious builders.
 
-zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://zenosmosis.com, with long-form notes at https://blog.zenosmosis.com. This is the complete version of https://zenosmosis.com/llms.txt, generated at build time from the site’s own data (src/projects.ts, src/config/appConfig.ts) — the same sources behind the homepage and its JSON-LD graph — spliced with portfolio-graph.json schema v15, generated 2026-12-23T04:31:35.532178638Z.
+zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://zenosmosis.com, with long-form notes at https://blog.zenosmosis.com. This is the complete version of https://zenosmosis.com/llms.txt, generated at build time from the site’s own data (src/projects.ts, src/config/appConfig.ts) — the same sources behind the homepage and its JSON-LD graph — spliced with portfolio-graph.json schema v17, generated 2026-12-24T03:28:29.230181711Z.
 
 ## Main
 
@@ -28,9 +28,9 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - stack: MCP, SSH, Remote Execution
   - crate: https://crates.io/crates/oxdock
   - stars: 1
-  - updated: 2026-12-23T03:42:26Z
-  - release: v0.56.0-alpha (2026-12-22T22:10:20Z) https://github.com/jzombie/rust-oxdock/releases/tag/v0.56.0-alpha
-    ## [0.56.0-alpha] - 2026-12-22 ### Added - Modulo operator `%` for INT arithmetic (#381): same precedence and left associativity as `*` and `/`, INT only (a `FLOAT` operand fails statically with `dsl.check.mod_type`, an `ANY` holding a `FLOAT` fails at the runtime guard with `dsl.eval.mod_operand_needs_int`), remainder keeps the dividend sign, and remainder by zero fails closed with `dsl.eval.arith_overflow_div_zero`. The release-notes leap-year helper now uses `% 4`, `% 100`, and `% 400` directly. - Leading-dot float literals (#351): `.5` parses as `FLOAT` `0.5` in expression positions including `LET`, assignment, math, `RETURN`, and call arguments, and `-.5` negates through the unary minus prefix. Grouped fraction separators ride along (`.5_0` is `0.5`), and type-spelled defaults accept the spelling and canonicalize it (`MAP<ratio: FLOAT = .5>` renders `MAP<ratio: FLOAT = 0.5>`). Gapless followers that cannot be part of a number (`.5s`, `.5.5`) fail with `invalid float literal` naming the attempted spelling instead of the generic missing-operand error. Bare words that merely start with digits (`30s`, `1.0.0`, `123/456`) keep their string reading. ### Fixed - [breaking] Scripts ar…
+  - updated: 2026-12-24T03:00:30Z
+  - release: v0.57.0-alpha (2026-12-24T02:44:36Z) https://github.com/jzombie/rust-oxdock/releases/tag/v0.57.0-alpha
+    ## Install oxdock and oxdock-render v0.57.0-alpha Supported platforms: Linux (x86_64), Linux (ARM64), macOS (ARM64), Windows (x86_64), and Windows (ARM64). ### Linux and macOS `oxdock`: ```sh curl -fsSL https://github.com/jzombie/rust-oxdock/releases/download/v0.57.0-alpha/install.sh | bash ``` `oxdock-render`: ```sh (export OXDOCK_PRODUCT=oxdock-render; curl -fsSL https://github.com/jzombie/rust-oxdock/releases/download/v0.57.0-alpha/install.sh | bash) ``` ### Windows `oxdock`: ```sh powershell -c "(irm https://github.com/jzombie/rust-oxdock/releases/download/v0.57.0-alpha/install.ps1) | iex" ``` `oxdock-render`: ```sh powershell -c "Set-Item Env:OXDOCK_PRODUCT oxdock-render; (irm https://github.com/jzombie/rust-oxdock/releases/download/v0.57.0-alpha/install.ps1) | iex" ``` ### Cargo ```sh cargo install --locked oxdock@0.57.0-alpha cargo install --locked oxdock-render@0.57.0-alpha ``` ## [0.57.0-alpha] - 2026-12-23 ### Added - Releases shipping installer scripts now emit `INSTALL.md` (also prepended to release notes and shown in the workflow summary) and `installers.json` (versioned index of absolute pinned/latest URLs and per-product install commands) beside `install.sh` and `ins…
   - topics: build-tools, containerless-build, dockerfile-syntax, dsl, mcp-server, process-orchestration, rust-macro
   - license: Apache-2.0
   - layer: middleware+application
@@ -50,7 +50,7 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
 - [Mosquitto Cloudflare Tunnel](https://github.com/jzombie/docker-mqtt-mosquitto-cloudflare-tunnel): Dockerized Mosquitto broker pre-wired with Cloudflare Tunnel, ACLs, and optional message encryption for remote-first MQTT.
   - stack: Docker, MQTT, Message Brokering
   - stars: 31
-  - updated: 2026-12-18T22:30:46Z
+  - updated: 2026-12-23T15:02:59Z
   - docs: https://docs.docker-mqtt-mosquitto-cloudflare-tunnel.zenosmosis.com/
   - topics: cloudflared, docker, docker-compose, mosquitto-mqtt-broker, mqtt-broker
   - layer: isolated
@@ -72,9 +72,9 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - stack: PTY, SSH, TUI
   - crate: https://crates.io/crates/term-wm
   - stars: 7
-  - updated: 2026-12-23T03:09:00Z
-  - release: v0.10.27-alpha (2026-12-22T23:59:00Z) https://github.com/jzombie/term-wm/releases/tag/v0.10.27-alpha
-    ## [0.10.27-alpha] - 2026-12-22 ### Fixed - Sessions no longer stay shrunk to a disconnected viewer's size after an abrupt network drop; the stale viewer is now detected and removed automatically (#456). Detection through an SSH-attached terminal currently applies on Unix only.
+  - updated: 2026-12-24T03:08:11Z
+  - release: v0.10.28-alpha (2026-12-24T03:03:15Z) https://github.com/jzombie/term-wm/releases/tag/v0.10.28-alpha
+    ## Install term-wm v0.10.28-alpha Supported platforms: Linux (x86_64), Linux (ARM64), macOS (ARM64), Windows (x86_64), and Windows (ARM64). ### Linux and macOS ```sh curl -fsSL https://github.com/jzombie/term-wm/releases/download/v0.10.28-alpha/install.sh | bash ``` ### Windows ```sh powershell -c "(irm https://github.com/jzombie/term-wm/releases/download/v0.10.28-alpha/install.ps1) | iex" ``` ### Cargo ```sh cargo install --locked term-wm@0.10.28-alpha ``` > [!WARNING] > Stop the running `term-wm` before upgrading (`Command Palette` → `Stop Gateway Daemon`). > > Skipping this is not fatal, but leaves the old process orphaned; stop it manually. > > `cargo install` and the install scripts use different locations: neither upgrades the other. ## [0.10.28-alpha] - 2026-12-23 ### Added - Scrolling the mouse wheel over the overflowing window tab list now advances it, in either wheel direction (#361). - Force Redraw in the Command Palette clears and repaints the whole screen, repairing corrupted display state and re-detecting the terminal size (#424). ### Fixed - Selected terminal text now stays on the originally selected lines while output streams in, instead of sliding onto newer lines…
   - topics: gui, spatial-desktop, ssh, terminal-ui, window-managers, workspace
   - license: Apache-2.0
   - layer: middleware+application
@@ -95,7 +95,7 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - languages: Shell, Python, YAML
   - stack: QEMU, KVM, HVF, wimlib
   - stars: 5
-  - updated: 2026-12-21T07:10:36Z
+  - updated: 2026-12-24T03:15:25Z
   - release (drivers): drivers-20261221 (2026-12-21T07:10:36Z) https://github.com/jzombie/lab-qemu-portable/releases/tag/drivers-20261221
     ## What's Changed * stdvga: Comment out unused code that causes warning C4505/error C2220 [NO-SDV] by `@kostyanf14` in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1601 * RHEL-211166: viofs: Misc fixes by `@alexfs` in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1604 * RHEL-192599: netkvm: fix iSCSI connectivity problem by MDL length adjustment by `@ybendito` in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1605 * Add GetVirtioWinInfo.ps1 - Fast virtio-win version diagnostic tool by `@jamepark4` in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1606 * Update status.txt with release mm322 by `@kostyanf14` in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1610 ## New Contributors * `@alexfs` made their first contribution in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1604 * `@jamepark4` made their first contribution in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1606 Untested binary: https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/upstream-virtio/attestation-virtio-win-prewhql-0.1-302.zip **Full Changelog**: https://github.com/virtio-win/kvm-guest-drivers-wind…
   - release (qemu): qemu-v11.1.4-77 (2026-12-09T23:44:18Z) https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.1.4-77
