@@ -1,25 +1,18 @@
 .releases-section {
   width: min(100%, 880px);
   margin: 0 auto;
-  padding: 0 2rem 2rem 2rem;
+  /* Top padding separates the heading from the hero CTAs above — this
+     section now leads the page, so it no longer inherits the gap that
+     ProjectGrid's top padding used to provide. */
+  padding: 3rem 2rem 2rem 2rem;
   box-sizing: border-box;
-}
-
-.releases-title {
-  margin: 0;
-  color: var(--color-white-strong);
-  font-size: 1.35rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  text-align: left;
 }
 
 .releases-header {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.25rem 1rem;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 
 .releases-poll-meta {
@@ -27,26 +20,9 @@
   font-size: 0.8rem;
   line-height: 1.5;
   color: var(--color-white-faint);
-  text-align: right;
-  white-space: nowrap;
-}
-
-.releases-subtitle {
-  margin: 0.35rem 0 1rem;
-  font-size: 0.88rem;
-  line-height: 1.5;
-  color: var(--color-white-soft);
-  text-align: left;
-}
-
-.releases-subtitle a {
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.releases-subtitle a:hover {
-  color: var(--accent-primary);
+  text-align: center;
+  white-space: normal;
+  text-wrap: balance;
 }
 
 .release-group-header {
@@ -320,6 +296,6 @@ a.release-track-heading-link:hover .release-tag {
 
 @media (max-width: 768px) {
   .releases-section {
-    padding: 0 1rem 1rem 1rem;
+    padding: 2.5rem 1rem 1rem 1rem;
   }
 }
