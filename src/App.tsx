@@ -52,12 +52,6 @@ function App() {
                 >
                   Blog Posts
                 </LinkOut>
-                <ScrollCta
-                  className="hero-cta-secondary"
-                  targetId="latest-releases"
-                >
-                  Software
-                </ScrollCta>
               </div>
             </section>
             <LatestReleases />
