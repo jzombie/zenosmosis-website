@@ -19,10 +19,14 @@ import {
   repoId,
   trackForTag,
   renderSanitizedBlocks,
-  pickPreviewText,
+  pickPreviewBlocks,
+  joinBlocksText,
+  resolveReleasePreview,
+  leadingBoilerplateTextLength,
+  releaseFullSource,
   excerpt,
 } from './lib/build-utils.ts';
-import type { PortfolioGraph, PortfolioGraphNode } from './lib/build-utils.ts';
+import type { PortfolioGraph, PortfolioGraphNode, PortfolioGraphRelease } from './lib/build-utils.ts';
 import { projects } from '../src/projects.ts';
 
 const OUT_PATH = join(ROOT, 'src', 'data', 'graphSnapshot.ts');
@@ -37,7 +41,10 @@ interface TrimmedRelease {
   publishedAt: string | null;
   url: string | null;
   track: string;
-  /** Display-ready preview: first substantive upstream/body block. */
+  /**
+   * Display-ready preview: first substantive block of the preview source
+   * (upstream changelog, else the classified changelog section, else the body).
+   */
   preview: string | null;
   /** Display-ready full notes as sanitized HTML (headings demoted). */
   fullHtml: string | null;
@@ -47,52 +54,80 @@ interface TrimmedRelease {
   hasMore: boolean;
 }
 
-function trimRelease(r: {
-  tag_name: string;
-  name?: string | null;
-  published_at?: string | null;
-  url?: string | null;
-  description?: string | null;
-  body?: string | null;
-  upstream_release_notes?: string | null;
-}): TrimmedRelease {
-  const rawDescription =
-    typeof r.description === 'string' && r.description.trim()
-      ? r.description.trim()
-      : typeof r.body === 'string' && r.body.trim()
-        ? r.body.trim()
-        : null;
-  const rawUpstream =
-    typeof r.upstream_release_notes === 'string' && r.upstream_release_notes.trim()
-      ? r.upstream_release_notes.trim()
-      : null;
+/** Exported for unit tests (scripts/lib/build-utils.test.ts). */
+export function trimRelease(r: PortfolioGraphRelease): TrimmedRelease {
   // Parse once per distinct source at build time with the real markdown
   // pipeline — the client renders these strings verbatim, so no
-  // client-side parsing is needed. Preview prefers the clean upstream
-  // changelog (schema v15+, optional).
-  const previewSource = rawUpstream ?? rawDescription;
-  const fullSource = rawDescription ?? rawUpstream;
-  const previewBlocks = previewSource ? renderSanitizedBlocks(previewSource) : [];
+  // client-side parsing is needed. resolveReleasePreview supplies the
+  // already-parsed preview blocks (upstream changelog, else the
+  // classified changelog section, else the whole body); full notes
+  // always render the whole body via releaseFullSource.
+  const resolved = resolveReleasePreview(r);
+  const previewBlocks = resolved?.blocks ?? [];
+  const fullSource = releaseFullSource(r);
   const fullBlocks =
-    fullSource === previewSource
+    fullSource !== null && resolved !== null && fullSource === resolved.source
       ? previewBlocks
       : fullSource
         ? renderSanitizedBlocks(fullSource)
         : [];
-  const previewText = pickPreviewText(previewBlocks);
+  const previewContributors = pickPreviewBlocks(previewBlocks, PREVIEW_CAP);
+  // Derive the text from the same picked blocks (no second pick pass);
+  // fall back to all blocks joined, mirroring pickPreviewText.
+  const previewText = joinBlocksText(previewContributors.length > 0 ? previewContributors : previewBlocks);
   const preview = previewText ? excerpt(previewText, PREVIEW_CAP) : null;
   // Full HTML capped by text budget at block granularity so tags are
-  // never sliced mid-element. The first block is always kept.
+  // never sliced mid-element. The first block is always kept. Leading
+  // boilerplate sections (install/usage/…) are exempt from the budget so
+  // they cannot starve the changelog out of the cap.
+  const effectiveCap = FULL_TEXT_CAP + leadingBoilerplateTextLength(r);
   let used = 0;
   const htmlParts: string[] = [];
-  for (const b of fullBlocks) {
-    if (used >= FULL_TEXT_CAP && htmlParts.length > 0) break;
+  const cappedBlocks: typeof fullBlocks = [];
+  let idx = 0;
+  for (; idx < fullBlocks.length; idx++) {
+    if (used >= effectiveCap && htmlParts.length > 0) break;
+    const b = fullBlocks[idx];
     htmlParts.push(b.html);
+    cappedBlocks.push(b);
     used += Array.from(b.text).length + 1;
   }
+  // Invariant for section-sourced previews: every contributing preview
+  // block must appear in fullHtml, in order. The leading-boilerplate
+  // exemption normally guarantees this; if the cap still cuts before a
+  // contributor (e.g. a huge headless preamble precedes the section),
+  // extend the cap in order through the last contributor — never append
+  // out-of-order fragments. Upstream/whole-body previews are exempt:
+  // their text is not guaranteed to exist verbatim in the body.
+  const fromSection = resolved?.fromSection ?? false;
+  if (fromSection && previewContributors.length > 0 && idx < fullBlocks.length) {
+    // Single pre-scan: find the last not-yet-included block matching a
+    // missing contributor, then extend only through it. Bounded — when
+    // isolated-section rendering diverges from full-document rendering
+    // (e.g. a reference link whose definition lives at the bottom of the
+    // body), no block matches, idx stays put, and the cap holds instead
+    // of draining the document.
+    const present = new Set(cappedBlocks.map((b) => b.text));
+    const missing = new Set(
+      previewContributors.map((b) => b.text).filter((t) => !present.has(t)),
+    );
+    let targetIdx = -1;
+    if (missing.size > 0) {
+      for (let i = idx; i < fullBlocks.length; i++) {
+        if (missing.has(fullBlocks[i].text)) targetIdx = i;
+      }
+    }
+    while (targetIdx >= idx) {
+      const b = fullBlocks[idx];
+      htmlParts.push(b.html);
+      cappedBlocks.push(b);
+      idx += 1;
+    }
+  }
+  // True only when blocks were actually dropped — total text overshooting
+  // the cap via the final included block is not a cap.
+  const wasCapped = idx < fullBlocks.length;
   const fullHtml = htmlParts.length > 0 ? htmlParts.join('\n') : null;
-  const totalText = fullBlocks.reduce((acc, b) => acc + Array.from(b.text).length + 1, 0);
-  const wasCapped = totalText > FULL_TEXT_CAP;
   const fullText = fullBlocks
     .map((b) => b.text)
     .filter(Boolean)

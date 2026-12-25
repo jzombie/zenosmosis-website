@@ -5,7 +5,8 @@
  * nightly-refresh + deploy) rebuilds it from fresh data, so no daemon
  * or manual step is needed.
  *
- * Contents (merged timeline, newest first, capped at MAX_ITEMS):
+ * Contents (merged timeline, newest first, capped at MAX_ITEMS with a
+ * reserved minimum quota of blog posts; scratch/test repos excluded):
  *   1. GitHub releases from the portfolio graph
  *      (https://github.com/jzombie/jzombie-graph, data/portfolio-graph.json).
  *      Uses the FULL `recent_releases` arrays (10 per repo), not the
@@ -38,7 +39,7 @@ import {
   stripHtml,
   sanitizeText,
   collapseWs,
-  markdownToPlainText,
+  extractReleasePreview,
   excerpt,
   escapeXml,
 } from './lib/build-utils.ts';
@@ -61,6 +62,10 @@ const JSON_PATH = join(ROOT, 'public', 'releases.json');
 const MAX_ITEMS = 50;
 const DESCRIPTION_EXCERPT = 280;
 const FALLBACK_EPOCH = '1970-01-01T00:00:00.000Z';
+/** Long-form posts the merged cap must never evict (when that many exist). */
+const POST_MIN_ITEMS = 10;
+/** Scratch/test repos whose releases never belong in production feeds. */
+const FEED_EXCLUDED_REPOS = new Set(['jzombie/temp-hello-world-autorelease']);
 
 interface FeedItem {
   kind: 'release' | 'post';
@@ -186,6 +191,52 @@ function categoriesXml(mode: 'rss' | 'atom', tags: string[]): string {
   return out.join('\n');
 }
 
+/**
+ * Merge releases + posts into the capped, deduplicated, newest-first
+ * feed timeline, with a reserved minimum post quota: a burst of
+ * alpha/patch releases cannot flush long-form posts out of the cap
+ * (backfill newest missing posts, evicting oldest releases). Pure —
+ * exported for unit tests (scripts/lib/build-utils.test.ts).
+ */
+export function mergeFeedItems(
+  releaseItems: FeedItem[],
+  blogItems: FeedItem[],
+  maxItems: number = MAX_ITEMS,
+  postMinItems: number = POST_MIN_ITEMS,
+): FeedItem[] {
+  const byRecency = (a: FeedItem, b: FeedItem): number =>
+    Date.parse(b.publishedDate) - Date.parse(a.publishedDate) ||
+    (a.url < b.url ? -1 : a.url > b.url ? 1 : 0);
+  const seenUrls = new Set<string>();
+  const deduped: FeedItem[] = [];
+  for (const it of [...releaseItems, ...blogItems].sort(byRecency)) {
+    if (seenUrls.has(it.url)) continue;
+    seenUrls.add(it.url);
+    deduped.push(it);
+  }
+  const items = deduped.slice(0, maxItems);
+  const postCount = items.filter((it) => it.kind === 'post').length;
+  // Clamp to maxItems and to the *deduplicated* post count: pre-dedup
+  // blogItems.length can exceed both, letting missingPosts outnumber the
+  // evictable releases and pushing the result past maxItems.
+  const dedupedPostCount = deduped.filter((it) => it.kind === 'post').length;
+  const postQuota = Math.min(postMinItems, maxItems, dedupedPostCount);
+  if (postCount >= postQuota) return items;
+  const keptUrls = new Set(items.map((it) => it.url));
+  const missingPosts = deduped
+    .filter((it) => it.kind === 'post' && !keptUrls.has(it.url))
+    .slice(0, postQuota - postCount);
+  let evict = missingPosts.length;
+  const trimmed = [...items];
+  for (let i = trimmed.length - 1; i >= 0 && evict > 0; i--) {
+    if (trimmed[i].kind === 'release') {
+      trimmed.splice(i, 1);
+      evict -= 1;
+    }
+  }
+  return [...trimmed, ...missingPosts].sort(byRecency);
+}
+
 export async function generateFeeds({
   graph: graphInput,
   blogFeed: blogInput,
@@ -266,7 +317,9 @@ export async function generateFeeds({
   for (const node of graph.nodes ?? []) {
     const releases = Array.isArray(node?.recent_releases) ? node.recent_releases : [];
     if (releases.length === 0) continue;
-    // Curated hub projects + any other visible graph node with releases.
+    // Curated hub projects + any other visible graph node with releases,
+    // minus explicit scratch/test-repo exclusions.
+    if (FEED_EXCLUDED_REPOS.has(node.id)) continue;
     if (!node.visible && !displayByRepo.has(node.id)) continue;
     const display = displayByRepo.get(node.id) ?? node.name ?? node.id;
     for (const r of releases) {
@@ -283,27 +336,25 @@ export async function generateFeeds({
       const title = sanitizeText(
         name && name !== r.tag_name ? `${display} ${r.tag_name} — ${name}` : `${display} ${r.tag_name}`,
       );
-      const rawDesc =
-        typeof r.upstream_release_notes === 'string' && r.upstream_release_notes.trim()
-          ? r.upstream_release_notes
-          : typeof r.description === 'string' && r.description.trim()
-            ? r.description
-            : typeof r.body === 'string'
-              ? r.body
-              : '';
       const track = trackForTag(r.tag_name);
-      // Offline snapshot data is already display-ready plain text —
-      // never run it back through the markdown pipeline (code-span
-      // backticks are gone, so `<arch>`-style placeholders would parse
-      // as HTML tags and be stripped). Collapse whitespace directly.
-      const plain = graphOffline ? collapseWs(rawDesc) : markdownToPlainText(rawDesc);
+      // One shared preview extraction with the site snapshot (upstream
+      // changelog, else classified changelog section, else body; same
+      // Source:/heading/code stripping) so online feeds, offline feeds,
+      // and the snapshot agree up to the length cap. Offline snapshot
+      // data is already display-ready plain text — never run it back
+      // through the markdown pipeline (code-span backticks are gone, so
+      // `<arch>`-style placeholders would parse as HTML tags and be
+      // stripped). Collapse whitespace directly there instead.
+      const plain = graphOffline
+        ? excerpt(collapseWs(typeof r.description === 'string' ? r.description : ''), DESCRIPTION_EXCERPT)
+        : extractReleasePreview(r, DESCRIPTION_EXCERPT);
       releaseItems.push({
         kind: 'release',
         title,
         url,
         publishedDate,
         updatedDate: publishedDate,
-        description: plain ? excerpt(plain, DESCRIPTION_EXCERPT) : sanitizeText(`${display} ${r.tag_name}`),
+        description: plain ? plain : sanitizeText(`${display} ${r.tag_name}`),
         tags: [node.id, ...(track ? [track] : [])].map(sanitizeText),
       });
     }
@@ -371,21 +422,7 @@ export async function generateFeeds({
     }
   }
 
-  // Total order: newest published first, URL tie-break (posts 8 and 9
-  // share a timestamp). Deterministic regardless of fetch ordering.
-  // Deduplicated by canonical URL so <id>/<guid>/id stay unique.
-  const seenUrls = new Set<string>();
-  const items: FeedItem[] = [];
-  for (const it of [...releaseItems, ...blogItems].sort(
-    (a, b) =>
-      Date.parse(b.publishedDate) - Date.parse(a.publishedDate) ||
-      (a.url < b.url ? -1 : a.url > b.url ? 1 : 0),
-  )) {
-    if (seenUrls.has(it.url)) continue;
-    seenUrls.add(it.url);
-    items.push(it);
-    if (items.length >= MAX_ITEMS) break;
-  }
+  const items = mergeFeedItems(releaseItems, blogItems);
 
   // Deterministic feed timestamp: newest item update. graph.generated_at
   // is only a fallback for an empty timeline — it advances nightly even

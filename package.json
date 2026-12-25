@@ -13,6 +13,7 @@
     "generate:feeds": "node scripts/generate-feeds.ts",
     "generate:sitemap": "node scripts/generate-sitemap.ts",
     "lint": "oxlint --type-aware",
+    "test": "node --test scripts/lib/build-utils.test.ts",
     "preview": "vite preview"
   },
   "dependencies": {
