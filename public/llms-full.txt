@@ -173,6 +173,18 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - license: Apache-2.0
   - layer: foundation
   - used by: [jzombie](https://github.com/jzombie/jzombie) (docs), [rust-oxdock](https://github.com/jzombie/rust-oxdock) (manifest), [rust-reqwest-drive](https://github.com/jzombie/rust-reqwest-drive) (manifest), [rust-triplets](https://github.com/jzombie/rust-triplets) (manifest), [windows-headless](https://github.com/jzombie/windows-headless) (manifest)
+- [Schema Seal](https://github.com/jzombie/rust-schema-seal): Versioned data schemas with compatibility diffing, JSON validation, and optional signing.
+  - languages: Rust
+  - stack: Schema Versioning, JSON Validation, Ed25519 Signing
+  - crate: https://crates.io/crates/schema-seal
+  - updated: 2026-12-25T21:23:22Z
+  - release: v0.5.0 (2026-12-25T21:23:26Z) https://github.com/jzombie/rust-schema-seal/releases/tag/v0.5.0
+    ### Added - `spec_lockfile_path(dir, spec, rolling)` at the crate root: the unified bare-lockfile path resolver every writer and gate shares. `lockfile_path` (accumulate: `<id>.v<version>.schema.json`) and `rolling_lockfile_path` (rolling: `<id>.schema.json`, stable across versions) are its two modes. Schema lockfiles carry the `.schema.json` suffix so they never look like ordinary data JSON. ### Changed - [breaking] Bare lockfiles now end in `.schema.json`: `lockfile_path` returns `<id>.v<version>.schema.json` instead of `<id>.v<version>.json` (rolling: `<id>.schema.json`). Existing `0.4.x` `schemas/*.v<N>.json` lockfiles must be regenerated or renamed on upgrade, or `dump_specs_to_dir`, `assert_lockfiles_match`, `assert_chain_compatible`, and `assert_specs_committed` will not find them. Ordinary `*.json` data files are never treated as lockfiles. - [breaking] `dump_specs_to_dir` takes a `rolling: bool` parameter. With `rolling: true` it writes the stable `<id>.schema.json` and deletes bare `<id>.v<version>.schema.json` files for dumped ids — sealed envelopes, other ids, and ordinary data JSON untouched — so a version bump rewrites the same file and diffs in place. With `rolling:…
+  - topics: compatibility, cryptography, data-structures, development-tools, ed25519, lockfile, schema, versioning
+  - license: Apache-2.0
+  - layer: foundation+application
+  - connects to: [rust-oxdock](https://github.com/jzombie/rust-oxdock) (workflow)
+  - used by: [jzombie](https://github.com/jzombie/jzombie) (docs), [windows-headless](https://github.com/jzombie/windows-headless) (manifest)
 
 ## AI & ML
 
@@ -246,14 +258,6 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - license: MIT
   - layer: foundation
   - used by: [rust-ticker-sniffer](https://github.com/jzombie/rust-ticker-sniffer) (manifest)
-- [rust-schema-seal](https://github.com/jzombie/rust-schema-seal): Versioned data schemas with compatibility diffing, JSON validation, and optional signing.
-  - language: Rust
-  - homepage: https://crates.io/crates/schema-seal
-  - topics: compatibility, cryptography, data-structures, development-tools, ed25519, lockfile, schema, versioning
-  - license: Apache-2.0
-  - layer: foundation+application
-  - connects to: [rust-oxdock](https://github.com/jzombie/rust-oxdock) (workflow)
-  - used by: [jzombie](https://github.com/jzombie/jzombie) (docs), [windows-headless](https://github.com/jzombie/windows-headless) (manifest)
 - [rust-string-auto-indent](https://github.com/jzombie/rust-string-auto-indent): A Rust utility for automatically normalizing multi-line string indentation while preserving platform-specific line endings.
   - language: Rust
   - homepage: https://crates.io/crates/string-auto-indent

@@ -129,6 +129,16 @@ export const projects: Project[] = [
     crates: ['cache-manager'],
   },
   {
+    name: 'Schema Seal',
+    repoUrl: 'https://github.com/jzombie/rust-schema-seal',
+    description:
+      'Versioned data schemas with compatibility diffing, JSON validation, and optional signing.',
+    category: 'Developer Tooling',
+    languages: ['Rust'],
+    technologies: ['Schema Versioning', 'JSON Validation', 'Ed25519 Signing'],
+    crates: ['schema-seal'],
+  },
+  {
     name: 'argtuner',
     repoUrl: 'https://github.com/jzombie/rust-argtuner',
     description: 'Language-agnostic black-box hyperparameter tuner CLI with PSO and successive halving over a TOML spec.',

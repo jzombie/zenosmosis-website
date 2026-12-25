@@ -224,6 +224,29 @@ export const graphSnapshot = {
         "Rust"
       ]
     },
+    "jzombie/rust-schema-seal": {
+      "stars": 0,
+      "pushedAt": "2026-12-25T21:23:22Z",
+      "releasesTotal": 3,
+      "releases": [
+        {
+          "tag": "v0.5.0",
+          "name": "0.5.0",
+          "publishedAt": "2026-12-25T21:23:26Z",
+          "url": "https://github.com/jzombie/rust-schema-seal/releases/tag/v0.5.0",
+          "track": "",
+          "preview": "spec_lockfile_path(dir, spec, rolling) at the crate root: the unified bare-lockfile path resolver every writer and gate shares. lockfile_path (accumulate: <id>.v<version>.schema.json) and rolling_lockfile_path (rolling…",
+          "fullHtml": "<h5>Install schema-seal v0.5.0</h5>\n<p>Supported platforms: Linux (x86_64), Linux (ARM64), macOS (ARM64), Windows (x86_64), and Windows (ARM64).</p>\n<h6>Linux and macOS</h6>\n<pre><code>curl -fsSL https://github.com/jzombie/rust-schema-seal/releases/download/v0.5.0/install.sh | bash\n</code></pre>\n<h6>Windows</h6>\n<pre><code>powershell -c &quot;(irm https://github.com/jzombie/rust-schema-seal/releases/download/v0.5.0/install.ps1) | iex&quot;\n</code></pre>\n<h6>Cargo</h6>\n<pre><code>cargo install --locked schema-seal@0.5.0\n</code></pre>\n<h5>Usage</h5>\n<p>Captured on Linux (X64) by the release resolve job. Platform-specific wording or wrapping may differ on other operating systems.</p>\n<h6>schema-seal</h6>\n<pre><code>schema-seal 0.5.0\nVersioned data schemas with compatibility diffing, JSON validation, and optional signing.\n\nUsage: schema-seal &lt;COMMAND&gt;\n\nCommands:\n  keygen        Generate a fresh Ed25519 keypair as hex files\n  seal          Seal a schema file into a signed lockfile\n  seal-next     Seal the next schema version, authenticating the previous seal\n  verify        Verify one seal against a public key or trust directory\n  verify-chain  Verify a chain of seals in order\n  diff          Print the compatibility verdict; exits 2 on `Major`\n  fingerprint   Print the SHA-256 fingerprint of a schema file\n  help          Print this message or the help of the given subcommand(s)\n\nOptions:\n  -h, --help     Print help\n  -V, --version  Print version\n</code></pre>\n<h5>[0.5.0] - 2026-12-25</h5>\n<h6>Added</h6>\n<ul>\n<li><code>spec_lockfile_path(dir, spec, rolling)</code> at the crate root: the unified bare-lockfile path resolver every writer and gate shares. <code>lockfile_path</code> (accumulate: <code>&lt;id&gt;.v&lt;version&gt;.schema.json</code>) and <code>rolling_lockfile_path</code> (rolling: <code>&lt;id&gt;.schema.json</code>, stable across versions) are its two modes. Schema lockfiles carry the <code>.schema.json</code> suffix so they never look like ordinary data JSON.</li>\n</ul>\n<h6>Changed</h6>\n<ul>\n<li>[breaking] Bare lockfiles now end in <code>.schema.json</code>: <code>lockfile_path</code> returns <code>&lt;id&gt;.v&lt;version&gt;.schema.json</code> instead of <code>&lt;id&gt;.v&lt;version&gt;.json</code> (rolling: <code>&lt;id&gt;.schema.json</code>). Existing <code>0.4.x</code> <code>schemas/*.v&lt;N&gt;.json</code> lockfiles must be regenerated or renamed on upgrade, or <code>dump_specs_to_dir</code>, <code>assert_lockfiles_match</code>, <code>assert_chain_compatible</code>, and <code>assert_specs_committed</code> will not find them. Ordinary <code>*.json</code> data files are never treated as lockfiles.</li>\n<li>[breaking] <code>dump_specs_to_dir</code> takes a <code>rolling: bool</code> parameter. With <code>rolling: true</code> it writes the stable <code>&lt;id&gt;.schema.json</code> and deletes bare <code>&lt;id&gt;.v&lt;version&gt;.schema.json</code> files for dumped ids — sealed envelopes, other ids, and ordinary data JSON untouched — so a version bump rewrites the same file and diffs in place. With <code>rolling: false</code>, all version files accumulate beside each other, as before. A rolling dump carrying two versions of one id, or an id ending in a version-like <code>.v&lt;tail&gt;</code> suffix, is an error.</li>\n<li>[breaking] <code>testing::assert_lockfiles_match</code> takes a <code>rolling: bool</code> parameter; with <code>rolling: true</code> it reads the stable <code>&lt;id&gt;.schema.json</code> and fails while a stale versioned bare lockfile for a gated id remains in <code>dir</code>. Duplicate specs and two rolling versions of one id fail up front, with the same rules the dump side enforces.</li>\n<li>[breaking] <code>testing::assert_specs_committed</code> takes a <code>rolling: bool</code> parameter and resolves lockfile paths through the same resolver, so the commit gate works for rolling dumps (it previously always looked for <code>&lt;id&gt;.v&lt;version&gt;.json</code>).</li>\n<li>[breaking] <code>testing::assert_chain_compatible</code> now fails when a rolling <code>&lt;id&gt;.schema.json</code> file is present in <code>dir</code>, instead of ignoring it. It checks versioned <code>&lt;id&gt;.v&lt;N&gt;.schema.json</code> files only (accumulate mode); drop it in rolling mode.</li>\n</ul>\n<p>Release notes assembled by <a href=\"https://github.com/jzombie/rust-oxdock\" target=\"_blank\" rel=\"noopener noreferrer\">OxDock</a> v0.58.0-alpha.</p>",
+          "wasCapped": false,
+          "hasMore": true
+        }
+      ],
+      "description": "Versioned data schemas with compatibility diffing, JSON validation, and optional signing.",
+      "languages": [
+        "Rust",
+        "Go Template"
+      ]
+    },
     "jzombie/rust-argtuner": {
       "stars": 0,
       "pushedAt": "2026-11-30T03:39:01Z",
