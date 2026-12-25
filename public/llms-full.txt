@@ -2,7 +2,7 @@
 
 > Open-source infrastructure, terminals, storage, and ML pipelines — reusable pieces of one cohesive system, built in the open. Built for systems engineers and curious builders.
 
-zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://zenosmosis.com, with long-form notes at https://blog.zenosmosis.com. This is the complete version of https://zenosmosis.com/llms.txt, generated at build time from the site’s own data (src/projects.ts, src/config/appConfig.ts) — the same sources behind the homepage and its JSON-LD graph — spliced with portfolio-graph.json schema v17, generated 2026-12-24T04:31:29.010528896Z.
+zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://zenosmosis.com, with long-form notes at https://blog.zenosmosis.com. This is the complete version of https://zenosmosis.com/llms.txt, generated at build time from the site’s own data (src/projects.ts, src/config/appConfig.ts) — the same sources behind the homepage and its JSON-LD graph — spliced with portfolio-graph.json schema v17, generated 2026-12-25T04:33:29.699512042Z.
 
 ## Main
 
@@ -28,20 +28,20 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - stack: MCP, SSH, Remote Execution
   - crate: https://crates.io/crates/oxdock
   - stars: 1
-  - updated: 2026-12-24T03:00:30Z
+  - updated: 2026-12-25T04:24:11Z
   - release: v0.57.0-alpha (2026-12-24T02:44:36Z) https://github.com/jzombie/rust-oxdock/releases/tag/v0.57.0-alpha
     ## Install oxdock and oxdock-render v0.57.0-alpha Supported platforms: Linux (x86_64), Linux (ARM64), macOS (ARM64), Windows (x86_64), and Windows (ARM64). ### Linux and macOS `oxdock`: ```sh curl -fsSL https://github.com/jzombie/rust-oxdock/releases/download/v0.57.0-alpha/install.sh | bash ``` `oxdock-render`: ```sh (export OXDOCK_PRODUCT=oxdock-render; curl -fsSL https://github.com/jzombie/rust-oxdock/releases/download/v0.57.0-alpha/install.sh | bash) ``` ### Windows `oxdock`: ```sh powershell -c "(irm https://github.com/jzombie/rust-oxdock/releases/download/v0.57.0-alpha/install.ps1) | iex" ``` `oxdock-render`: ```sh powershell -c "Set-Item Env:OXDOCK_PRODUCT oxdock-render; (irm https://github.com/jzombie/rust-oxdock/releases/download/v0.57.0-alpha/install.ps1) | iex" ``` ### Cargo ```sh cargo install --locked oxdock@0.57.0-alpha cargo install --locked oxdock-render@0.57.0-alpha ``` ## [0.57.0-alpha] - 2026-12-23 ### Added - Releases shipping installer scripts now emit `INSTALL.md` (also prepended to release notes and shown in the workflow summary) and `installers.json` (versioned index of absolute pinned/latest URLs and per-product install commands) beside `install.sh` and `ins…
   - topics: build-tools, containerless-build, dockerfile-syntax, dsl, mcp-server, process-orchestration, rust-macro
   - license: Apache-2.0
   - layer: middleware+application
   - connects to: [rust-cache-manager](https://github.com/jzombie/rust-cache-manager) (manifest), [rust-line-ending](https://github.com/jzombie/rust-line-ending) (manifest), [rust-muxio](https://github.com/jzombie/rust-muxio) (manifest)
-  - used by: [jzombie](https://github.com/jzombie/jzombie) (workflow), [jzombie](https://github.com/jzombie/jzombie) (docs), [jzombie-graph](https://github.com/jzombie/jzombie-graph) (manifest), [jzombie-graph](https://github.com/jzombie/jzombie-graph) (workflow), [jzombie-graph](https://github.com/jzombie/jzombie-graph) (docs), [rust-schema-seal](https://github.com/jzombie/rust-schema-seal) (workflow), [temp-hello-world-autorelease](https://github.com/jzombie/temp-hello-world-autorelease) (workflow), [temp-hello-world-autorelease](https://github.com/jzombie/temp-hello-world-autorelease) (docs), [term-wm](https://github.com/jzombie/term-wm) (manifest), [term-wm](https://github.com/jzombie/term-wm) (workflow), [zenosmosis-website](https://github.com/jzombie/zenosmosis-website) (workflow)
+  - used by: [jzombie](https://github.com/jzombie/jzombie) (workflow), [jzombie](https://github.com/jzombie/jzombie) (docs), [jzombie-graph](https://github.com/jzombie/jzombie-graph) (manifest), [jzombie-graph](https://github.com/jzombie/jzombie-graph) (workflow), [jzombie-graph](https://github.com/jzombie/jzombie-graph) (docs), [rust-schema-seal](https://github.com/jzombie/rust-schema-seal) (workflow), [rust-simd-r-drive](https://github.com/jzombie/rust-simd-r-drive) (workflow), [temp-hello-world-autorelease](https://github.com/jzombie/temp-hello-world-autorelease) (workflow), [temp-hello-world-autorelease](https://github.com/jzombie/temp-hello-world-autorelease) (docs), [term-wm](https://github.com/jzombie/term-wm) (manifest), [term-wm](https://github.com/jzombie/term-wm) (workflow), [zenosmosis-website](https://github.com/jzombie/zenosmosis-website) (workflow)
 - [reqwest-drive](https://github.com/jzombie/rust-reqwest-drive): Caching, throttling, and backoff middleware for reqwest backed by a SIMD single-file store.
   - languages: Rust
   - stack: HTTP, Caching, Middleware
   - crate: https://crates.io/crates/reqwest-drive
   - stars: 2
-  - updated: 2026-12-21T02:23:43Z
+  - updated: 2026-12-24T21:33:51Z
   - topics: cache-storage, caching-library, http-cache, reqwest-middleware, rust-http, rust-reqwest, storage-container
   - license: Apache-2.0
   - layer: middleware
@@ -95,7 +95,7 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - languages: Shell, Python, YAML
   - stack: QEMU, KVM, HVF, wimlib
   - stars: 5
-  - updated: 2026-12-24T03:15:25Z
+  - updated: 2026-12-25T01:48:20Z
   - release (drivers): drivers-20261221 (2026-12-21T07:10:36Z) https://github.com/jzombie/lab-qemu-portable/releases/tag/drivers-20261221
     ## What's Changed * stdvga: Comment out unused code that causes warning C4505/error C2220 [NO-SDV] by `@kostyanf14` in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1601 * RHEL-211166: viofs: Misc fixes by `@alexfs` in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1604 * RHEL-192599: netkvm: fix iSCSI connectivity problem by MDL length adjustment by `@ybendito` in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1605 * Add GetVirtioWinInfo.ps1 - Fast virtio-win version diagnostic tool by `@jamepark4` in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1606 * Update status.txt with release mm322 by `@kostyanf14` in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1610 ## New Contributors * `@alexfs` made their first contribution in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1604 * `@jamepark4` made their first contribution in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1606 Untested binary: https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/upstream-virtio/attestation-virtio-win-prewhql-0.1-302.zip **Full Changelog**: https://github.com/virtio-win/kvm-guest-drivers-wind…
   - release (qemu): qemu-v11.1.4-77 (2026-12-09T23:44:18Z) https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.1.4-77
@@ -114,11 +114,13 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - stack: SIMD, Storage Engine
   - crate: https://crates.io/crates/simd-r-drive
   - stars: 13
-  - updated: 2026-12-14T10:13:08Z
+  - updated: 2026-12-24T20:42:26Z
+  - release: v0.18.0-alpha (2026-12-24T20:42:32Z) https://github.com/jzombie/rust-simd-r-drive/releases/tag/v0.18.0-alpha
+    ## Install simd-r-drive v0.18.0-alpha Supported platforms: Linux (x86_64), Linux (ARM64), macOS (ARM64), Windows (x86_64), and Windows (ARM64). ### Linux and macOS ```sh curl -fsSL https://github.com/jzombie/rust-simd-r-drive/releases/download/v0.18.0-alpha/install.sh | bash ``` ### Windows ```sh powershell -c "(irm https://github.com/jzombie/rust-simd-r-drive/releases/download/v0.18.0-alpha/install.ps1) | iex" ``` ### Cargo ```sh cargo install --locked simd-r-drive@0.18.0-alpha ``` ## [0.18.0-alpha] - 2026-12-24 ### Added - Single-writer file locking for multi-process safety (#78): `DataStore::open()`/`open_existing()` now acquire an exclusive, non-blocking lock on a sidecar `<storage>.lock` file before opening/mapping the store, and release it only once the `DataStore` **and** every `EntryHandle`/`EntryIterator` derived from it are dropped (the lock is bound to the mmap lifetime via a keepalive on those handles). A second open of the same file (same or another process) fails fast with the new typed `DataStoreError::Locked(path)` error instead of corrupting the store. `DataStore::lock_path_for()`/`lock_path()` expose the sidecar path; symlinked paths resolve to the same lock file,…
   - topics: append-only, binary-storage, key-value-store, mmap, simd-optimized, storage-backend, storage-container, storage-engine, zero-copy
   - license: Apache-2.0
   - layer: middleware+application
-  - connects to: [deepwiki-to-mdbook](https://github.com/jzombie/deepwiki-to-mdbook) (workflow), [rust-muxio](https://github.com/jzombie/rust-muxio) (manifest)
+  - connects to: [deepwiki-to-mdbook](https://github.com/jzombie/deepwiki-to-mdbook) (workflow), [rust-muxio](https://github.com/jzombie/rust-muxio) (manifest), [rust-oxdock](https://github.com/jzombie/rust-oxdock) (workflow)
   - used by: [jzombie](https://github.com/jzombie/jzombie) (docs), [rust-llkv](https://github.com/jzombie/rust-llkv) (manifest), [rust-reqwest-drive](https://github.com/jzombie/rust-reqwest-drive) (manifest), [rust-sec-fetcher](https://github.com/jzombie/rust-sec-fetcher) (manifest), [rust-triplets](https://github.com/jzombie/rust-triplets) (manifest)
 - [LLKV](https://github.com/jzombie/rust-llkv): Experimental SQL engine that layers Apache Arrow buffers, a streaming executor, and MVCC over pluggable key-value pagers.
   - languages: Rust, SQL

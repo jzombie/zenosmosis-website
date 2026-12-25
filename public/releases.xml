@@ -5,8 +5,26 @@
     <link>https://zenosmosis.com/</link>
     <description>GitHub releases across the zenOSmosis portfolio (portfolio-graph.json) merged with long-form notes from the blog.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 24 Dec 2026 03:03:15 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 01:39:09 GMT</lastBuildDate>
     <atom:link rel="self" href="https://zenosmosis.com/releases.xml" type="application/rss+xml" />
+    <item>
+      <title>temp-hello-world-autorelease v0.1.12 — 0.1.12</title>
+      <link>https://github.com/jzombie/temp-hello-world-autorelease/releases/tag/v0.1.12</link>
+      <guid isPermaLink="true">https://github.com/jzombie/temp-hello-world-autorelease/releases/tag/v0.1.12</guid>
+      <pubDate>Fri, 25 Dec 2026 01:39:09 GMT</pubDate>
+      <category>release</category>
+      <category>jzombie/temp-hello-world-autorelease</category>
+      <description>Supported platforms: macOS (ARM64), macOS (Intel), Linux (x86_64), Linux (ARM64), Windows (x86_64), and Windows (ARM64). curl -fsSL https://github.com/jzombie/temp-hello-world-autorelease/releases/download/v0.1.12/install.sh | bash powershell -c &quot;(irm https://github.com/jzombie/t…</description>
+    </item>
+    <item>
+      <title>SIMD R Drive v0.18.0-alpha — 0.18.0-alpha</title>
+      <link>https://github.com/jzombie/rust-simd-r-drive/releases/tag/v0.18.0-alpha</link>
+      <guid isPermaLink="true">https://github.com/jzombie/rust-simd-r-drive/releases/tag/v0.18.0-alpha</guid>
+      <pubDate>Thu, 24 Dec 2026 20:42:32 GMT</pubDate>
+      <category>release</category>
+      <category>jzombie/rust-simd-r-drive</category>
+      <description>Supported platforms: Linux (x86_64), Linux (ARM64), macOS (ARM64), Windows (x86_64), and Windows (ARM64). curl -fsSL https://github.com/jzombie/rust-simd-r-drive/releases/download/v0.18.0-alpha/install.sh | bash powershell -c &quot;(irm https://github.com/jzombie/rust-simd-r-drive/rel…</description>
+    </item>
     <item>
       <title>term-wm v0.10.28-alpha — 0.10.28-alpha</title>
       <link>https://github.com/jzombie/term-wm/releases/tag/v0.10.28-alpha</link>
@@ -196,15 +214,6 @@
       <category>release</category>
       <category>jzombie/temp-hello-world-autorelease</category>
       <description>PowerShell installer no longer hangs silently on Windows PowerShell 5.1: it now forces TLS 1.2 and times out stalled downloads after 60 seconds instead of waiting indefinitely.</description>
-    </item>
-    <item>
-      <title>temp-hello-world-autorelease v0.1.1 — 0.1.1</title>
-      <link>https://github.com/jzombie/temp-hello-world-autorelease/releases/tag/v0.1.1</link>
-      <guid isPermaLink="true">https://github.com/jzombie/temp-hello-world-autorelease/releases/tag/v0.1.1</guid>
-      <pubDate>Fri, 18 Dec 2026 21:13:03 GMT</pubDate>
-      <category>release</category>
-      <category>jzombie/temp-hello-world-autorelease</category>
-      <description>Linux x86_64 and Windows x86_64 release targets in addition to macOS.</description>
     </item>
     <item>
       <title>OxDock v0.54.0-alpha — 0.54.0-alpha</title>
@@ -515,16 +524,6 @@
       <category>nato-alphabet</category>
       <category>phonetic-alphabet</category>
       <description>A simple guide to remembering and using the NATO phonetic alphabet clearly over the phone.</description>
-    </item>
-    <item>
-      <title>Git read-tree: Carbon-Copy without Merge Hell</title>
-      <link>https://blog.zenosmosis.com/posts/5-git-read-tree/</link>
-      <guid isPermaLink="true">https://blog.zenosmosis.com/posts/5-git-read-tree/</guid>
-      <pubDate>Tue, 02 Dec 2025 00:00:00 GMT</pubDate>
-      <category>post</category>
-      <category>git</category>
-      <category>merge-conflicts</category>
-      <description>`git read-tree` is a photocopier. It copies the state of another branch directly into your staging area. It doesn&apos;t care about history, ancestors, or shared code. It just puts the files where you want them.</description>
     </item>
   </channel>
 </rss>
