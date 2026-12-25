@@ -43,6 +43,47 @@
   color: var(--color-white-soft);
 }
 
+/* Shared section title (Latest binary releases, Projects): large
+   centered heading. Centered so differing container widths still align
+   on the page axis. */
+.section-title {
+  margin: 0 0 0.75rem;
+  color: var(--color-white-strong);
+  font-size: 2.5rem;
+  font-weight: 600;
+  text-align: center;
+  text-shadow: 0 10px 22px var(--shadow-soft);
+}
+
+@media (max-width: 768px) {
+  .section-title {
+    font-size: 2rem;
+  }
+}
+
+/* Shared section subtitle (Latest binary releases, Projects): small
+   centered italic explainer under a section title. */
+.section-subtitle {
+  margin: 0.5rem auto 1.5rem;
+  max-width: 680px;
+  font-size: 0.9rem;
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--color-white-soft);
+  text-align: center;
+}
+
+.section-subtitle a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.section-subtitle a:hover,
+.section-subtitle a:focus-visible {
+  color: var(--accent-primary);
+}
+
 .hero-cta {
   margin-top: 2.25rem;
   display: flex;

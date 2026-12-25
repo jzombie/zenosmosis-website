@@ -49,6 +49,27 @@ const FULL_PATH = join(ROOT, 'public', 'llms-full.txt');
 const repoUrl = (id: string): string => `https://github.com/${id}`;
 const shortName = (id: string): string => id.replace(/^[^/]+\//, '');
 
+/**
+ * True when `value` parses as a URL whose host is exactly crates.io —
+ * parsed-hostname comparison, not a substring match, so hosts merely
+ * containing "crates.io" (evil-crates.io, crates.io.evil.example) do not
+ * qualify (CodeQL js/incomplete-url-substring-sanitization). Unparseable
+ * values are treated as non-crates.io.
+ */
+function isCratesIoUrl(value: string): boolean {
+  try {
+    // Scheme-less homepage strings (e.g. "crates.io/crates/foo") get an
+    // https:// prefix so they parse instead of throwing. Trim first so
+    // leading whitespace cannot break scheme detection.
+    const trimmed = value.trim();
+    const withScheme = /^[a-z][a-z\d+.-]*:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+    const host = new URL(withScheme).hostname.replace(/\.$/, '');
+    return host === 'crates.io' || host === 'www.crates.io';
+  } catch {
+    return false;
+  }
+}
+
 /** Comma list of `[name](url) (kind)` for one side of an edge list. */
 function edgeList(edges: PortfolioGraphEdge[], pick: (e: PortfolioGraphEdge) => string): string {
   return edges
@@ -334,7 +355,7 @@ export async function generateLlms(graphInput?: PortfolioGraph | null) {
             full.push(`    ${capped}`);
           }
         }
-        if (node.homepage && !node.homepage.includes('crates.io')) {
+        if (node.homepage && !isCratesIoUrl(node.homepage)) {
           full.push(`  - ${labels.docs}: ${node.homepage}`);
         }
         if (node.topics?.length) full.push(`  - ${labels.topics}: ${node.topics.join(', ')}`);

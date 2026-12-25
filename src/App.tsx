@@ -33,7 +33,8 @@ function App() {
                 </ScrollCta>
                 <ScrollCta
                   className="hero-cta-secondary"
-                  targetId="explore-columns"
+                  targetId="projects"
+                  highlight={false}
                 >
                   Explore
                 </ScrollCta>
@@ -51,16 +52,10 @@ function App() {
                 >
                   Blog Posts
                 </LinkOut>
-                <ScrollCta
-                  className="hero-cta-secondary"
-                  targetId="latest-releases"
-                >
-                  Software
-                </ScrollCta>
               </div>
             </section>
-            <ProjectGrid />
             <LatestReleases />
+            <ProjectGrid />
           </main>
           <ClientOnly>
             <SidePanel />

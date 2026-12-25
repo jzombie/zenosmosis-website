@@ -41,9 +41,9 @@ export function LatestReleases() {
   const polledAt = formatPollDateTime(graphGeneratedAt);
 
   return (
-    <section id="latest-releases" className="releases-section" aria-label="Latest releases">
+    <section id="latest-releases" className="releases-section" aria-labelledby="latest-releases-heading">
       <div className="releases-header">
-        <h2 className="releases-title">Latest releases</h2>
+        <h2 id="latest-releases-heading" className="section-title">Latest binary releases</h2>
         {polledAt && graphGeneratedAt && (
           <p className="releases-poll-meta">
             Last polled:{' '}
@@ -53,11 +53,9 @@ export function LatestReleases() {
           </p>
         )}
       </div>
-      <p className="releases-subtitle">
-        <em>
-          Many projects don&apos;t carry binary releases, and they can be found
-          via: <LinkOut href={repositoriesUrl} allowReferrer={true}>{repositoriesUrl}</LinkOut>
-        </em>
+      <p className="section-subtitle">
+        Many projects don&apos;t carry binary releases, and they can be found
+        via: <br /><LinkOut href={repositoriesUrl} allowReferrer={true}>{repositoriesUrl}</LinkOut>
       </p>
       <ul className="release-groups">
         {groups.map((group) => {

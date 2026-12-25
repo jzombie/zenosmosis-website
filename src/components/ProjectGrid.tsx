@@ -13,11 +13,11 @@ export function ProjectGrid() {
   }, new Map());
 
   return (
-    <div className="project-grid-container">
-      <h2 className="projects-title">
+    <section id="projects" className="project-grid-container" aria-labelledby="projects-heading">
+      <h2 id="projects-heading" className="section-title">
         <span>Projects</span>
       </h2>
-      <p className="projects-subtitle">
+      <p className="section-subtitle">
         A selection of open-source systems, tools, and experiments.
         <br />
         Most of these projects are early stage and actively developed.
@@ -34,6 +34,6 @@ export function ProjectGrid() {
           </section>
         ))}
       </div>
-    </div>
+    </section>
   );
 }

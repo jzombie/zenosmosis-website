@@ -13,25 +13,6 @@
   margin-right: auto;
 }
 
-.projects-title {
-  color: var(--color-white-strong);
-  font-size: 2.5rem;
-  font-weight: 600;
-  margin-bottom: 0.75rem;
-  text-align: center;
-  text-shadow: 0 10px 22px var(--shadow-soft);
-}
-
-.projects-subtitle {
-  margin: 0 auto 2rem;
-  max-width: 680px;
-  text-align: center;
-  font-size: 1rem;
-  font-style: italic;
-  line-height: 1.6;
-  color: var(--color-white-soft);
-}
-
 .project-categories {
   display: flex;
   flex-direction: column;
@@ -148,10 +129,6 @@
 @media (max-width: 768px) {
   .project-grid {
     grid-template-columns: 1fr;
-  }
-  
-  .projects-title {
-    font-size: 2rem;
   }
   
   .project-grid-container {

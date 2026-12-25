@@ -47,15 +47,17 @@ export function openLink(url: string, { allowReferrer, newTab = true }: LinkPref
 }
 
 /**
- * Shared in-page scroll + temporary highlight used by hero CTAs that jump to
- * footer sections (e.g. Contact -> #connect-column, Explore -> #explore-columns).
- * Keeps the smooth-scroll, delayed highlight, and scroll-away dismissal logic in
- * one place so call sites stay declarative. Returns false when the target is
+ * Shared in-page scroll + optional temporary highlight used by hero CTAs
+ * that jump to sections (e.g. Contact -> #connect-column with highlight,
+ * Explore -> #projects scroll-only). `block: 'start'` respects the global
+ * `scroll-padding-top` in index.css, so targets land below the fixed logo
+ * bar. Pass `highlightClassName: null` for full-page sections where an
+ * outline highlight does not apply. Returns false when the target is
  * missing so callers can fall back (e.g. mailto:).
  */
 export function scrollToHighlightedSection(
   targetId: string,
-  highlightClassName = 'highlight-connect',
+  highlightClassName: string | null = 'highlight-connect',
 ): boolean {
   const target = document.getElementById(targetId);
   if (!target) {
@@ -71,20 +73,23 @@ export function scrollToHighlightedSection(
     block: 'start',
   });
 
-  window.setTimeout(() => {
-    target.classList.add(highlightClassName);
+  const highlight = highlightClassName;
+  if (highlight) {
+    window.setTimeout(() => {
+      target.classList.add(highlight);
 
-    const ignoreScrollUntil = Date.now() + 3000;
+      const ignoreScrollUntil = Date.now() + 3000;
 
-    const onScroll = () => {
-      if (Date.now() < ignoreScrollUntil) {
-        return;
-      }
-      target.classList.remove(highlightClassName);
-      window.removeEventListener('scroll', onScroll);
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-  }, 800);
+      const onScroll = () => {
+        if (Date.now() < ignoreScrollUntil) {
+          return;
+        }
+        target.classList.remove(highlight);
+        window.removeEventListener('scroll', onScroll);
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+    }, 800);
+  }
 
   return true;
 }
