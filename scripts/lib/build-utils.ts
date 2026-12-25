@@ -22,6 +22,12 @@ export const GRAPH_URL =
 
 export const GRAPH_TIMEOUT_MS = 20000;
 
+/** One pre-parsed `description` slice (schema v18+; see jzombie-graph). */
+export interface PortfolioGraphMarkdownSection {
+  heading?: string | null;
+  body?: string | null;
+}
+
 /** Subset of portfolio-graph.json used by the build scripts. */
 export interface PortfolioGraphRelease {
   tag_name: string;
@@ -32,6 +38,13 @@ export interface PortfolioGraphRelease {
   body?: string | null;
   /** Optional clean upstream changelog (schema v15+); only some releases carry it. */
   upstream_release_notes?: string | null;
+  /**
+   * `description` pre-split at its top-level headings, in order
+   * (schema v18+). Absent on older graphs — callers fall back to the
+   * whole body. Sections are classified by heading (see
+   * resolveReleasePreview); position alone means nothing.
+   */
+  description_sections?: PortfolioGraphMarkdownSection[] | null;
 }
 
 export interface PortfolioGraphEdge {
@@ -430,23 +443,249 @@ export function renderSanitizedBlocks(markdown: string | null | undefined): Sani
 const PREVIEW_MIN_WORDS = 4;
 
 /**
- * First substantive block text: skip headings, rules, and code dumps, and
- * skip short preamble one-liners ("Release schedule: Planning/11.1.").
- * Falls back to all blocks joined when nothing qualifies, so short notes
- * still preview in full.
+ * Substantive blocks to preview from: skip headings, rules, code dumps,
+ * lone "Source: …" provenance paragraphs, and short preamble one-liners
+ * ("Release schedule: Planning/11.1."), then accumulate blocks in order
+ * until their joined text reaches `maxLen`. Accumulation matters when
+ * the first qualifying block is tiny (QEMU's one-bullet "Removed
+ * features" list) — a first-block-only pick starves the summary.
+ * Returns [] when nothing qualifies (see pickPreviewText fallback).
  */
-export function pickPreviewText(blocks: SanitizedReleaseBlock[]): string {
+export function pickPreviewBlocks(
+  blocks: SanitizedReleaseBlock[],
+  maxLen?: number,
+): SanitizedReleaseBlock[] {
+  const picked: SanitizedReleaseBlock[] = [];
+  let joinedLen = 0;
   for (const b of blocks) {
     if (b.kind === 'heading' || b.kind === 'hr' || b.kind === 'code') continue;
+    if (b.kind === 'para' && /^source\s*:/i.test(b.text)) continue;
     if (!b.text) continue;
-    if (b.text.split(/\s+/).filter(Boolean).length >= PREVIEW_MIN_WORDS) return b.text;
+    if (b.text.split(/\s+/).filter(Boolean).length < PREVIEW_MIN_WORDS) continue;
+    picked.push(b);
+    joinedLen += b.text.length + 1;
+    if (maxLen !== undefined && joinedLen >= maxLen) break;
   }
+  return picked;
+}
+
+/**
+ * Preview text from pickPreviewBlocks, whitespace-collapsed. Falls back
+ * to all blocks joined when nothing qualifies, so short notes still
+ * preview in full.
+ */
+/** Whitespace-collapsed plain text of `blocks`, in order. */
+export function joinBlocksText(blocks: SanitizedReleaseBlock[]): string {
   return blocks
     .map((b) => b.text)
     .filter(Boolean)
     .join(' ')
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+export function pickPreviewText(blocks: SanitizedReleaseBlock[], maxLen?: number): string {
+  const picked = pickPreviewBlocks(blocks, maxLen);
+  return joinBlocksText(picked.length > 0 ? picked : blocks);
+}
+
+/**
+ * Heading classifier for pre-parsed `description_sections` (schema v18+).
+ * A blind "last section" pick is wrong for multi-section changelogs
+ * (QEMU splits its upstream notes into System/User-mode/Tools sections,
+ * tail sections like "New Contributors"/"Checksums" are not the story):
+ * preview the *first* section that looks like the changelog instead.
+ */
+const BOILERPLATE_HEADING_RE = /^install\b/i;
+const BOILERPLATE_HEADING_EXACT_RE = /^(usage|new contributors|checksums?|full changelog)$/i;
+const VERSION_HEADING_RE = /^(?:\[\s*)?v?\d+\.\d+/i;
+const CHANGELOG_HEADING_RE = /\bchangelog\b/i;
+const RELEASE_NOTES_HEADING_RE = /\brelease notes\b/i;
+/**
+ * True for headings that merely restate the release identity — a version
+ * number, "changelog", or "release notes" — so callers (llms-full) need
+ * not repeat them as section context. Single source of truth for the
+ * tier-1/tier-2 classifier regexes above.
+ */
+export function isRedundantReleaseHeading(heading: string): boolean {
+  return (
+    VERSION_HEADING_RE.test(heading) ||
+    CHANGELOG_HEADING_RE.test(heading) ||
+    RELEASE_NOTES_HEADING_RE.test(heading)
+  );
+}
+
+/** Rendered-text length a headed section needs to count as substantial. */
+const SUBSTANTIVE_TEXT_MIN = 200;
+/** Standalone truncation pointer, anchored at the start of the rendered text. */
+const TRUNCATED_POINTER_RE = /^truncated for length\s*[—–-]/i;
+
+function isBoilerplateHeading(heading: string | null): boolean {
+  return (
+    heading !== null &&
+    (BOILERPLATE_HEADING_RE.test(heading) || BOILERPLATE_HEADING_EXACT_RE.test(heading))
+  );
+}
+
+interface PreviewSectionCandidate {
+  heading: string | null;
+  body: string;
+  blocks: SanitizedReleaseBlock[];
+  text: string;
+  /** Code-point text length, same accounting as the fullHtml cap. */
+  textLength: number;
+}
+
+/**
+ * Parse the pre-parsed sections once, dropping empty sections and lone
+ * truncation pointers (upstream QEMU notes end with a single-paragraph
+ * "Truncated for length — full notes: <url>" section — metadata, not
+ * content). The pointer test is anchored and single-paragraph only, so a
+ * real changelog entry mentioning truncation can never trigger it.
+ */
+const sectionCandidatesCache = new WeakMap<PortfolioGraphRelease, PreviewSectionCandidate[]>();
+
+function sectionCandidates(release: PortfolioGraphRelease): PreviewSectionCandidate[] {
+  const cached = sectionCandidatesCache.get(release);
+  if (cached) return cached;
+  const sections = Array.isArray(release.description_sections) ? release.description_sections : [];
+  const candidates: PreviewSectionCandidate[] = [];
+  for (const section of sections) {
+    const body = typeof section?.body === 'string' ? section.body.trim() : '';
+    if (!body) continue;
+    const blocks = renderSanitizedBlocks(body);
+    const text = blocks
+      .map((b) => b.text)
+      .filter(Boolean)
+      .join(' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (!text) continue;
+    if (blocks.length === 1 && blocks[0].kind === 'para' && TRUNCATED_POINTER_RE.test(text)) continue;
+    candidates.push({
+      heading:
+        typeof section?.heading === 'string' && section.heading.trim() ? section.heading.trim() : null,
+      body,
+      blocks,
+      text,
+      textLength: blocks.reduce((acc, b) => acc + Array.from(b.text).length + 1, 0),
+    });
+  }
+  // Build pipelines treat release objects as immutable; cache by identity
+  // so resolveReleasePreview + leadingBoilerplateTextLength share one parse.
+  sectionCandidatesCache.set(release, candidates);
+  return candidates;
+}
+
+/**
+ * The changelog section to preview, heading-aware, first match wins:
+ *   1. version/changelog heading ("[0.58.0-alpha] - 2026-12-25") — even a
+ *      short one, so it beats the install preamble;
+ *   2. "… release notes" heading with substantial body (upstream notes
+ *      bundles; QEMU's short intro section falls through here);
+ *   3. first substantial non-boilerplate headed section (QEMU's "System
+ *      emulation", GitHub's "What's Changed", …);
+ *   4. first non-boilerplate headed section, however short;
+ *   5. first section of any kind.
+ * Boilerplate headings (install/usage/new contributors/checksums/full
+ * changelog) never win tiers 1–4. Null only when there are no sections.
+ */
+function pickPreviewSection(candidates: PreviewSectionCandidate[]): PreviewSectionCandidate | null {
+  if (candidates.length === 0) return null;
+  const headed = candidates.filter((c) => c.heading !== null && !isBoilerplateHeading(c.heading));
+  const versioned = headed.find(
+    (c) => c.heading !== null && (VERSION_HEADING_RE.test(c.heading) || CHANGELOG_HEADING_RE.test(c.heading)),
+  );
+  if (versioned) return versioned;
+  const notes = headed.find(
+    (c) => c.heading !== null && RELEASE_NOTES_HEADING_RE.test(c.heading) && c.textLength >= SUBSTANTIVE_TEXT_MIN,
+  );
+  if (notes) return notes;
+  const substantial = headed.find((c) => c.textLength >= SUBSTANTIVE_TEXT_MIN);
+  if (substantial) return substantial;
+  return headed[0] ?? candidates[0];
+}
+
+export interface ResolvedReleasePreview {
+  /** Markdown the preview is built from (section body when from a section). */
+  source: string;
+  /** Already-parsed blocks of `source` — callers must not re-parse. */
+  blocks: SanitizedReleaseBlock[];
+  /** Heading of the picked section, or null when not section-sourced. */
+  heading: string | null;
+  /** True when the source is a classified `description_sections` section. */
+  fromSection: boolean;
+}
+
+/**
+ * Resolve a release's preview source and blocks, by precedence:
+ *   1. the clean upstream changelog asset (`upstream_release_notes`) —
+ *      checked first, so such releases never parse `description_sections`;
+ *   2. the classified changelog section (schema v18+);
+ *   3. the whole description/body (pre-v18 graphs with no sections).
+ * The full notes always render the whole body (see releaseFullSource);
+ * this only picks the excerpt. Callers that need the full section
+ * (llms-full) prepend `heading`; excerpt callers use extractReleasePreview.
+ */
+export function resolveReleasePreview(release: PortfolioGraphRelease): ResolvedReleasePreview | null {
+  const upstream =
+    typeof release.upstream_release_notes === 'string' && release.upstream_release_notes.trim()
+      ? release.upstream_release_notes.trim()
+      : null;
+  if (upstream) {
+    return { source: upstream, blocks: renderSanitizedBlocks(upstream), heading: null, fromSection: false };
+  }
+  const picked = pickPreviewSection(sectionCandidates(release));
+  if (picked) return { source: picked.body, blocks: picked.blocks, heading: picked.heading, fromSection: true };
+  const whole =
+    typeof release.description === 'string' && release.description.trim()
+      ? release.description.trim()
+      : typeof release.body === 'string' && release.body.trim()
+        ? release.body.trim()
+        : null;
+  if (whole) return { source: whole, blocks: renderSanitizedBlocks(whole), heading: null, fromSection: false };
+  return null;
+}
+
+/**
+ * Text length of the *leading* boilerplate sections only (install/usage
+ * before the first non-boilerplate section), headings included — the
+ * heading blocks exist in fullBlocks even though section bodies omit
+ * them. fetch-graph.ts (its only caller) exempts this from the fullHtml
+ * cap so leading boilerplate cannot starve the changelog; tail sections
+ * (New Contributors/Checksums/…) deliberately do not inflate the cap for
+ * content that precedes them. Zero when there are no sections.
+ */
+export function leadingBoilerplateTextLength(release: PortfolioGraphRelease): number {
+  let total = 0;
+  for (const c of sectionCandidates(release)) {
+    if (!isBoilerplateHeading(c.heading)) break;
+    total += c.textLength + (c.heading ? Array.from(c.heading).length + 1 : 0);
+  }
+  return total;
+}
+
+/**
+ * The preview extraction the site snapshot and online feeds share:
+ * resolved source → accumulated substantive blocks up to `maxLen` →
+ * excerpt. (llms-full uses resolveReleasePreview().source instead — it
+ * wants the whole picked section, heading included, not an excerpt.)
+ */
+export function extractReleasePreview(release: PortfolioGraphRelease, maxLen: number): string {
+  const resolved = resolveReleasePreview(release);
+  if (!resolved) return '';
+  const text = pickPreviewText(resolved.blocks, maxLen);
+  return text ? excerpt(text, maxLen) : '';
+}
+
+/** Whole-notes markdown for full rendering: description, else body, else upstream. */
+export function releaseFullSource(release: PortfolioGraphRelease): string | null {
+  if (typeof release.description === 'string' && release.description.trim()) return release.description.trim();
+  if (typeof release.body === 'string' && release.body.trim()) return release.body.trim();
+  if (typeof release.upstream_release_notes === 'string' && release.upstream_release_notes.trim()) {
+    return release.upstream_release_notes.trim();
+  }
+  return null;
 }
 
 export function escapeXml(s: string | null | undefined): string {

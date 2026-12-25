@@ -106,8 +106,9 @@ export function LatestReleases() {
                     ? `${release.track}: ${release.tag}`
                     : release.tag;
                 // Snapshot fields are build-time output (real markdown
-                // pipeline): `preview` is plain text, `fullHtml` is
-                // sanitized HTML. Render verbatim — no client-side parsing.
+                // pipeline): `preview` is plain text (built from the
+                // classified changelog section when present), `fullHtml` is
+                // sanitized HTML of the whole notes. Render verbatim.
                 const excerpt =
                   typeof release.preview === 'string' && release.preview.length > 0
                     ? release.preview

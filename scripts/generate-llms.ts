@@ -30,6 +30,8 @@ import {
   ROOT,
   fetchGraph,
   repoId,
+  resolveReleasePreview,
+  isRedundantReleaseHeading,
   trackForTag,
 } from './lib/build-utils.ts';
 import type {
@@ -312,14 +314,18 @@ export async function generateLlms(graphInput?: PortfolioGraph | null) {
           const where = latest.url ? ` ${latest.url}` : '';
           const track = latest.track ? ` (${latest.track})` : '';
           full.push(`  - ${labels.release}${track}: ${latest.tag_name}${when}${where}`);
-          const rawDesc =
-            typeof latest.upstream_release_notes === 'string' && latest.upstream_release_notes.trim()
-              ? latest.upstream_release_notes.trim()
-              : typeof latest.description === 'string' && latest.description.trim()
-                ? latest.description.trim()
-                : typeof latest.body === 'string' && latest.body.trim()
-                  ? latest.body.trim()
-                  : '';
+          // Same resolved preview source as the snapshot/feeds (upstream
+          // changelog, else classified changelog section, else body) so the
+          // flat 1200-char budget carries changelog content instead of
+          // being spent on Install/Usage boilerplate at the head.
+          const resolved = resolveReleasePreview(latest);
+          let rawDesc = resolved?.source ?? '';
+          // Preserve picked-section context the body omits (QEMU's
+          // "System emulation") — unless the heading is a version or
+          // release-notes heading already stated on the release line.
+          if (rawDesc && resolved?.heading && !isRedundantReleaseHeading(resolved.heading)) {
+            rawDesc = `## ${resolved.heading}\n\n${rawDesc}`;
+          }
           if (rawDesc) {
             // Single-line continuation so the file stays one-fact-per-line;
             // llms-full is the complete variant, so allow generous length.

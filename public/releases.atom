@@ -4,7 +4,7 @@
   <link rel="alternate" type="text/html" href="https://zenosmosis.com/" />
   <link rel="self" type="application/atom+xml" href="https://zenosmosis.com/releases.atom" />
   <id>https://zenosmosis.com/releases.atom</id>
-  <updated>2026-12-25T01:39:09.000Z</updated>
+  <updated>2026-12-25T21:23:26.000Z</updated>
   <author>
     <name>Jeremy Harris</name>
     <uri>https://zenosmosis.com</uri>
@@ -12,13 +12,40 @@
   </author>
   <subtitle>GitHub releases across the zenOSmosis portfolio (portfolio-graph.json) merged with long-form notes from the blog.</subtitle>
   <entry>
-    <title>temp-hello-world-autorelease v0.1.12 — 0.1.12</title>
-    <link rel="alternate" type="text/html" href="https://github.com/jzombie/temp-hello-world-autorelease/releases/tag/v0.1.12" />
-    <id>https://github.com/jzombie/temp-hello-world-autorelease/releases/tag/v0.1.12</id>
-    <updated>2026-12-25T01:39:09.000Z</updated>
+    <title>rust-schema-seal v0.5.0 — 0.5.0</title>
+    <link rel="alternate" type="text/html" href="https://github.com/jzombie/rust-schema-seal/releases/tag/v0.5.0" />
+    <id>https://github.com/jzombie/rust-schema-seal/releases/tag/v0.5.0</id>
+    <updated>2026-12-25T21:23:26.000Z</updated>
     <category term="release" />
-    <category term="jzombie/temp-hello-world-autorelease" />
-    <summary>Supported platforms: macOS (ARM64), macOS (Intel), Linux (x86_64), Linux (ARM64), Windows (x86_64), and Windows (ARM64). curl -fsSL https://github.com/jzombie/temp-hello-world-autorelease/releases/download/v0.1.12/install.sh | bash powershell -c &quot;(irm https://github.com/jzombie/t…</summary>
+    <category term="jzombie/rust-schema-seal" />
+    <summary>spec_lockfile_path(dir, spec, rolling) at the crate root: the unified bare-lockfile path resolver every writer and gate shares. lockfile_path (accumulate: &lt;id&gt;.v&lt;version&gt;.schema.json) and rolling_lockfile_path (rolling: &lt;id&gt;.schema.json, stable across versions) are its two modes…</summary>
+  </entry>
+  <entry>
+    <title>rust-schema-seal v0.4.1 — 0.4.1</title>
+    <link rel="alternate" type="text/html" href="https://github.com/jzombie/rust-schema-seal/releases/tag/v0.4.1" />
+    <id>https://github.com/jzombie/rust-schema-seal/releases/tag/v0.4.1</id>
+    <updated>2026-12-25T20:04:22.000Z</updated>
+    <category term="release" />
+    <category term="jzombie/rust-schema-seal" />
+    <summary>Include version number in CLI help display. Release notes assembled by OxDock v0.58.0-alpha.</summary>
+  </entry>
+  <entry>
+    <title>rust-schema-seal v0.4.0 — 0.4.0</title>
+    <link rel="alternate" type="text/html" href="https://github.com/jzombie/rust-schema-seal/releases/tag/v0.4.0" />
+    <id>https://github.com/jzombie/rust-schema-seal/releases/tag/v0.4.0</id>
+    <updated>2026-12-25T19:27:36.000Z</updated>
+    <category term="release" />
+    <category term="jzombie/rust-schema-seal" />
+    <summary>LogicalType::Map { value, nullable } ({&quot;map&quot;:{&quot;value&quot;:...}}, plus &quot;nullable&quot;:true only when set, crate-minor: existing canonical bytes unchanged): homogeneous JSON objects with arbitrary string keys and one shared value type, nestable with Table and List up to MAX_NESTING_DEPTH…</summary>
+  </entry>
+  <entry>
+    <title>OxDock v0.58.0-alpha — 0.58.0-alpha</title>
+    <link rel="alternate" type="text/html" href="https://github.com/jzombie/rust-oxdock/releases/tag/v0.58.0-alpha" />
+    <id>https://github.com/jzombie/rust-oxdock/releases/tag/v0.58.0-alpha</id>
+    <updated>2026-12-25T07:11:21.000Z</updated>
+    <category term="release" />
+    <category term="jzombie/rust-oxdock" />
+    <summary>Automatically generated ## Usage section in release notes (#453): during resolve, the pipeline executes each release_usage_commands entry ({title, command} in [workspace.metadata.release]) and embeds its output in the notes (### &lt;title&gt; per entry, below the install section). No k…</summary>
   </entry>
   <entry>
     <title>SIMD R Drive v0.18.0-alpha — 0.18.0-alpha</title>
@@ -27,7 +54,7 @@
     <updated>2026-12-24T20:42:32.000Z</updated>
     <category term="release" />
     <category term="jzombie/rust-simd-r-drive" />
-    <summary>Supported platforms: Linux (x86_64), Linux (ARM64), macOS (ARM64), Windows (x86_64), and Windows (ARM64). curl -fsSL https://github.com/jzombie/rust-simd-r-drive/releases/download/v0.18.0-alpha/install.sh | bash powershell -c &quot;(irm https://github.com/jzombie/rust-simd-r-drive/rel…</summary>
+    <summary>Single-writer file locking for multi-process safety (#78): DataStore::open()/open_existing() now acquire an exclusive, non-blocking lock on a sidecar &lt;storage&gt;.lock file before opening/mapping the store, and release it only once the DataStore and every EntryHandle/EntryIterator d…</summary>
   </entry>
   <entry>
     <title>term-wm v0.10.28-alpha — 0.10.28-alpha</title>
@@ -36,7 +63,7 @@
     <updated>2026-12-24T03:03:15.000Z</updated>
     <category term="release" />
     <category term="jzombie/term-wm" />
-    <summary>Supported platforms: Linux (x86_64), Linux (ARM64), macOS (ARM64), Windows (x86_64), and Windows (ARM64). curl -fsSL https://github.com/jzombie/term-wm/releases/download/v0.10.28-alpha/install.sh | bash powershell -c &quot;(irm https://github.com/jzombie/term-wm/releases/download/v0.1…</summary>
+    <summary>Scrolling the mouse wheel over the overflowing window tab list now advances it, in either wheel direction (#361). Force Redraw in the Command Palette clears and repaints the whole screen, repairing corrupted display state and re-detecting the terminal size (#424). Selected termin…</summary>
   </entry>
   <entry>
     <title>OxDock v0.57.0-alpha — 0.57.0-alpha</title>
@@ -45,16 +72,7 @@
     <updated>2026-12-24T02:44:36.000Z</updated>
     <category term="release" />
     <category term="jzombie/rust-oxdock" />
-    <summary>Supported platforms: Linux (x86_64), Linux (ARM64), macOS (ARM64), Windows (x86_64), and Windows (ARM64). oxdock: curl -fsSL https://github.com/jzombie/rust-oxdock/releases/download/v0.57.0-alpha/install.sh | bash oxdock-render: (export OXDOCK_PRODUCT=oxdock-render; curl -fsSL ht…</summary>
-  </entry>
-  <entry>
-    <title>temp-hello-world-autorelease v0.1.10 — 0.1.10</title>
-    <link rel="alternate" type="text/html" href="https://github.com/jzombie/temp-hello-world-autorelease/releases/tag/v0.1.10" />
-    <id>https://github.com/jzombie/temp-hello-world-autorelease/releases/tag/v0.1.10</id>
-    <updated>2026-12-24T01:08:46.000Z</updated>
-    <category term="release" />
-    <category term="jzombie/temp-hello-world-autorelease" />
-    <summary>Supported platforms: macOS (ARM64), macOS (Intel), Linux (x86_64), Linux (ARM64), Windows (x86_64), and Windows (ARM64). curl -fsSL https://github.com/jzombie/temp-hello-world-autorelease/releases/download/v0.1.10/install.sh | bash powershell -c &quot;(irm https://github.com/jzombie/t…</summary>
+    <summary>Releases shipping installer scripts now emit INSTALL.md (also prepended to release notes and shown in the workflow summary) and installers.json (versioned index of absolute pinned/latest URLs and per-product install commands) beside install.sh and install.ps1 (#433). Instructions…</summary>
   </entry>
   <entry>
     <title>term-wm v0.10.27-alpha — 0.10.27-alpha</title>
@@ -102,15 +120,6 @@
     <summary>Windows builds no longer require the Microsoft C++ Redistributable to run (#446). Maintenance refresh of the automation engine, supporting libraries, and GitHub Actions with no visible behavior changes (#442, #443, #444).</summary>
   </entry>
   <entry>
-    <title>temp-hello-world-autorelease v0.1.9 — 0.1.9</title>
-    <link rel="alternate" type="text/html" href="https://github.com/jzombie/temp-hello-world-autorelease/releases/tag/v0.1.9" />
-    <id>https://github.com/jzombie/temp-hello-world-autorelease/releases/tag/v0.1.9</id>
-    <updated>2026-12-21T22:23:20.000Z</updated>
-    <category term="release" />
-    <category term="jzombie/temp-hello-world-autorelease" />
-    <summary>Test OxDock release pipeline at v0.55.1-alpha</summary>
-  </entry>
-  <entry>
     <title>OxDock v0.55.1-alpha — 0.55.1-alpha</title>
     <link rel="alternate" type="text/html" href="https://github.com/jzombie/rust-oxdock/releases/tag/v0.55.1-alpha" />
     <id>https://github.com/jzombie/rust-oxdock/releases/tag/v0.55.1-alpha</id>
@@ -118,15 +127,6 @@
     <category term="release" />
     <category term="jzombie/rust-oxdock" />
     <summary>STD::COMPILE_INFO: reports how the running binary was built: OxDock engine version, target and host triples, Cargo profile, optimization level, debug info, enabled features, RUSTFLAGS, and whether the C runtime is linked statically. The result is a typed COMPILE_INFO record. STD…</summary>
-  </entry>
-  <entry>
-    <title>temp-hello-world-autorelease v0.1.8 — 0.1.8</title>
-    <link rel="alternate" type="text/html" href="https://github.com/jzombie/temp-hello-world-autorelease/releases/tag/v0.1.8" />
-    <id>https://github.com/jzombie/temp-hello-world-autorelease/releases/tag/v0.1.8</id>
-    <updated>2026-12-21T18:55:39.000Z</updated>
-    <category term="release" />
-    <category term="jzombie/temp-hello-world-autorelease" />
-    <summary>The program now prints a one-row table named CARGO_ENCODED_RUSTFLAGS showing the extra build flags used, or (none) if there were none. CI now runs the tests on every platform. Test Windows static-CRT build pipeline ([412-release-pipeline-env-rustflags-inside-if-in-cargo_build-is…</summary>
   </entry>
   <entry>
     <title>lab-qemu-portable drivers-20261221 — virtio-win driver pack (drivers-20261221)</title>
@@ -137,15 +137,6 @@
     <category term="jzombie/lab-qemu-portable" />
     <category term="drivers" />
     <summary>stdvga: Comment out unused code that causes warning C4505/error C2220 [NO-SDV] by @kostyanf14 in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1601 RHEL-211166: viofs: Misc fixes by @alexfs in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1604 RHEL-1…</summary>
-  </entry>
-  <entry>
-    <title>temp-hello-world-autorelease v0.1.7 — 0.1.7</title>
-    <link rel="alternate" type="text/html" href="https://github.com/jzombie/temp-hello-world-autorelease/releases/tag/v0.1.7" />
-    <id>https://github.com/jzombie/temp-hello-world-autorelease/releases/tag/v0.1.7</id>
-    <updated>2026-12-20T21:36:58.000Z</updated>
-    <category term="release" />
-    <category term="jzombie/temp-hello-world-autorelease" />
-    <summary>Release targets widened to the full generic-installer range: Intel Mac, ARM Linux, and ARM Windows legs added to the existing Mac, Linux, and Windows x86_64 legs. Test hardended OxDock installer recipes (409-installer-download-hardening-remaining-outer-fetch-engine-and-stall-time…</summary>
   </entry>
   <entry>
     <title>term-wm v0.10.23-alpha — 0.10.23-alpha</title>
@@ -166,15 +157,6 @@
     <summary>Maintenance refresh of the automation engine, supporting libraries, and Docker base image with no visible behavior changes (#426, #427, #428, #429, #430, #431).</summary>
   </entry>
   <entry>
-    <title>temp-hello-world-autorelease v0.1.6 — 0.1.6</title>
-    <link rel="alternate" type="text/html" href="https://github.com/jzombie/temp-hello-world-autorelease/releases/tag/v0.1.6" />
-    <id>https://github.com/jzombie/temp-hello-world-autorelease/releases/tag/v0.1.6</id>
-    <updated>2026-12-19T11:18:35.000Z</updated>
-    <category term="release" />
-    <category term="jzombie/temp-hello-world-autorelease" />
-    <summary>Test OxDock release pipeline at v0.55.0-alpha</summary>
-  </entry>
-  <entry>
     <title>OxDock v0.55.0-alpha — 0.55.0-alpha</title>
     <link rel="alternate" type="text/html" href="https://github.com/jzombie/rust-oxdock/releases/tag/v0.55.0-alpha" />
     <id>https://github.com/jzombie/rust-oxdock/releases/tag/v0.55.0-alpha</id>
@@ -182,42 +164,6 @@
     <category term="release" />
     <category term="jzombie/rust-oxdock" />
     <summary>Pipeline-templated installers (#383): new oxdock-installer crate generates install.sh/install.ps1 (plus install.oxfile for OxDock&apos;s variant) per product from manifest config (release_installer_variant; bases derived from [workspace.package] repository unless release_installer_*_b…</summary>
-  </entry>
-  <entry>
-    <title>temp-hello-world-autorelease v0.1.5 — 0.1.5</title>
-    <link rel="alternate" type="text/html" href="https://github.com/jzombie/temp-hello-world-autorelease/releases/tag/v0.1.5" />
-    <id>https://github.com/jzombie/temp-hello-world-autorelease/releases/tag/v0.1.5</id>
-    <updated>2026-12-19T03:29:39.000Z</updated>
-    <category term="release" />
-    <category term="jzombie/temp-hello-world-autorelease" />
-    <summary>Installer test release: no binary changes. This version exists only to exercise the installer scripts as they are currently generated and staged by the shared release pipeline.</summary>
-  </entry>
-  <entry>
-    <title>temp-hello-world-autorelease v0.1.4 — 0.1.4</title>
-    <link rel="alternate" type="text/html" href="https://github.com/jzombie/temp-hello-world-autorelease/releases/tag/v0.1.4" />
-    <id>https://github.com/jzombie/temp-hello-world-autorelease/releases/tag/v0.1.4</id>
-    <updated>2026-12-18T23:10:26.000Z</updated>
-    <category term="release" />
-    <category term="jzombie/temp-hello-world-autorelease" />
-    <summary>Release workflow simplified to a single generic-release.yml reusable-workflow call: this repo only declares dispatch inputs and forwards them, with prepare and both finalize shapes owned by the shared pipeline.</summary>
-  </entry>
-  <entry>
-    <title>temp-hello-world-autorelease v0.1.3 — 0.1.3</title>
-    <link rel="alternate" type="text/html" href="https://github.com/jzombie/temp-hello-world-autorelease/releases/tag/v0.1.3" />
-    <id>https://github.com/jzombie/temp-hello-world-autorelease/releases/tag/v0.1.3</id>
-    <updated>2026-12-18T22:00:37.000Z</updated>
-    <category term="release" />
-    <category term="jzombie/temp-hello-world-autorelease" />
-    <summary>Unix installer off-PATH guidance is now copy-pastable: separate commands for this shell and for future shells (macOS ~/.zprofile, Linux ~/.bashrc). Fixed the Unix installer aborting after a successful install when HOME is unset and the destination is off PATH.</summary>
-  </entry>
-  <entry>
-    <title>temp-hello-world-autorelease v0.1.2 — 0.1.2</title>
-    <link rel="alternate" type="text/html" href="https://github.com/jzombie/temp-hello-world-autorelease/releases/tag/v0.1.2" />
-    <id>https://github.com/jzombie/temp-hello-world-autorelease/releases/tag/v0.1.2</id>
-    <updated>2026-12-18T21:44:15.000Z</updated>
-    <category term="release" />
-    <category term="jzombie/temp-hello-world-autorelease" />
-    <summary>PowerShell installer no longer hangs silently on Windows PowerShell 5.1: it now forces TLS 1.2 and times out stalled downloads after 60 seconds instead of waiting indefinitely.</summary>
   </entry>
   <entry>
     <title>OxDock v0.54.0-alpha — 0.54.0-alpha</title>
@@ -298,15 +244,6 @@
     <summary>[breaking] Host Rust API only, scripts are unaffected: execution runs entirely from the compile-once bound program. Raw &amp;[Step] execution is deleted. The public run_steps_* wrappers keep their signatures and compile through the static gate before the first step runs, so valid scr…</summary>
   </entry>
   <entry>
-    <title>OxDock v0.50.1-alpha — 0.50.1-alpha</title>
-    <link rel="alternate" type="text/html" href="https://github.com/jzombie/rust-oxdock/releases/tag/v0.50.1-alpha" />
-    <id>https://github.com/jzombie/rust-oxdock/releases/tag/v0.50.1-alpha</id>
-    <updated>2026-12-10T02:43:50.000Z</updated>
-    <category term="release" />
-    <category term="jzombie/rust-oxdock" />
-    <summary>Routine dependency refresh with no script-visible changes.</summary>
-  </entry>
-  <entry>
     <title>lab-qemu-portable qemu-v11.1.4-77 — QEMU 11.1.4 portable rebuild 77 (native)</title>
     <link rel="alternate" type="text/html" href="https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.1.4-77" />
     <id>https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.1.4-77</id>
@@ -314,7 +251,7 @@
     <category term="release" />
     <category term="jzombie/lab-qemu-portable" />
     <category term="qemu" />
-    <summary>Add bare upstream release notes generation and publishing (#13) (#13) Add support for generating unformatted bare upstream release notes and publishing them as standalone release assets (upstream-release-notes.md) across QEMU, wimlib, and virtio-win build workflows. Portable zero…</summary>
+    <summary>glusterfs (which was deprecated since v9.2) has been removed. The low level -mon argument is obsoleted by the new -object support with &apos;monitor-qmp&apos; and &apos;monitor-hmp&apos; types. The virt board now allows users to specify the cache topology for virtual machines. New machine type: imx8…</summary>
   </entry>
   <entry>
     <title>lab-qemu-portable wimlib-v1.14.5-62 — wimlib 1.14.5 portable rebuild 62</title>
@@ -324,7 +261,7 @@
     <category term="release" />
     <category term="jzombie/lab-qemu-portable" />
     <category term="wimlib" />
-    <summary>Add bare upstream release notes generation and publishing (#13) (#13) Add support for generating unformatted bare upstream release notes and publishing them as standalone release assets (upstream-release-notes.md) across QEMU, wimlib, and virtio-win build workflows. Portable zero…</summary>
+    <summary>Fixed excessive progress messages from wimlib-imagex. It now prints the progress updates at a more reasonable rate, improving performance. Fixed build error with the latest version of Mingw-w64. Fixed build error in mount_image.c on some old Linux distros. Changed the NTFS-3G ima…</summary>
   </entry>
   <entry>
     <title>lab-qemu-portable qemu-v11.1.4-75 — QEMU 11.1.4 portable rebuild 75 (native)</title>
@@ -334,7 +271,7 @@
     <category term="release" />
     <category term="jzombie/lab-qemu-portable" />
     <category term="qemu" />
-    <summary>Add automated upstream release notes fetching and testing (#12) Automate fetching and converting release notes for QEMU, wimlib, and virtio-win. Portable zero-install QEMU 11.1.4 (native targets). Native: host-arch emulator only (x86_64 on Intel, aarch64 on ARM) + qemu-img + SeaB…</summary>
+    <summary>glusterfs (which was deprecated since v9.2) has been removed. The low level -mon argument is obsoleted by the new -object support with &apos;monitor-qmp&apos; and &apos;monitor-hmp&apos; types. The virt board now allows users to specify the cache topology for virtual machines. New machine type: imx8…</summary>
   </entry>
   <entry>
     <title>lab-qemu-portable wimlib-v1.14.5-60 — wimlib 1.14.5 portable rebuild 60</title>
@@ -344,7 +281,7 @@
     <category term="release" />
     <category term="jzombie/lab-qemu-portable" />
     <category term="wimlib" />
-    <summary>Add automated upstream release notes fetching and testing (#12) Automate fetching and converting release notes for QEMU, wimlib, and virtio-win. Portable zero-install wimlib 1.14.5 (wimlib-imagex + bundled libs). Overlays onto qemu-portable: copy bin/wimlib-imagex (Linux/macOS) o…</summary>
+    <summary>Fixed excessive progress messages from wimlib-imagex. It now prints the progress updates at a more reasonable rate, improving performance. Fixed build error with the latest version of Mingw-w64. Fixed build error in mount_image.c on some old Linux distros. Changed the NTFS-3G ima…</summary>
   </entry>
   <entry>
     <title>lab-qemu-portable drivers-20261209 — virtio-win driver pack (drivers-20261209)</title>
@@ -354,7 +291,7 @@
     <category term="release" />
     <category term="jzombie/lab-qemu-portable" />
     <category term="drivers" />
-    <summary>Add automated upstream release notes fetching and testing (#12) Automate fetching and converting release notes for QEMU, wimlib, and virtio-win. Verified mirror of the virtio-win driver ISO (virtio-win.iso + virtio-win.iso.sha256 + SOURCES.txt) rsynced from fedorapeople stable-vi…</summary>
+    <summary>Stable virtio-win 0.1.302 (upstream build b302 / mm322). stdvga: Comment out unused code that causes warning C4505/error C2220 [NO-SDV] by @kostyanf14 in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1601 RHEL-211166: viofs: Misc fixes by @alexfs in https://github…</summary>
   </entry>
   <entry>
     <title>lab-qemu-portable qemu-v11.1.4 — QEMU 11.1.4 portable (native)</title>
@@ -528,5 +465,57 @@
     <category term="nato-alphabet" />
     <category term="phonetic-alphabet" />
     <summary>A simple guide to remembering and using the NATO phonetic alphabet clearly over the phone.</summary>
+  </entry>
+  <entry>
+    <title>Git read-tree: Carbon-Copy without Merge Hell</title>
+    <link rel="alternate" type="text/html" href="https://blog.zenosmosis.com/posts/5-git-read-tree/" />
+    <id>https://blog.zenosmosis.com/posts/5-git-read-tree/</id>
+    <updated>2025-12-02T00:00:00.000Z</updated>
+    <category term="post" />
+    <category term="git" />
+    <category term="merge-conflicts" />
+    <summary>`git read-tree` is a photocopier. It copies the state of another branch directly into your staging area. It doesn&apos;t care about history, ancestors, or shared code. It just puts the files where you want them.</summary>
+  </entry>
+  <entry>
+    <title>&quot;Fastest Database?&quot; TPC-H is the Benchmark that calls their bluff</title>
+    <link rel="alternate" type="text/html" href="https://blog.zenosmosis.com/posts/4-what-does-fastest-db-mean/" />
+    <id>https://blog.zenosmosis.com/posts/4-what-does-fastest-db-mean/</id>
+    <updated>2025-11-16T00:00:00.000Z</updated>
+    <category term="post" />
+    <category term="databases" />
+    <category term="tpc-h" />
+    <category term="benchmarks" />
+    <category term="performance" />
+    <category term="audits" />
+    <summary>What is &quot;fast&quot; anyway?...</summary>
+  </entry>
+  <entry>
+    <title>Why does anyone invent anything?</title>
+    <link rel="alternate" type="text/html" href="https://blog.zenosmosis.com/posts/3-why-does-anyone-invent-anything/" />
+    <id>https://blog.zenosmosis.com/posts/3-why-does-anyone-invent-anything/</id>
+    <updated>2025-11-14T08:00:00.000Z</updated>
+    <category term="post" />
+    <category term="building" />
+    <category term="reinventing-the-wheel" />
+    <category term="systems-design" />
+    <summary>Why are there multiple brands of [anything] with extremely similar features...</summary>
+  </entry>
+  <entry>
+    <title>A new set of tradeoffs</title>
+    <link rel="alternate" type="text/html" href="https://blog.zenosmosis.com/posts/2-a-new-set-of-tradeoffs/" />
+    <id>https://blog.zenosmosis.com/posts/2-a-new-set-of-tradeoffs/</id>
+    <updated>2025-11-14T00:00:00.000Z</updated>
+    <category term="post" />
+    <category term="building" />
+    <summary>This project did not start with some grand plan to build a database engine...</summary>
+  </entry>
+  <entry>
+    <title>From zero to something</title>
+    <link rel="alternate" type="text/html" href="https://blog.zenosmosis.com/posts/1-from-zero-to-something/" />
+    <id>https://blog.zenosmosis.com/posts/1-from-zero-to-something/</id>
+    <updated>2025-11-13T09:00:00.000Z</updated>
+    <category term="post" />
+    <category term="building" />
+    <summary>Going from zero to something at all is an infinite improvement...</summary>
   </entry>
 </feed>

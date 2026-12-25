@@ -6,7 +6,10 @@ export interface GraphReleaseMeta {
   publishedAt: string | null;
   url: string | null;
   track: string;
-  /** Display-ready preview: first substantive upstream/body block. */
+  /**
+   * Display-ready preview: first substantive block of the preview source
+   * (upstream changelog, else the classified changelog section, else the body).
+   */
   preview: string | null;
   /** Display-ready full notes as sanitized HTML (headings demoted). */
   fullHtml: string | null;

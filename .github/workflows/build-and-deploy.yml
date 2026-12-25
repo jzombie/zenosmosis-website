@@ -107,6 +107,10 @@ jobs:
         if: steps.gate.outputs.should_build == 'true'
         run: npm install
 
+      - name: Test project
+        if: steps.gate.outputs.should_build == 'true'
+        run: npm test
+
       - name: Build project
         if: steps.gate.outputs.should_build == 'true'
         run: npm run build
