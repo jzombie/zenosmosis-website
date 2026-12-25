@@ -12,7 +12,7 @@
   </author>
   <subtitle>GitHub releases across the zenOSmosis portfolio (portfolio-graph.json) merged with long-form notes from the blog.</subtitle>
   <entry>
-    <title>rust-schema-seal v0.5.0 — 0.5.0</title>
+    <title>Schema Seal v0.5.0 — 0.5.0</title>
     <link rel="alternate" type="text/html" href="https://github.com/jzombie/rust-schema-seal/releases/tag/v0.5.0" />
     <id>https://github.com/jzombie/rust-schema-seal/releases/tag/v0.5.0</id>
     <updated>2026-12-25T21:23:26.000Z</updated>
@@ -21,7 +21,7 @@
     <summary>spec_lockfile_path(dir, spec, rolling) at the crate root: the unified bare-lockfile path resolver every writer and gate shares. lockfile_path (accumulate: &lt;id&gt;.v&lt;version&gt;.schema.json) and rolling_lockfile_path (rolling: &lt;id&gt;.schema.json, stable across versions) are its two modes…</summary>
   </entry>
   <entry>
-    <title>rust-schema-seal v0.4.1 — 0.4.1</title>
+    <title>Schema Seal v0.4.1 — 0.4.1</title>
     <link rel="alternate" type="text/html" href="https://github.com/jzombie/rust-schema-seal/releases/tag/v0.4.1" />
     <id>https://github.com/jzombie/rust-schema-seal/releases/tag/v0.4.1</id>
     <updated>2026-12-25T20:04:22.000Z</updated>
@@ -30,7 +30,7 @@
     <summary>Include version number in CLI help display. Release notes assembled by OxDock v0.58.0-alpha.</summary>
   </entry>
   <entry>
-    <title>rust-schema-seal v0.4.0 — 0.4.0</title>
+    <title>Schema Seal v0.4.0 — 0.4.0</title>
     <link rel="alternate" type="text/html" href="https://github.com/jzombie/rust-schema-seal/releases/tag/v0.4.0" />
     <id>https://github.com/jzombie/rust-schema-seal/releases/tag/v0.4.0</id>
     <updated>2026-12-25T19:27:36.000Z</updated>
