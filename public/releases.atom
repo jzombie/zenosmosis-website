@@ -4,13 +4,22 @@
   <link rel="alternate" type="text/html" href="https://zenosmosis.com/" />
   <link rel="self" type="application/atom+xml" href="https://zenosmosis.com/releases.atom" />
   <id>https://zenosmosis.com/releases.atom</id>
-  <updated>2026-12-25T21:23:26.000Z</updated>
+  <updated>2026-12-26T02:46:18.000Z</updated>
   <author>
     <name>Jeremy Harris</name>
     <uri>https://zenosmosis.com</uri>
     <email>info@zenosmosis.com</email>
   </author>
   <subtitle>GitHub releases across the zenOSmosis portfolio (portfolio-graph.json) merged with long-form notes from the blog.</subtitle>
+  <entry>
+    <title>windows-headless v0.3.10-alpha — 0.3.10-alpha</title>
+    <link rel="alternate" type="text/html" href="https://github.com/jzombie/windows-headless/releases/tag/v0.3.10-alpha" />
+    <id>https://github.com/jzombie/windows-headless/releases/tag/v0.3.10-alpha</id>
+    <updated>2026-12-26T02:46:18.000Z</updated>
+    <category term="release" />
+    <category term="jzombie/windows-headless" />
+    <summary>[ci] Initial cross-platform binaries. See releases. Routine maintenance: updated dependencies to their latest compatible versions. No functional changes. Release notes assembled by OxDock v0.58.0-alpha.</summary>
+  </entry>
   <entry>
     <title>Schema Seal v0.5.0 — 0.5.0</title>
     <link rel="alternate" type="text/html" href="https://github.com/jzombie/rust-schema-seal/releases/tag/v0.5.0" />
