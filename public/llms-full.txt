@@ -2,7 +2,7 @@
 
 > Open-source infrastructure, terminals, storage, and ML pipelines — reusable pieces of one cohesive system, built in the open. Built for systems engineers and curious builders.
 
-zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://zenosmosis.com, with long-form notes at https://blog.zenosmosis.com. This is the complete version of https://zenosmosis.com/llms.txt, generated at build time from the site’s own data (src/projects.ts, src/config/appConfig.ts) — the same sources behind the homepage and its JSON-LD graph — spliced with portfolio-graph.json schema v18, generated 2026-12-26T02:58:34.966931656Z.
+zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://zenosmosis.com, with long-form notes at https://blog.zenosmosis.com. This is the complete version of https://zenosmosis.com/llms.txt, generated at build time from the site’s own data (src/projects.ts, src/config/appConfig.ts) — the same sources behind the homepage and its JSON-LD graph — spliced with portfolio-graph.json schema v18, generated 2026-12-26T04:30:27.587295977Z.
 
 ## Main
 
@@ -28,9 +28,9 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - stack: MCP, SSH, Remote Execution
   - crate: https://crates.io/crates/oxdock
   - stars: 1
-  - updated: 2026-12-26T02:27:21Z
-  - release: v0.58.0-alpha (2026-12-25T07:11:21Z) https://github.com/jzombie/rust-oxdock/releases/tag/v0.58.0-alpha
-    ### Added - Automatically generated `## Usage` section in release notes (#453): during resolve, the pipeline executes each `release_usage_commands` entry (`{title, command}` in `[workspace.metadata.release]`) and embeds its output in the notes (`### <title>` per entry, below the install section). No key means no section; invalid entries or failed captures fail resolve. - Preview-only release dispatch (#453): `preview_release_notes` generates the exact release notes in a resolve-only run and shows them in the run summary, publishing nothing regardless of `dry_run`. - Record shapes can end with `...` to allow extra fields (#254). Example: `MAP<name: STRING, ...>`. The listed fields still must be present and correctly typed, and `?` fields stay optional. Extra fields are accepted but cannot be read through the shape. Without `...`, extra fields are rejected, as before. MCP schemas report the open form as `additionalProperties: true`. Rust note: `TypeTag::Record` now takes a second `bool` for this rule. Use `false` for a closed record. ### Changed - [breaking] Downstream release scripts: `REL::PREPEND_RELEASE_NOTES_ADDENDUM($addendum, $body)` is removed and `REL::CREATE_RELEASE_NOTES($…
+  - updated: 2026-12-26T03:38:09Z
+  - release: v0.59.0-alpha (2026-12-26T03:36:02Z) https://github.com/jzombie/rust-oxdock/releases/tag/v0.59.0-alpha
+    ### Added - Closed string-set types (#342): `TYPE ROLE = "full" | "prose"` declares a literal union that `LET` bindings, `FUNC` parameters, record fields, and returns enforce by membership, live and under `--dry-run` alike, and MCP tool schemas render the set as a string enum. Rust enums export the same set as a host-module type with `#[oxdock_enum]` and type host parameters with `#[literal_enum]` (`STD::MERGE_POLICY` and `STD::STREAM_NAME` ship as the first exported sets). Rust note: `TypeTag` gains a `LiteralUnion` variant; exhaustive matches on `TypeTag` must add an arm. ### Changed - [breaking] `HostModule` gains a public `literal_types` field for exported closed sets: downstream struct literals that omit the field fail to compile. Build modules with the new `HostModule::new(name)` constructor (empty collections, then assign fields or chain `with_state` / `with_literal_type`), or add `literal_types: vec![]` to existing literals. <sub>Release notes assembled by <a href="https://github.com/jzombie/rust-oxdock">OxDock</a> v0.59.0-alpha.</sub>
   - topics: build-tools, containerless-build, dockerfile-syntax, dsl, mcp-server, process-orchestration, rust-macro
   - license: Apache-2.0
   - layer: middleware+application

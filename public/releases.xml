@@ -5,8 +5,17 @@
     <link>https://zenosmosis.com/</link>
     <description>GitHub releases across the zenOSmosis portfolio (portfolio-graph.json) merged with long-form notes from the blog.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 26 Dec 2026 02:46:18 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 03:36:02 GMT</lastBuildDate>
     <atom:link rel="self" href="https://zenosmosis.com/releases.xml" type="application/rss+xml" />
+    <item>
+      <title>OxDock v0.59.0-alpha — 0.59.0-alpha</title>
+      <link>https://github.com/jzombie/rust-oxdock/releases/tag/v0.59.0-alpha</link>
+      <guid isPermaLink="true">https://github.com/jzombie/rust-oxdock/releases/tag/v0.59.0-alpha</guid>
+      <pubDate>Sat, 26 Dec 2026 03:36:02 GMT</pubDate>
+      <category>release</category>
+      <category>jzombie/rust-oxdock</category>
+      <description>Closed string-set types (#342): TYPE ROLE = &quot;full&quot; | &quot;prose&quot; declares a literal union that LET bindings, FUNC parameters, record fields, and returns enforce by membership, live and under --dry-run alike, and MCP tool schemas render the set as a string enum. Rust enums export the…</description>
+    </item>
     <item>
       <title>windows-headless v0.3.10-alpha — 0.3.10-alpha</title>
       <link>https://github.com/jzombie/windows-headless/releases/tag/v0.3.10-alpha</link>
@@ -238,15 +247,6 @@
       <category>progressive-enhancement</category>
       <category>accessibility</category>
       <description>Is your bank hemorrhaging cash over a dead login button? Two silent failures, a useless support call, and the ten-minute fix nobody ships.</description>
-    </item>
-    <item>
-      <title>OxDock v0.51.0-alpha — 0.51.0-alpha</title>
-      <link>https://github.com/jzombie/rust-oxdock/releases/tag/v0.51.0-alpha</link>
-      <guid isPermaLink="true">https://github.com/jzombie/rust-oxdock/releases/tag/v0.51.0-alpha</guid>
-      <pubDate>Thu, 10 Dec 2026 23:41:59 GMT</pubDate>
-      <category>release</category>
-      <category>jzombie/rust-oxdock</category>
-      <description>[breaking] Host Rust API only, scripts are unaffected: execution runs entirely from the compile-once bound program. Raw &amp;[Step] execution is deleted. The public run_steps_* wrappers keep their signatures and compile through the static gate before the first step runs, so valid scr…</description>
     </item>
     <item>
       <title>lab-qemu-portable qemu-v11.1.4-77 — QEMU 11.1.4 portable rebuild 77 (native)</title>

@@ -13,6 +13,17 @@
   ],
   "items": [
     {
+      "id": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.59.0-alpha",
+      "url": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.59.0-alpha",
+      "title": "OxDock v0.59.0-alpha — 0.59.0-alpha",
+      "content_text": "Closed string-set types (#342): TYPE ROLE = \"full\" | \"prose\" declares a literal union that LET bindings, FUNC parameters, record fields, and returns enforce by membership, live and under --dry-run alike, and MCP tool schemas render the set as a string enum. Rust enums export the…",
+      "date_published": "2026-12-26T03:36:02.000Z",
+      "tags": [
+        "release",
+        "jzombie/rust-oxdock"
+      ]
+    },
+    {
       "id": "https://github.com/jzombie/windows-headless/releases/tag/v0.3.10-alpha",
       "url": "https://github.com/jzombie/windows-headless/releases/tag/v0.3.10-alpha",
       "title": "windows-headless v0.3.10-alpha — 0.3.10-alpha",
@@ -292,17 +303,6 @@
         "html",
         "progressive-enhancement",
         "accessibility"
-      ]
-    },
-    {
-      "id": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.51.0-alpha",
-      "url": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.51.0-alpha",
-      "title": "OxDock v0.51.0-alpha — 0.51.0-alpha",
-      "content_text": "[breaking] Host Rust API only, scripts are unaffected: execution runs entirely from the compile-once bound program. Raw &[Step] execution is deleted. The public run_steps_* wrappers keep their signatures and compile through the static gate before the first step runs, so valid scr…",
-      "date_published": "2026-12-10T23:41:59.000Z",
-      "tags": [
-        "release",
-        "jzombie/rust-oxdock"
       ]
     },
     {
