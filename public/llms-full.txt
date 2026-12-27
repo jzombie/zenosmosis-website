@@ -2,7 +2,7 @@
 
 > Open-source infrastructure, terminals, storage, and ML pipelines — reusable pieces of one cohesive system, built in the open. Built for systems engineers and curious builders.
 
-zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://zenosmosis.com, with long-form notes at https://blog.zenosmosis.com. This is the complete version of https://zenosmosis.com/llms.txt, generated at build time from the site’s own data (src/projects.ts, src/config/appConfig.ts) — the same sources behind the homepage and its JSON-LD graph — spliced with portfolio-graph.json schema v18, generated 2026-12-26T04:30:27.587295977Z.
+zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://zenosmosis.com, with long-form notes at https://blog.zenosmosis.com. This is the complete version of https://zenosmosis.com/llms.txt, generated at build time from the site’s own data (src/projects.ts, src/config/appConfig.ts) — the same sources behind the homepage and its JSON-LD graph — spliced with portfolio-graph.json schema v18, generated 2026-12-27T04:31:11.549157179Z.
 
 ## Main
 
@@ -28,7 +28,7 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - stack: MCP, SSH, Remote Execution
   - crate: https://crates.io/crates/oxdock
   - stars: 1
-  - updated: 2026-12-26T03:38:09Z
+  - updated: 2026-12-26T23:55:01Z
   - release: v0.59.0-alpha (2026-12-26T03:36:02Z) https://github.com/jzombie/rust-oxdock/releases/tag/v0.59.0-alpha
     ### Added - Closed string-set types (#342): `TYPE ROLE = "full" | "prose"` declares a literal union that `LET` bindings, `FUNC` parameters, record fields, and returns enforce by membership, live and under `--dry-run` alike, and MCP tool schemas render the set as a string enum. Rust enums export the same set as a host-module type with `#[oxdock_enum]` and type host parameters with `#[literal_enum]` (`STD::MERGE_POLICY` and `STD::STREAM_NAME` ship as the first exported sets). Rust note: `TypeTag` gains a `LiteralUnion` variant; exhaustive matches on `TypeTag` must add an arm. ### Changed - [breaking] `HostModule` gains a public `literal_types` field for exported closed sets: downstream struct literals that omit the field fail to compile. Build modules with the new `HostModule::new(name)` constructor (empty collections, then assign fields or chain `with_state` / `with_literal_type`), or add `literal_types: vec![]` to existing literals. <sub>Release notes assembled by <a href="https://github.com/jzombie/rust-oxdock">OxDock</a> v0.59.0-alpha.</sub>
   - topics: build-tools, containerless-build, dockerfile-syntax, dsl, mcp-server, process-orchestration, rust-macro
@@ -40,8 +40,8 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - languages: Rust
   - stack: HTTP, Caching, Middleware
   - crate: https://crates.io/crates/reqwest-drive
-  - stars: 2
-  - updated: 2026-12-24T21:33:51Z
+  - stars: 3
+  - updated: 2026-12-26T17:43:56Z
   - topics: cache-storage, caching-library, http-cache, reqwest-middleware, rust-http, rust-reqwest, storage-container
   - license: Apache-2.0
   - layer: middleware
@@ -85,7 +85,7 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - stack: QEMU, Windows 11, OpenSSH
   - crate: https://crates.io/crates/windows-headless
   - stars: 3
-  - updated: 2026-12-26T02:46:04Z
+  - updated: 2026-12-27T03:26:28Z
   - release: v0.3.10-alpha (2026-12-26T02:46:18Z) https://github.com/jzombie/windows-headless/releases/tag/v0.3.10-alpha
     ### Added - [ci] Initial cross-platform binaries. See [releases](https://github.com/jzombie/windows-headless/releases). ### Changed - Routine maintenance: updated dependencies to their latest compatible versions. No functional changes. <sub>Release notes assembled by <a href="https://github.com/jzombie/rust-oxdock">OxDock</a> v0.58.0-alpha.</sub>
   - topics: command-line-utilities, headless, provisioning, ssh, unattended-installation, virtualization, windows-11, windows-headless
