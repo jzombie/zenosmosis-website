@@ -5,8 +5,17 @@
     <link>https://zenosmosis.com/</link>
     <description>GitHub releases across the zenOSmosis portfolio (portfolio-graph.json) merged with long-form notes from the blog.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 26 Dec 2026 03:36:02 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 20:24:32 GMT</lastBuildDate>
     <atom:link rel="self" href="https://zenosmosis.com/releases.xml" type="application/rss+xml" />
+    <item>
+      <title>OxDock v0.60.0-alpha — 0.60.0-alpha</title>
+      <link>https://github.com/jzombie/rust-oxdock/releases/tag/v0.60.0-alpha</link>
+      <guid isPermaLink="true">https://github.com/jzombie/rust-oxdock/releases/tag/v0.60.0-alpha</guid>
+      <pubDate>Sun, 27 Dec 2026 20:24:32 GMT</pubDate>
+      <category>release</category>
+      <category>jzombie/rust-oxdock</category>
+      <description>oxdock_exec! and oxdock_spawn! (#465): run OxDock DSL steps from Rust without runner boilerplate. Both take a guarded workspace root and optional explicit script args: (host argv is never staged implicitly) before the DSL block, and return DiagnosticResult&lt;ExecOutput&gt; / Diagnosti…</description>
+    </item>
     <item>
       <title>OxDock v0.59.0-alpha — 0.59.0-alpha</title>
       <link>https://github.com/jzombie/rust-oxdock/releases/tag/v0.59.0-alpha</link>
@@ -214,15 +223,6 @@
       <category>release</category>
       <category>jzombie/rust-oxdock</category>
       <description>Staging-branch release flow (#214): version bumps and CHANGELOG.md finalization land on a persistent staging branch (default pre-release) instead of main. Real publishes dispatch only from refs/heads/&lt;branch&gt; (full-ref comparison, so tags cannot pass); dry runs skip the gate so P…</description>
-    </item>
-    <item>
-      <title>OxDock v0.52.0-alpha — 0.52.0-alpha</title>
-      <link>https://github.com/jzombie/rust-oxdock/releases/tag/v0.52.0-alpha</link>
-      <guid isPermaLink="true">https://github.com/jzombie/rust-oxdock/releases/tag/v0.52.0-alpha</guid>
-      <pubDate>Mon, 14 Dec 2026 23:55:05 GMT</pubDate>
-      <category>release</category>
-      <category>jzombie/rust-oxdock</category>
-      <description>Cargo dependency lock for the bound-program geometry (#373): new oxdock-binder and oxdock-exec crates complete a five-layer build graph, listed bottom-up (oxdock-types -&gt; oxdock-parser -&gt; oxdock-binder -&gt; oxdock-exec -&gt; oxdock-core), with oxdock-exec isolated from oxdock-parser…</description>
     </item>
     <item>
       <title>lab-qemu-portable drivers-20261214 — virtio-win driver pack (drivers-20261214)</title>

@@ -13,6 +13,17 @@
   ],
   "items": [
     {
+      "id": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.60.0-alpha",
+      "url": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.60.0-alpha",
+      "title": "OxDock v0.60.0-alpha — 0.60.0-alpha",
+      "content_text": "oxdock_exec! and oxdock_spawn! (#465): run OxDock DSL steps from Rust without runner boilerplate. Both take a guarded workspace root and optional explicit script args: (host argv is never staged implicitly) before the DSL block, and return DiagnosticResult<ExecOutput> / Diagnosti…",
+      "date_published": "2026-12-27T20:24:32.000Z",
+      "tags": [
+        "release",
+        "jzombie/rust-oxdock"
+      ]
+    },
+    {
       "id": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.59.0-alpha",
       "url": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.59.0-alpha",
       "title": "OxDock v0.59.0-alpha — 0.59.0-alpha",
@@ -261,17 +272,6 @@
       "title": "OxDock v0.52.1-alpha — 0.52.1-alpha",
       "content_text": "Staging-branch release flow (#214): version bumps and CHANGELOG.md finalization land on a persistent staging branch (default pre-release) instead of main. Real publishes dispatch only from refs/heads/<branch> (full-ref comparison, so tags cannot pass); dry runs skip the gate so P…",
       "date_published": "2026-12-15T03:31:13.000Z",
-      "tags": [
-        "release",
-        "jzombie/rust-oxdock"
-      ]
-    },
-    {
-      "id": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.52.0-alpha",
-      "url": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.52.0-alpha",
-      "title": "OxDock v0.52.0-alpha — 0.52.0-alpha",
-      "content_text": "Cargo dependency lock for the bound-program geometry (#373): new oxdock-binder and oxdock-exec crates complete a five-layer build graph, listed bottom-up (oxdock-types -> oxdock-parser -> oxdock-binder -> oxdock-exec -> oxdock-core), with oxdock-exec isolated from oxdock-parser…",
-      "date_published": "2026-12-14T23:55:05.000Z",
       "tags": [
         "release",
         "jzombie/rust-oxdock"
