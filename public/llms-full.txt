@@ -2,7 +2,7 @@
 
 > Open-source infrastructure, terminals, storage, and ML pipelines — reusable pieces of one cohesive system, built in the open. Built for systems engineers and curious builders.
 
-zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://zenosmosis.com, with long-form notes at https://blog.zenosmosis.com. This is the complete version of https://zenosmosis.com/llms.txt, generated at build time from the site’s own data (src/projects.ts, src/config/appConfig.ts) — the same sources behind the homepage and its JSON-LD graph — spliced with portfolio-graph.json schema v18, generated 2026-12-28T04:34:55.982416169Z.
+zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://zenosmosis.com, with long-form notes at https://blog.zenosmosis.com. This is the complete version of https://zenosmosis.com/llms.txt, generated at build time from the site’s own data (src/projects.ts, src/config/appConfig.ts) — the same sources behind the homepage and its JSON-LD graph — spliced with portfolio-graph.json schema v18, generated 2026-12-29T04:40:50.587176425Z.
 
 ## Main
 
@@ -17,7 +17,7 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - stack: WASM, WebSocket, Real-time Networking
   - crate: https://crates.io/crates/muxio
   - stars: 38
-  - updated: 2026-12-22T22:43:52Z
+  - updated: 2026-12-28T10:53:16Z
   - topics: rpc-framework, wasm-rpc, websocket-client, websocket-server
   - license: Apache-2.0
   - layer: foundation
@@ -28,9 +28,9 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - stack: MCP, SSH, Remote Execution
   - crate: https://crates.io/crates/oxdock
   - stars: 1
-  - updated: 2026-12-27T23:45:45Z
-  - release: v0.60.0-alpha (2026-12-27T20:24:32Z) https://github.com/jzombie/rust-oxdock/releases/tag/v0.60.0-alpha
-    ### Added - `oxdock_exec!` and `oxdock_spawn!` (#465): run OxDock DSL steps from Rust without runner boilerplate. Both take a guarded workspace root and optional explicit script `args:` (host argv is never staged implicitly) before the DSL block, and return `DiagnosticResult<ExecOutput>` / `DiagnosticResult<SpawnedExec>`. `ExecOutput` (in `oxdock-core`, re-exported as `oxdock::ExecOutput`) carries temp-file backed `stdout`/`stderr` handles, `exit_code`, and `stdout_string`/`stderr_string`/`stdout_bytes`/`stderr_bytes` accessors; nonzero exits return `Ok` with the diagnostic appended to stderr. `SpawnedExec` handles long-lived scripts with `try_wait`, `wait`, and `kill`, joining its worker thread on completion, kill, and drop. Expansions are self-contained: they need the `oxdock` facade crate in the caller's extern prelude (for `::oxdock::` paths) but no `oxdock_parser`/`oxdock_core` imports. - Embed `root:` field (#465): `oxdock_embed!` accepts `root: "<path>"`, `root: env!("CARGO_MANIFEST_DIR")`, or `root: guarded_root_from_cargo!()` (new in `oxdock-fs`, alongside `guarded_root_from_path`). Fingerprints resolve inputs through the execution root, so the same inputs hash identically…
+  - updated: 2026-12-29T02:52:06Z
+  - release: v0.61.0-alpha (2026-12-29T01:44:38Z) https://github.com/jzombie/rust-oxdock/releases/tag/v0.61.0-alpha
+    ### Added - Optional caller pre-build hook in the generic release pipeline: a leg shipping `.oxdock/hooks/pre-build.oxfile` runs it after engine bootstrap and before the build script. The new `pre_build_artifact` input (on `generic-release.yml` and `generic-prepare-release.yml`) names a caller-produced artifact staged for the hook as `OXDOCK_PRE_BUILD_ARTIFACT_DIR` (workspace-relative, removed after the hook, unset when the input is empty). Setting the input without shipping the hook, a malformed artifact name, a symlinked hook path, a non-regular hook entry, or a git-tracked `.oxdock-pre-build-artifact` path under any casing fails the leg closed. - Cargo publish verify skip (#467): `[workspace.metadata.release.cargo] skip_verify = true` appends `--no-verify` to the `cargo publish` dry-run probe and to every live publish convergence round, so a pipeline dry run proves the same packaging the live publish will run. Unset or false preserves the verify-by-default behavior exactly. Custom release scripts calling `RUST::PUBLISH_WORKSPACE` pass the resolved boolean as its new second argument. - `VALIDATE_OXDOCK_ENGINE_SCHEMA` STD builtin: `VALIDATE_OXDOCK_ENGINE_SCHEMA($schema_id, $value,…
   - topics: build-tools, containerless-build, dockerfile-syntax, dsl, mcp-server, process-orchestration, rust-macro
   - license: Apache-2.0
   - layer: middleware+application
@@ -85,7 +85,7 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - stack: QEMU, Windows 11, OpenSSH
   - crate: https://crates.io/crates/windows-headless
   - stars: 3
-  - updated: 2026-12-27T03:26:28Z
+  - updated: 2026-12-28T19:22:05Z
   - release: v0.3.10-alpha (2026-12-26T02:46:18Z) https://github.com/jzombie/windows-headless/releases/tag/v0.3.10-alpha
     ### Added - [ci] Initial cross-platform binaries. See [releases](https://github.com/jzombie/windows-headless/releases). ### Changed - Routine maintenance: updated dependencies to their latest compatible versions. No functional changes. <sub>Release notes assembled by <a href="https://github.com/jzombie/rust-oxdock">OxDock</a> v0.58.0-alpha.</sub>
   - topics: command-line-utilities, headless, provisioning, ssh, unattended-installation, virtualization, windows-11, windows-headless
@@ -97,8 +97,8 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - languages: Shell, Python, YAML
   - stack: QEMU, KVM, HVF, wimlib
   - stars: 5
-  - updated: 2026-12-27T20:17:00Z
-  - release (drivers): drivers-20261221 (2026-12-21T07:10:36Z) https://github.com/jzombie/lab-qemu-portable/releases/tag/drivers-20261221
+  - updated: 2026-12-28T07:28:43Z
+  - release (drivers): drivers-20261228 (2026-12-28T07:28:43Z) https://github.com/jzombie/lab-qemu-portable/releases/tag/drivers-20261228
     ## What's Changed * stdvga: Comment out unused code that causes warning C4505/error C2220 [NO-SDV] by `@kostyanf14` in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1601 * RHEL-211166: viofs: Misc fixes by `@alexfs` in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1604 * RHEL-192599: netkvm: fix iSCSI connectivity problem by MDL length adjustment by `@ybendito` in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1605 * Add GetVirtioWinInfo.ps1 - Fast virtio-win version diagnostic tool by `@jamepark4` in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1606 * Update status.txt with release mm322 by `@kostyanf14` in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1610 ## New Contributors * `@alexfs` made their first contribution in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1604 * `@jamepark4` made their first contribution in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1606 Untested binary: https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/upstream-virtio/attestation-virtio-win-prewhql-0.1-302.zip **Full Changelog**: https://github.com/virtio-win/kvm-guest-drivers-wind…
   - release (qemu): qemu-v11.1.4-77 (2026-12-09T23:44:18Z) https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.1.4-77
     ## System emulation ### Removed features and incompatible changes - glusterfs (which was deprecated since v9.2) has been removed. ### New deprecated options and features - The low level `-mon` argument is obsoleted by the new `-object` support with 'monitor-qmp' and 'monitor-hmp' types. ### Guest CPUs #### 68k #### Alpha #### Arm - The virt board now allows users to specify the cache topology for virtual machines. - New machine type: imx8mp-evk models the i.MX 8MM EVK(Evaluation Kit) board - qemu-system-aarch64 now allows you to boot a 32-bit guest on a 64-bit TCG CPU with "-cpu <type>,aarch64=off" - fsl-imx6ul: The LCDIF display device is now implemented - hvf: now supports the platform vGIC for the virt board - hvf: support nested virtualization for the virt board - There is now an experimental emulation of the GICv5 interrupt controller. Consult the documentation of the "gic-version=x-5" option in docs/system/arm/virt.rst for more information and details of what its experimental status means. - On NVIDIA Tegra241 hardware, Command Queue Virtualisation (CMDQV) support is now available via "-device arm-smmuv3,accel=on,cmdqv=on", giving each VM dedicated hardware SMMUv3 command que…
@@ -116,7 +116,7 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - stack: SIMD, Storage Engine
   - crate: https://crates.io/crates/simd-r-drive
   - stars: 13
-  - updated: 2026-12-24T20:42:26Z
+  - updated: 2026-12-28T10:13:57Z
   - release: v0.18.0-alpha (2026-12-24T20:42:32Z) https://github.com/jzombie/rust-simd-r-drive/releases/tag/v0.18.0-alpha
     ### Added - Single-writer file locking for multi-process safety (#78): `DataStore::open()`/`open_existing()` now acquire an exclusive, non-blocking lock on a sidecar `<storage>.lock` file before opening/mapping the store, and release it only once the `DataStore` **and** every `EntryHandle`/`EntryIterator` derived from it are dropped (the lock is bound to the mmap lifetime via a keepalive on those handles). A second open of the same file (same or another process) fails fast with the new typed `DataStoreError::Locked(path)` error instead of corrupting the store. `DataStore::lock_path_for()`/`lock_path()` expose the sidecar path; symlinked paths resolve to the same lock file, and dangling symlinks are rejected. No retry/wait loop is performed — contention policy is left to the caller. ### Changed - `DataStore::open()` and `DataStore::open_existing()` now return `Result<DataStore, DataStoreError>` instead of `std::io::Result<DataStore>`. `DataStoreError` converts into `std::io::Error` (`Locked` maps to `ErrorKind::WouldBlock`), so `?` propagation into `std::io::Result` functions keeps working. - `open_existing()` pre-checks existence before locking (so missing paths create no orphaned…
   - topics: append-only, binary-storage, key-value-store, mmap, simd-optimized, storage-backend, storage-container, storage-engine, zero-copy
@@ -165,7 +165,7 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - topics: line-ending-conversion, line-ending-normalization, line-endings, no-std, rust, text-processing, zero-dependency
   - license: Apache-2.0
   - layer: foundation
-  - used by: [jzombie](https://github.com/jzombie/jzombie) (docs), [rust-argtuner](https://github.com/jzombie/rust-argtuner) (manifest), [rust-oxdock](https://github.com/jzombie/rust-oxdock) (manifest), [rust-string-auto-indent](https://github.com/jzombie/rust-string-auto-indent) (manifest), [rust-triplets](https://github.com/jzombie/rust-triplets) (manifest), [term-wm](https://github.com/jzombie/term-wm) (manifest)
+  - used by: [jzombie](https://github.com/jzombie/jzombie) (docs), [rust-argtuner](https://github.com/jzombie/rust-argtuner) (manifest), [rust-docker-embed](https://github.com/jzombie/rust-docker-embed) (manifest), [rust-oxdock](https://github.com/jzombie/rust-oxdock) (manifest), [rust-string-auto-indent](https://github.com/jzombie/rust-string-auto-indent) (manifest), [rust-triplets](https://github.com/jzombie/rust-triplets) (manifest), [term-wm](https://github.com/jzombie/term-wm) (manifest)
 - [Cache Manager](https://github.com/jzombie/rust-cache-manager): Managed caches, with optional eviction, for Rust project artifacts.
   - languages: Rust
   - stack: Caching, Build Artifacts
@@ -179,7 +179,7 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - languages: Rust
   - stack: Schema Versioning, JSON Validation, Ed25519 Signing
   - crate: https://crates.io/crates/schema-seal
-  - updated: 2026-12-25T21:23:22Z
+  - updated: 2026-12-28T22:09:29Z
   - release: v0.5.0 (2026-12-25T21:23:26Z) https://github.com/jzombie/rust-schema-seal/releases/tag/v0.5.0
     ### Added - `spec_lockfile_path(dir, spec, rolling)` at the crate root: the unified bare-lockfile path resolver every writer and gate shares. `lockfile_path` (accumulate: `<id>.v<version>.schema.json`) and `rolling_lockfile_path` (rolling: `<id>.schema.json`, stable across versions) are its two modes. Schema lockfiles carry the `.schema.json` suffix so they never look like ordinary data JSON. ### Changed - [breaking] Bare lockfiles now end in `.schema.json`: `lockfile_path` returns `<id>.v<version>.schema.json` instead of `<id>.v<version>.json` (rolling: `<id>.schema.json`). Existing `0.4.x` `schemas/*.v<N>.json` lockfiles must be regenerated or renamed on upgrade, or `dump_specs_to_dir`, `assert_lockfiles_match`, `assert_chain_compatible`, and `assert_specs_committed` will not find them. Ordinary `*.json` data files are never treated as lockfiles. - [breaking] `dump_specs_to_dir` takes a `rolling: bool` parameter. With `rolling: true` it writes the stable `<id>.schema.json` and deletes bare `<id>.v<version>.schema.json` files for dumped ids — sealed envelopes, other ids, and ordinary data JSON untouched — so a version bump rewrites the same file and diffs in place. With `rolling:…
   - topics: compatibility, cryptography, data-structures, development-tools, ed25519, lockfile, schema, versioning
@@ -229,7 +229,7 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
 - [jzombie](https://github.com/jzombie/jzombie): No description.
   - language: Go Template
   - layer: isolated
-  - connects to: [docker-mqtt-mosquitto-cloudflare-tunnel](https://github.com/jzombie/docker-mqtt-mosquitto-cloudflare-tunnel) (docs), [jzombie-graph](https://github.com/jzombie/jzombie-graph) (docs), [lab-qemu-portable](https://github.com/jzombie/lab-qemu-portable) (docs), [reqwest-middleware](https://github.com/jzombie/reqwest-middleware) (docs), [rust-argtuner](https://github.com/jzombie/rust-argtuner) (docs), [rust-cache-manager](https://github.com/jzombie/rust-cache-manager) (docs), [rust-line-ending](https://github.com/jzombie/rust-line-ending) (docs), [rust-llkv](https://github.com/jzombie/rust-llkv) (docs), [rust-muxio](https://github.com/jzombie/rust-muxio) (docs), [rust-oxdock](https://github.com/jzombie/rust-oxdock) (workflow), [rust-oxdock](https://github.com/jzombie/rust-oxdock) (docs), [rust-reqwest-drive](https://github.com/jzombie/rust-reqwest-drive) (docs), [rust-schema-seal](https://github.com/jzombie/rust-schema-seal) (docs), [rust-sec-fetcher](https://github.com/jzombie/rust-sec-fetcher) (docs), [rust-simd-r-drive](https://github.com/jzombie/rust-simd-r-drive) (docs), [rust-triplets](https://github.com/jzombie/rust-triplets) (docs), [temp-hello-world-autorelease](https://github.com/jzombie/temp-hello-world-autorelease) (docs), [term-wm](https://github.com/jzombie/term-wm) (docs), [term-wm-vt100](https://github.com/jzombie/term-wm-vt100) (docs), [windows-headless](https://github.com/jzombie/windows-headless) (docs), [zenosmosis-blog](https://github.com/jzombie/zenosmosis-blog) (docs), [zenosmosis-website](https://github.com/jzombie/zenosmosis-website) (docs)
+  - connects to: [docker-mqtt-mosquitto-cloudflare-tunnel](https://github.com/jzombie/docker-mqtt-mosquitto-cloudflare-tunnel) (docs), [jzombie-graph](https://github.com/jzombie/jzombie-graph) (docs), [lab-qemu-portable](https://github.com/jzombie/lab-qemu-portable) (docs), [reqwest-middleware](https://github.com/jzombie/reqwest-middleware) (docs), [rust-argtuner](https://github.com/jzombie/rust-argtuner) (docs), [rust-cache-manager](https://github.com/jzombie/rust-cache-manager) (docs), [rust-docker-embed](https://github.com/jzombie/rust-docker-embed) (docs), [rust-line-ending](https://github.com/jzombie/rust-line-ending) (docs), [rust-llkv](https://github.com/jzombie/rust-llkv) (docs), [rust-muxio](https://github.com/jzombie/rust-muxio) (docs), [rust-oxdock](https://github.com/jzombie/rust-oxdock) (workflow), [rust-oxdock](https://github.com/jzombie/rust-oxdock) (docs), [rust-reqwest-drive](https://github.com/jzombie/rust-reqwest-drive) (docs), [rust-schema-seal](https://github.com/jzombie/rust-schema-seal) (docs), [rust-sec-fetcher](https://github.com/jzombie/rust-sec-fetcher) (docs), [rust-simd-r-drive](https://github.com/jzombie/rust-simd-r-drive) (docs), [rust-triplets](https://github.com/jzombie/rust-triplets) (docs), [temp-hello-world-autorelease](https://github.com/jzombie/temp-hello-world-autorelease) (docs), [term-wm](https://github.com/jzombie/term-wm) (docs), [term-wm-vt100](https://github.com/jzombie/term-wm-vt100) (docs), [windows-headless](https://github.com/jzombie/windows-headless) (docs), [zenosmosis-blog](https://github.com/jzombie/zenosmosis-blog) (docs), [zenosmosis-website](https://github.com/jzombie/zenosmosis-website) (docs)
 - [jzombie-graph](https://github.com/jzombie/jzombie-graph): Nightly map of my GitHub portfolio: real dependency edges plus a self-normalized Developer Focus gauge ranking where attention is going.
   - language: Rust
   - topics: automation, command-line, data-visualization, dependency-graph, developer-tools, github-actions, github-api, graphql, portfolio, productivity, rust, svg
@@ -258,7 +258,8 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - language: Rust
   - license: Apache-2.0
   - layer: application
-  - connects to: [rust-muxio](https://github.com/jzombie/rust-muxio) (manifest), [rust-oxdock](https://github.com/jzombie/rust-oxdock) (manifest), [rust-oxdock](https://github.com/jzombie/rust-oxdock) (workflow)
+  - connects to: [rust-line-ending](https://github.com/jzombie/rust-line-ending) (manifest), [rust-muxio](https://github.com/jzombie/rust-muxio) (manifest), [rust-oxdock](https://github.com/jzombie/rust-oxdock) (manifest), [rust-oxdock](https://github.com/jzombie/rust-oxdock) (workflow)
+  - used by: [jzombie](https://github.com/jzombie/jzombie) (docs)
 - [rust-embed-bytes](https://github.com/jzombie/rust-embed-bytes): No description.
   - language: Rust
   - homepage: https://crates.io/crates/embed-bytes

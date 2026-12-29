@@ -13,6 +13,29 @@
   ],
   "items": [
     {
+      "id": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.61.0-alpha",
+      "url": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.61.0-alpha",
+      "title": "OxDock v0.61.0-alpha — 0.61.0-alpha",
+      "content_text": "Optional caller pre-build hook in the generic release pipeline: a leg shipping .oxdock/hooks/pre-build.oxfile runs it after engine bootstrap and before the build script. The new pre_build_artifact input (on generic-release.yml and generic-prepare-release.yml) names a caller-produ…",
+      "date_published": "2026-12-29T01:44:38.000Z",
+      "tags": [
+        "release",
+        "jzombie/rust-oxdock"
+      ]
+    },
+    {
+      "id": "https://github.com/jzombie/lab-qemu-portable/releases/tag/drivers-20261228",
+      "url": "https://github.com/jzombie/lab-qemu-portable/releases/tag/drivers-20261228",
+      "title": "lab-qemu-portable drivers-20261228 — virtio-win driver pack (drivers-20261228)",
+      "content_text": "stdvga: Comment out unused code that causes warning C4505/error C2220 [NO-SDV] by @kostyanf14 in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1601 RHEL-211166: viofs: Misc fixes by @alexfs in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1604 RHEL-1…",
+      "date_published": "2026-12-28T07:28:43.000Z",
+      "tags": [
+        "release",
+        "jzombie/lab-qemu-portable",
+        "drivers"
+      ]
+    },
+    {
       "id": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.60.0-alpha",
       "url": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.60.0-alpha",
       "title": "OxDock v0.60.0-alpha — 0.60.0-alpha",
@@ -267,21 +290,10 @@
       ]
     },
     {
-      "id": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.52.1-alpha",
-      "url": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.52.1-alpha",
-      "title": "OxDock v0.52.1-alpha — 0.52.1-alpha",
-      "content_text": "Staging-branch release flow (#214): version bumps and CHANGELOG.md finalization land on a persistent staging branch (default pre-release) instead of main. Real publishes dispatch only from refs/heads/<branch> (full-ref comparison, so tags cannot pass); dry runs skip the gate so P…",
-      "date_published": "2026-12-15T03:31:13.000Z",
-      "tags": [
-        "release",
-        "jzombie/rust-oxdock"
-      ]
-    },
-    {
       "id": "https://github.com/jzombie/lab-qemu-portable/releases/tag/drivers-20261214",
       "url": "https://github.com/jzombie/lab-qemu-portable/releases/tag/drivers-20261214",
       "title": "lab-qemu-portable drivers-20261214 — virtio-win driver pack (drivers-20261214)",
-      "content_text": "stdvga: Comment out unused code that causes warning C4505/error C2220 [NO-SDV] by @kostyanf14 in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1601 RHEL-211166: viofs: Misc fixes by @alexfs in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1604 RHEL-1…",
+      "content_text": "Stable virtio-win 0.1.302 (upstream build b302 / mm322). stdvga: Comment out unused code that causes warning C4505/error C2220 [NO-SDV] by @kostyanf14 in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1601 RHEL-211166: viofs: Misc fixes by @alexfs in https://github…",
       "date_published": "2026-12-14T07:19:15.000Z",
       "tags": [
         "release",
@@ -387,18 +399,6 @@
         "release",
         "jzombie/lab-qemu-portable",
         "drivers"
-      ]
-    },
-    {
-      "id": "https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.1.3-70",
-      "url": "https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.1.3-70",
-      "title": "lab-qemu-portable qemu-v11.1.3-70 — QEMU 11.1.3 portable rebuild 70 (native)",
-      "content_text": "Pin MSYS2 mingw-w64 to 13.x for Windows ARM64 QEMU build (#11) Pin the CRT and headers to the last 13.x release on the clangarm64 leg to restore the __mingw_setjmp symbol dropped in 14.x, fixing the TCG setjmp/longjmp build failure. Portable zero-install QEMU 11.1.3 (native targe…",
-      "date_published": "2026-11-30T20:58:36.000Z",
-      "tags": [
-        "release",
-        "jzombie/lab-qemu-portable",
-        "qemu"
       ]
     },
     {
