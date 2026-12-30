@@ -5,8 +5,26 @@
     <link>https://zenosmosis.com/</link>
     <description>GitHub releases across the zenOSmosis portfolio (portfolio-graph.json) merged with long-form notes from the blog.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 29 Dec 2026 01:44:38 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 21:32:41 GMT</lastBuildDate>
     <atom:link rel="self" href="https://zenosmosis.com/releases.xml" type="application/rss+xml" />
+    <item>
+      <title>rust-docker-embed v0.2.1-alpha — 0.2.1-alpha</title>
+      <link>https://github.com/jzombie/rust-docker-embed/releases/tag/v0.2.1-alpha</link>
+      <guid isPermaLink="true">https://github.com/jzombie/rust-docker-embed/releases/tag/v0.2.1-alpha</guid>
+      <pubDate>Tue, 29 Dec 2026 21:32:41 GMT</pubDate>
+      <category>release</category>
+      <category>jzombie/rust-docker-embed</category>
+      <description>Release notes assembled by OxDock v0.62.0-alpha.</description>
+    </item>
+    <item>
+      <title>OxDock v0.62.0-alpha — 0.62.0-alpha</title>
+      <link>https://github.com/jzombie/rust-oxdock/releases/tag/v0.62.0-alpha</link>
+      <guid isPermaLink="true">https://github.com/jzombie/rust-oxdock/releases/tag/v0.62.0-alpha</guid>
+      <pubDate>Tue, 29 Dec 2026 19:37:33 GMT</pubDate>
+      <category>release</category>
+      <category>jzombie/rust-oxdock</category>
+      <description>CARGO_WORKSPACE_MEMBERS(), CARGO_WORKSPACE_EXCLUDED(), and CARGO_PACKAGE_DIR($name) STD builtins (#477): resolve Cargo workspace membership from the root manifest. Root-anchored, glob-expanded, excludes applied, implicit root package included. Malformed manifests fail closed. oxd…</description>
+    </item>
     <item>
       <title>OxDock v0.61.0-alpha — 0.61.0-alpha</title>
       <link>https://github.com/jzombie/rust-oxdock/releases/tag/v0.61.0-alpha</link>
@@ -15,6 +33,18 @@
       <category>release</category>
       <category>jzombie/rust-oxdock</category>
       <description>Optional caller pre-build hook in the generic release pipeline: a leg shipping .oxdock/hooks/pre-build.oxfile runs it after engine bootstrap and before the build script. The new pre_build_artifact input (on generic-release.yml and generic-prepare-release.yml) names a caller-produ…</description>
+    </item>
+    <item>
+      <title>How to burn $4,035/mo on a solo Rust project with one star</title>
+      <link>https://blog.zenosmosis.com/posts/17-oxdock-compute-spike/</link>
+      <guid isPermaLink="true">https://blog.zenosmosis.com/posts/17-oxdock-compute-spike/</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+      <category>post</category>
+      <category>oxdock</category>
+      <category>rust</category>
+      <category>github-actions</category>
+      <category>ci-cd</category>
+      <description>Maximum industrial output, minimal audience, provisional invoice.</description>
     </item>
     <item>
       <title>lab-qemu-portable drivers-20261228 — virtio-win driver pack (drivers-20261228)</title>
@@ -224,15 +254,6 @@
       <category>release</category>
       <category>jzombie/term-wm</category>
       <description>Initial cross-platform (macOS, Linux, Windows) prebuilt binaries (#425).</description>
-    </item>
-    <item>
-      <title>OxDock v0.53.0-alpha — 0.53.0-alpha</title>
-      <link>https://github.com/jzombie/rust-oxdock/releases/tag/v0.53.0-alpha</link>
-      <guid isPermaLink="true">https://github.com/jzombie/rust-oxdock/releases/tag/v0.53.0-alpha</guid>
-      <pubDate>Thu, 17 Dec 2026 02:13:17 GMT</pubDate>
-      <category>release</category>
-      <category>jzombie/rust-oxdock</category>
-      <description>ECHO_STDERR &lt;message&gt; command: prints its message (words joined, $var and {{ }} interpolation like ECHO) to stderr, so diagnostics ride the error stream while stdout stays machine-readable for pipes and captures. Stderr assertions scan the stream tree without capture sinks, inclu…</description>
     </item>
     <item>
       <title>lab-qemu-portable drivers-20261214 — virtio-win driver pack (drivers-20261214)</title>
@@ -513,15 +534,6 @@
       <category>post</category>
       <category>building</category>
       <description>This project did not start with some grand plan to build a database engine...</description>
-    </item>
-    <item>
-      <title>From zero to something</title>
-      <link>https://blog.zenosmosis.com/posts/1-from-zero-to-something/</link>
-      <guid isPermaLink="true">https://blog.zenosmosis.com/posts/1-from-zero-to-something/</guid>
-      <pubDate>Thu, 13 Nov 2025 09:00:00 GMT</pubDate>
-      <category>post</category>
-      <category>building</category>
-      <description>Going from zero to something at all is an infinite improvement...</description>
     </item>
   </channel>
 </rss>

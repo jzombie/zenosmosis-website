@@ -4,13 +4,31 @@
   <link rel="alternate" type="text/html" href="https://zenosmosis.com/" />
   <link rel="self" type="application/atom+xml" href="https://zenosmosis.com/releases.atom" />
   <id>https://zenosmosis.com/releases.atom</id>
-  <updated>2026-12-29T01:44:38.000Z</updated>
+  <updated>2026-12-29T21:32:41.000Z</updated>
   <author>
     <name>Jeremy Harris</name>
     <uri>https://zenosmosis.com</uri>
     <email>info@zenosmosis.com</email>
   </author>
   <subtitle>GitHub releases across the zenOSmosis portfolio (portfolio-graph.json) merged with long-form notes from the blog.</subtitle>
+  <entry>
+    <title>rust-docker-embed v0.2.1-alpha — 0.2.1-alpha</title>
+    <link rel="alternate" type="text/html" href="https://github.com/jzombie/rust-docker-embed/releases/tag/v0.2.1-alpha" />
+    <id>https://github.com/jzombie/rust-docker-embed/releases/tag/v0.2.1-alpha</id>
+    <updated>2026-12-29T21:32:41.000Z</updated>
+    <category term="release" />
+    <category term="jzombie/rust-docker-embed" />
+    <summary>Release notes assembled by OxDock v0.62.0-alpha.</summary>
+  </entry>
+  <entry>
+    <title>OxDock v0.62.0-alpha — 0.62.0-alpha</title>
+    <link rel="alternate" type="text/html" href="https://github.com/jzombie/rust-oxdock/releases/tag/v0.62.0-alpha" />
+    <id>https://github.com/jzombie/rust-oxdock/releases/tag/v0.62.0-alpha</id>
+    <updated>2026-12-29T19:37:33.000Z</updated>
+    <category term="release" />
+    <category term="jzombie/rust-oxdock" />
+    <summary>CARGO_WORKSPACE_MEMBERS(), CARGO_WORKSPACE_EXCLUDED(), and CARGO_PACKAGE_DIR($name) STD builtins (#477): resolve Cargo workspace membership from the root manifest. Root-anchored, glob-expanded, excludes applied, implicit root package included. Malformed manifests fail closed. oxd…</summary>
+  </entry>
   <entry>
     <title>OxDock v0.61.0-alpha — 0.61.0-alpha</title>
     <link rel="alternate" type="text/html" href="https://github.com/jzombie/rust-oxdock/releases/tag/v0.61.0-alpha" />
@@ -19,6 +37,18 @@
     <category term="release" />
     <category term="jzombie/rust-oxdock" />
     <summary>Optional caller pre-build hook in the generic release pipeline: a leg shipping .oxdock/hooks/pre-build.oxfile runs it after engine bootstrap and before the build script. The new pre_build_artifact input (on generic-release.yml and generic-prepare-release.yml) names a caller-produ…</summary>
+  </entry>
+  <entry>
+    <title>How to burn $4,035/mo on a solo Rust project with one star</title>
+    <link rel="alternate" type="text/html" href="https://blog.zenosmosis.com/posts/17-oxdock-compute-spike/" />
+    <id>https://blog.zenosmosis.com/posts/17-oxdock-compute-spike/</id>
+    <updated>2026-12-29T00:00:00.000Z</updated>
+    <category term="post" />
+    <category term="oxdock" />
+    <category term="rust" />
+    <category term="github-actions" />
+    <category term="ci-cd" />
+    <summary>Maximum industrial output, minimal audience, provisional invoice.</summary>
   </entry>
   <entry>
     <title>lab-qemu-portable drivers-20261228 — virtio-win driver pack (drivers-20261228)</title>
@@ -228,15 +258,6 @@
     <category term="release" />
     <category term="jzombie/term-wm" />
     <summary>Initial cross-platform (macOS, Linux, Windows) prebuilt binaries (#425).</summary>
-  </entry>
-  <entry>
-    <title>OxDock v0.53.0-alpha — 0.53.0-alpha</title>
-    <link rel="alternate" type="text/html" href="https://github.com/jzombie/rust-oxdock/releases/tag/v0.53.0-alpha" />
-    <id>https://github.com/jzombie/rust-oxdock/releases/tag/v0.53.0-alpha</id>
-    <updated>2026-12-17T02:13:17.000Z</updated>
-    <category term="release" />
-    <category term="jzombie/rust-oxdock" />
-    <summary>ECHO_STDERR &lt;message&gt; command: prints its message (words joined, $var and {{ }} interpolation like ECHO) to stderr, so diagnostics ride the error stream while stdout stays machine-readable for pipes and captures. Stderr assertions scan the stream tree without capture sinks, inclu…</summary>
   </entry>
   <entry>
     <title>lab-qemu-portable drivers-20261214 — virtio-win driver pack (drivers-20261214)</title>
@@ -517,14 +538,5 @@
     <category term="post" />
     <category term="building" />
     <summary>This project did not start with some grand plan to build a database engine...</summary>
-  </entry>
-  <entry>
-    <title>From zero to something</title>
-    <link rel="alternate" type="text/html" href="https://blog.zenosmosis.com/posts/1-from-zero-to-something/" />
-    <id>https://blog.zenosmosis.com/posts/1-from-zero-to-something/</id>
-    <updated>2025-11-13T09:00:00.000Z</updated>
-    <category term="post" />
-    <category term="building" />
-    <summary>Going from zero to something at all is an infinite improvement...</summary>
   </entry>
 </feed>

@@ -2,7 +2,7 @@
 
 > Open-source infrastructure, terminals, storage, and ML pipelines — reusable pieces of one cohesive system, built in the open. Built for systems engineers and curious builders.
 
-zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://zenosmosis.com, with long-form notes at https://blog.zenosmosis.com. This is the complete version of https://zenosmosis.com/llms.txt, generated at build time from the site’s own data (src/projects.ts, src/config/appConfig.ts) — the same sources behind the homepage and its JSON-LD graph — spliced with portfolio-graph.json schema v18, generated 2026-12-29T04:40:50.587176425Z.
+zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://zenosmosis.com, with long-form notes at https://blog.zenosmosis.com. This is the complete version of https://zenosmosis.com/llms.txt, generated at build time from the site’s own data (src/projects.ts, src/config/appConfig.ts) — the same sources behind the homepage and its JSON-LD graph — spliced with portfolio-graph.json schema v18, generated 2026-12-30T04:32:08.307136404Z.
 
 ## Main
 
@@ -28,13 +28,13 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - stack: MCP, SSH, Remote Execution
   - crate: https://crates.io/crates/oxdock
   - stars: 1
-  - updated: 2026-12-29T02:52:06Z
-  - release: v0.61.0-alpha (2026-12-29T01:44:38Z) https://github.com/jzombie/rust-oxdock/releases/tag/v0.61.0-alpha
-    ### Added - Optional caller pre-build hook in the generic release pipeline: a leg shipping `.oxdock/hooks/pre-build.oxfile` runs it after engine bootstrap and before the build script. The new `pre_build_artifact` input (on `generic-release.yml` and `generic-prepare-release.yml`) names a caller-produced artifact staged for the hook as `OXDOCK_PRE_BUILD_ARTIFACT_DIR` (workspace-relative, removed after the hook, unset when the input is empty). Setting the input without shipping the hook, a malformed artifact name, a symlinked hook path, a non-regular hook entry, or a git-tracked `.oxdock-pre-build-artifact` path under any casing fails the leg closed. - Cargo publish verify skip (#467): `[workspace.metadata.release.cargo] skip_verify = true` appends `--no-verify` to the `cargo publish` dry-run probe and to every live publish convergence round, so a pipeline dry run proves the same packaging the live publish will run. Unset or false preserves the verify-by-default behavior exactly. Custom release scripts calling `RUST::PUBLISH_WORKSPACE` pass the resolved boolean as its new second argument. - `VALIDATE_OXDOCK_ENGINE_SCHEMA` STD builtin: `VALIDATE_OXDOCK_ENGINE_SCHEMA($schema_id, $value,…
+  - updated: 2026-12-29T22:28:00Z
+  - release: v0.62.0-alpha (2026-12-29T19:37:33Z) https://github.com/jzombie/rust-oxdock/releases/tag/v0.62.0-alpha
+    ### Added - `CARGO_WORKSPACE_MEMBERS()`, `CARGO_WORKSPACE_EXCLUDED()`, and `CARGO_PACKAGE_DIR($name)` STD builtins (#477): resolve Cargo workspace membership from the root manifest. Root-anchored, glob-expanded, excludes applied, implicit root package included. Malformed manifests fail closed. - `oxdock_fs::GlobPattern`: syntactic glob matching sharing one configuration with `GuardedPath::glob_paths` (`GLOB` enumeration). - `STD::PATH_ABS($path)`: absolute host path for a workspace path: relative inputs resolve against the working directory, already-absolute workspace paths pass through unchanged. ### Changed - [ci-installer] Generated install instructions (#486): the heading names the main product and notes other binaries as also available instead of listing every name, and secondary product blocks sit in an "Also available" dropdown when a release ships 3 or more binaries. Product names in the heading carry backticks, including single-binary headings. ### Removed - [breaking] `RUST::WORKSPACE_MEMBERS` (oxdock-render): use `STD::CARGO_WORKSPACE_MEMBERS()` instead. <sub>Release notes assembled by <a href="https://github.com/jzombie/rust-oxdock">OxDock</a> v0.62.0-alpha.</sub>
   - topics: build-tools, containerless-build, dockerfile-syntax, dsl, mcp-server, process-orchestration, rust-macro
   - license: Apache-2.0
   - layer: middleware+application
-  - connects to: [rust-cache-manager](https://github.com/jzombie/rust-cache-manager) (manifest), [rust-line-ending](https://github.com/jzombie/rust-line-ending) (manifest), [rust-muxio](https://github.com/jzombie/rust-muxio) (manifest)
+  - connects to: [rust-cache-manager](https://github.com/jzombie/rust-cache-manager) (manifest), [rust-line-ending](https://github.com/jzombie/rust-line-ending) (manifest), [rust-muxio](https://github.com/jzombie/rust-muxio) (manifest), [rust-schema-seal](https://github.com/jzombie/rust-schema-seal) (manifest)
   - used by: [jzombie](https://github.com/jzombie/jzombie) (workflow), [jzombie](https://github.com/jzombie/jzombie) (docs), [jzombie-graph](https://github.com/jzombie/jzombie-graph) (manifest), [jzombie-graph](https://github.com/jzombie/jzombie-graph) (workflow), [jzombie-graph](https://github.com/jzombie/jzombie-graph) (docs), [rust-docker-embed](https://github.com/jzombie/rust-docker-embed) (manifest), [rust-docker-embed](https://github.com/jzombie/rust-docker-embed) (workflow), [rust-schema-seal](https://github.com/jzombie/rust-schema-seal) (workflow), [rust-simd-r-drive](https://github.com/jzombie/rust-simd-r-drive) (workflow), [temp-hello-world-autorelease](https://github.com/jzombie/temp-hello-world-autorelease) (workflow), [temp-hello-world-autorelease](https://github.com/jzombie/temp-hello-world-autorelease) (docs), [term-wm](https://github.com/jzombie/term-wm) (manifest), [term-wm](https://github.com/jzombie/term-wm) (workflow), [windows-headless](https://github.com/jzombie/windows-headless) (workflow), [zenosmosis-website](https://github.com/jzombie/zenosmosis-website) (workflow)
 - [reqwest-drive](https://github.com/jzombie/rust-reqwest-drive): Caching, throttling, and backoff middleware for reqwest backed by a SIMD single-file store.
   - languages: Rust
@@ -96,7 +96,7 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
 - [lab-qemu-portable](https://github.com/jzombie/lab-qemu-portable): Portable zero-install builds of QEMU and wimlib for Windows, Linux, and macOS, plus a mirrored virtio-win driver pack.
   - languages: Shell, Python, YAML
   - stack: QEMU, KVM, HVF, wimlib
-  - stars: 5
+  - stars: 6
   - updated: 2026-12-28T07:28:43Z
   - release (drivers): drivers-20261228 (2026-12-28T07:28:43Z) https://github.com/jzombie/lab-qemu-portable/releases/tag/drivers-20261228
     ## What's Changed * stdvga: Comment out unused code that causes warning C4505/error C2220 [NO-SDV] by `@kostyanf14` in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1601 * RHEL-211166: viofs: Misc fixes by `@alexfs` in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1604 * RHEL-192599: netkvm: fix iSCSI connectivity problem by MDL length adjustment by `@ybendito` in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1605 * Add GetVirtioWinInfo.ps1 - Fast virtio-win version diagnostic tool by `@jamepark4` in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1606 * Update status.txt with release mm322 by `@kostyanf14` in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1610 ## New Contributors * `@alexfs` made their first contribution in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1604 * `@jamepark4` made their first contribution in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1606 Untested binary: https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/upstream-virtio/attestation-virtio-win-prewhql-0.1-302.zip **Full Changelog**: https://github.com/virtio-win/kvm-guest-drivers-wind…
@@ -186,7 +186,7 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - license: Apache-2.0
   - layer: foundation+application
   - connects to: [rust-oxdock](https://github.com/jzombie/rust-oxdock) (workflow)
-  - used by: [jzombie](https://github.com/jzombie/jzombie) (docs), [jzombie-graph](https://github.com/jzombie/jzombie-graph) (manifest), [windows-headless](https://github.com/jzombie/windows-headless) (manifest)
+  - used by: [jzombie](https://github.com/jzombie/jzombie) (docs), [jzombie-graph](https://github.com/jzombie/jzombie-graph) (manifest), [rust-oxdock](https://github.com/jzombie/rust-oxdock) (manifest), [windows-headless](https://github.com/jzombie/windows-headless) (manifest)
 
 ## AI & ML
 
@@ -254,8 +254,10 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - license: MIT
   - layer: application
   - connects to: [rust-string-auto-indent](https://github.com/jzombie/rust-string-auto-indent) (manifest)
-- [rust-docker-embed](https://github.com/jzombie/rust-docker-embed): (Early-stage development; not working in CI)
+- [rust-docker-embed](https://github.com/jzombie/rust-docker-embed): Embed what Docker builds in your Cargo toolchain: build a Dockerfile at compile time, connect its output to embedded services, and ditch Docker at runtime.
   - language: Rust
+  - homepage: https://crates.io/crates/docker-embed
+  - topics: assets, cargo, compile-time, development-tools, docker, embed, rust, static-files
   - license: Apache-2.0
   - layer: application
   - connects to: [rust-line-ending](https://github.com/jzombie/rust-line-ending) (manifest), [rust-muxio](https://github.com/jzombie/rust-muxio) (manifest), [rust-oxdock](https://github.com/jzombie/rust-oxdock) (manifest), [rust-oxdock](https://github.com/jzombie/rust-oxdock) (workflow)

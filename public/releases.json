@@ -13,6 +13,28 @@
   ],
   "items": [
     {
+      "id": "https://github.com/jzombie/rust-docker-embed/releases/tag/v0.2.1-alpha",
+      "url": "https://github.com/jzombie/rust-docker-embed/releases/tag/v0.2.1-alpha",
+      "title": "rust-docker-embed v0.2.1-alpha — 0.2.1-alpha",
+      "content_text": "Release notes assembled by OxDock v0.62.0-alpha.",
+      "date_published": "2026-12-29T21:32:41.000Z",
+      "tags": [
+        "release",
+        "jzombie/rust-docker-embed"
+      ]
+    },
+    {
+      "id": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.62.0-alpha",
+      "url": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.62.0-alpha",
+      "title": "OxDock v0.62.0-alpha — 0.62.0-alpha",
+      "content_text": "CARGO_WORKSPACE_MEMBERS(), CARGO_WORKSPACE_EXCLUDED(), and CARGO_PACKAGE_DIR($name) STD builtins (#477): resolve Cargo workspace membership from the root manifest. Root-anchored, glob-expanded, excludes applied, implicit root package included. Malformed manifests fail closed. oxd…",
+      "date_published": "2026-12-29T19:37:33.000Z",
+      "tags": [
+        "release",
+        "jzombie/rust-oxdock"
+      ]
+    },
+    {
       "id": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.61.0-alpha",
       "url": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.61.0-alpha",
       "title": "OxDock v0.61.0-alpha — 0.61.0-alpha",
@@ -21,6 +43,20 @@
       "tags": [
         "release",
         "jzombie/rust-oxdock"
+      ]
+    },
+    {
+      "id": "https://blog.zenosmosis.com/posts/17-oxdock-compute-spike/",
+      "url": "https://blog.zenosmosis.com/posts/17-oxdock-compute-spike/",
+      "title": "How to burn $4,035/mo on a solo Rust project with one star",
+      "content_text": "Maximum industrial output, minimal audience, provisional invoice.",
+      "date_published": "2026-12-29T00:00:00.000Z",
+      "tags": [
+        "post",
+        "oxdock",
+        "rust",
+        "github-actions",
+        "ci-cd"
       ]
     },
     {
@@ -276,17 +312,6 @@
       "tags": [
         "release",
         "jzombie/term-wm"
-      ]
-    },
-    {
-      "id": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.53.0-alpha",
-      "url": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.53.0-alpha",
-      "title": "OxDock v0.53.0-alpha — 0.53.0-alpha",
-      "content_text": "ECHO_STDERR <message> command: prints its message (words joined, $var and {{ }} interpolation like ECHO) to stderr, so diagnostics ride the error stream while stdout stays machine-readable for pipes and captures. Stderr assertions scan the stream tree without capture sinks, inclu…",
-      "date_published": "2026-12-17T02:13:17.000Z",
-      "tags": [
-        "release",
-        "jzombie/rust-oxdock"
       ]
     },
     {
@@ -612,17 +637,6 @@
       "title": "A new set of tradeoffs",
       "content_text": "This project did not start with some grand plan to build a database engine...",
       "date_published": "2025-11-14T00:00:00.000Z",
-      "tags": [
-        "post",
-        "building"
-      ]
-    },
-    {
-      "id": "https://blog.zenosmosis.com/posts/1-from-zero-to-something/",
-      "url": "https://blog.zenosmosis.com/posts/1-from-zero-to-something/",
-      "title": "From zero to something",
-      "content_text": "Going from zero to something at all is an infinite improvement...",
-      "date_published": "2025-11-13T09:00:00.000Z",
       "tags": [
         "post",
         "building"
