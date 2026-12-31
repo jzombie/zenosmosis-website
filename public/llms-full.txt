@@ -2,7 +2,7 @@
 
 > Open-source infrastructure, terminals, storage, and ML pipelines — reusable pieces of one cohesive system, built in the open. Built for systems engineers and curious builders.
 
-zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://zenosmosis.com, with long-form notes at https://blog.zenosmosis.com. This is the complete version of https://zenosmosis.com/llms.txt, generated at build time from the site’s own data (src/projects.ts, src/config/appConfig.ts) — the same sources behind the homepage and its JSON-LD graph — spliced with portfolio-graph.json schema v18, generated 2026-12-30T04:32:08.307136404Z.
+zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://zenosmosis.com, with long-form notes at https://blog.zenosmosis.com. This is the complete version of https://zenosmosis.com/llms.txt, generated at build time from the site’s own data (src/projects.ts, src/config/appConfig.ts) — the same sources behind the homepage and its JSON-LD graph — spliced with portfolio-graph.json schema v18, generated 2026-12-31T04:32:54.116175323Z.
 
 ## Main
 
@@ -28,7 +28,7 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - stack: MCP, SSH, Remote Execution
   - crate: https://crates.io/crates/oxdock
   - stars: 1
-  - updated: 2026-12-29T22:28:00Z
+  - updated: 2026-12-30T16:27:42Z
   - release: v0.62.0-alpha (2026-12-29T19:37:33Z) https://github.com/jzombie/rust-oxdock/releases/tag/v0.62.0-alpha
     ### Added - `CARGO_WORKSPACE_MEMBERS()`, `CARGO_WORKSPACE_EXCLUDED()`, and `CARGO_PACKAGE_DIR($name)` STD builtins (#477): resolve Cargo workspace membership from the root manifest. Root-anchored, glob-expanded, excludes applied, implicit root package included. Malformed manifests fail closed. - `oxdock_fs::GlobPattern`: syntactic glob matching sharing one configuration with `GuardedPath::glob_paths` (`GLOB` enumeration). - `STD::PATH_ABS($path)`: absolute host path for a workspace path: relative inputs resolve against the working directory, already-absolute workspace paths pass through unchanged. ### Changed - [ci-installer] Generated install instructions (#486): the heading names the main product and notes other binaries as also available instead of listing every name, and secondary product blocks sit in an "Also available" dropdown when a release ships 3 or more binaries. Product names in the heading carry backticks, including single-binary headings. ### Removed - [breaking] `RUST::WORKSPACE_MEMBERS` (oxdock-render): use `STD::CARGO_WORKSPACE_MEMBERS()` instead. <sub>Release notes assembled by <a href="https://github.com/jzombie/rust-oxdock">OxDock</a> v0.62.0-alpha.</sub>
   - topics: build-tools, containerless-build, dockerfile-syntax, dsl, mcp-server, process-orchestration, rust-macro
@@ -71,7 +71,7 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - languages: Rust
   - stack: PTY, SSH, TUI
   - crate: https://crates.io/crates/term-wm
-  - stars: 7
+  - stars: 8
   - updated: 2026-12-25T19:33:05Z
   - release: v0.10.28-alpha (2026-12-24T03:03:15Z) https://github.com/jzombie/term-wm/releases/tag/v0.10.28-alpha
     ### Added - Scrolling the mouse wheel over the overflowing window tab list now advances it, in either wheel direction (#361). - Force Redraw in the Command Palette clears and repaints the whole screen, repairing corrupted display state and re-detecting the terminal size (#424). ### Fixed - Selected terminal text now stays on the originally selected lines while output streams in, instead of sliding onto newer lines as old lines leave the scrollback (#422). - Window tabs can now be dragged to reorder them in Monocle mode (#389). - Closing a window, including exiting its shell, now moves focus to the most recently focused window instead of jumping to the first window (#399). - Initial open now detects the full terminal size right away, at startup and when resuming a session, instead of waiting for a key press or mouse movement; stale columns also no longer linger when a session changes width (#341). <sub>Release notes assembled by <a href="https://github.com/jzombie/rust-oxdock">OxDock</a> v0.57.0-alpha.</sub>
@@ -229,7 +229,7 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
 - [jzombie](https://github.com/jzombie/jzombie): No description.
   - language: Go Template
   - layer: isolated
-  - connects to: [docker-mqtt-mosquitto-cloudflare-tunnel](https://github.com/jzombie/docker-mqtt-mosquitto-cloudflare-tunnel) (docs), [jzombie-graph](https://github.com/jzombie/jzombie-graph) (docs), [lab-qemu-portable](https://github.com/jzombie/lab-qemu-portable) (docs), [reqwest-middleware](https://github.com/jzombie/reqwest-middleware) (docs), [rust-argtuner](https://github.com/jzombie/rust-argtuner) (docs), [rust-cache-manager](https://github.com/jzombie/rust-cache-manager) (docs), [rust-docker-embed](https://github.com/jzombie/rust-docker-embed) (docs), [rust-line-ending](https://github.com/jzombie/rust-line-ending) (docs), [rust-llkv](https://github.com/jzombie/rust-llkv) (docs), [rust-muxio](https://github.com/jzombie/rust-muxio) (docs), [rust-oxdock](https://github.com/jzombie/rust-oxdock) (workflow), [rust-oxdock](https://github.com/jzombie/rust-oxdock) (docs), [rust-reqwest-drive](https://github.com/jzombie/rust-reqwest-drive) (docs), [rust-schema-seal](https://github.com/jzombie/rust-schema-seal) (docs), [rust-sec-fetcher](https://github.com/jzombie/rust-sec-fetcher) (docs), [rust-simd-r-drive](https://github.com/jzombie/rust-simd-r-drive) (docs), [rust-triplets](https://github.com/jzombie/rust-triplets) (docs), [temp-hello-world-autorelease](https://github.com/jzombie/temp-hello-world-autorelease) (docs), [term-wm](https://github.com/jzombie/term-wm) (docs), [term-wm-vt100](https://github.com/jzombie/term-wm-vt100) (docs), [windows-headless](https://github.com/jzombie/windows-headless) (docs), [zenosmosis-blog](https://github.com/jzombie/zenosmosis-blog) (docs), [zenosmosis-website](https://github.com/jzombie/zenosmosis-website) (docs)
+  - connects to: [docker-mqtt-mosquitto-cloudflare-tunnel](https://github.com/jzombie/docker-mqtt-mosquitto-cloudflare-tunnel) (docs), [jzombie-graph](https://github.com/jzombie/jzombie-graph) (docs), [lab-qemu-portable](https://github.com/jzombie/lab-qemu-portable) (docs), [reqwest-middleware](https://github.com/jzombie/reqwest-middleware) (docs), [rust-argtuner](https://github.com/jzombie/rust-argtuner) (docs), [rust-cache-manager](https://github.com/jzombie/rust-cache-manager) (docs), [rust-docker-embed](https://github.com/jzombie/rust-docker-embed) (docs), [rust-line-ending](https://github.com/jzombie/rust-line-ending) (docs), [rust-llkv](https://github.com/jzombie/rust-llkv) (docs), [rust-muxio](https://github.com/jzombie/rust-muxio) (docs), [rust-oxdock](https://github.com/jzombie/rust-oxdock) (workflow), [rust-oxdock](https://github.com/jzombie/rust-oxdock) (docs), [rust-reqwest-drive](https://github.com/jzombie/rust-reqwest-drive) (docs), [rust-schema-seal](https://github.com/jzombie/rust-schema-seal) (docs), [rust-sec-fetcher](https://github.com/jzombie/rust-sec-fetcher) (docs), [rust-simd-r-drive](https://github.com/jzombie/rust-simd-r-drive) (docs), [rust-triplets](https://github.com/jzombie/rust-triplets) (docs), [StoreString](https://github.com/jzombie/StoreString) (docs), [temp-hello-world-autorelease](https://github.com/jzombie/temp-hello-world-autorelease) (docs), [term-wm](https://github.com/jzombie/term-wm) (docs), [term-wm-vt100](https://github.com/jzombie/term-wm-vt100) (docs), [windows-headless](https://github.com/jzombie/windows-headless) (docs), [zenosmosis-blog](https://github.com/jzombie/zenosmosis-blog) (docs), [zenosmosis-website](https://github.com/jzombie/zenosmosis-website) (docs)
 - [jzombie-graph](https://github.com/jzombie/jzombie-graph): Nightly map of my GitHub portfolio: real dependency edges plus a self-normalized Developer Focus gauge ranking where attention is going.
   - language: Rust
   - topics: automation, command-line, data-visualization, dependency-graph, developer-tools, github-actions, github-api, graphql, portfolio, productivity, rust, svg
@@ -283,6 +283,13 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - license: MIT
   - layer: application
   - connects to: [rust-embed-bytes](https://github.com/jzombie/rust-embed-bytes) (manifest)
+- [StoreString](https://github.com/jzombie/StoreString): Cross-language, sandbox-safe Smalltalk-80 #storeString wire and streaming chunk log format
+  - language: Rust
+  - homepage: https://crates.io/crates/storestring
+  - topics: file-format, parser, serialization, smalltalk, wire-format
+  - license: MIT
+  - layer: isolated
+  - used by: [jzombie](https://github.com/jzombie/jzombie) (docs)
 - [temp-hello-world-autorelease](https://github.com/jzombie/temp-hello-world-autorelease): Temporary testing of OxDock autorelease pipeline.
   - language: Rust
   - layer: application+isolated
