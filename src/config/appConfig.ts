@@ -64,9 +64,6 @@ export const appConfig = {
     maxCrates: 8,
     historyDays: 30,
   },
-  devto: {
-    personalUsername: 'jzombie',
-  },
   queryCache: {
     /** Duration (ms) to treat cached data as fresh before background refetch. */
     staleTimeMs: 1000 * 60 * 15,
@@ -140,4 +137,3 @@ export const githubPersonalUrl = `https://github.com/${appConfig.github.personal
 export const githubOrganizationUrl = `https://github.com/${appConfig.github.organizationUsername}`;
 export const cratesPersonalUrl = `https://crates.io/users/${appConfig.crates.personalUsername}?sort=downloads`;
 export const cratesPersonalProfileUrl = `https://crates.io/users/${appConfig.crates.personalUsername}`;
-export const devtoPersonalUrl = `https://dev.to/${appConfig.devto.personalUsername}`;

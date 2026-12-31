@@ -1,5 +1,5 @@
 import { projects } from '../projects'
-import { appConfig, cratesPersonalProfileUrl, devtoPersonalUrl, githubPersonalUrl } from '../config/appConfig'
+import { appConfig, cratesPersonalProfileUrl, githubPersonalUrl } from '../config/appConfig'
 import { getBaseUrl, toAbsoluteUrl } from './urlHelpers'
 import { graphSnapshot, } from '../data/graphSnapshot'
 import { graphProjects, repoIdForUrl, truncateText } from './graphMeta'
@@ -128,7 +128,6 @@ export function generateStructuredData() {
         sameAs: [
           githubPersonalUrl,
           cratesPersonalProfileUrl,
-          devtoPersonalUrl,
         ],
         knowsAbout: Array.from(
           new Set(
