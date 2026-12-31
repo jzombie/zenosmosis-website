@@ -1,4 +1,4 @@
-import { appConfig, cratesPersonalProfileUrl, devtoPersonalUrl, githubPersonalUrl } from '../config/appConfig'
+import { appConfig, cratesPersonalProfileUrl, githubPersonalUrl } from '../config/appConfig'
 import { generateStructuredData } from './structuredData'
 import { getCanonicalUrl, toAbsoluteUrl } from './urlHelpers'
 import { graphSnapshot } from '../data/graphSnapshot'
@@ -23,7 +23,6 @@ export function buildMetaTags(): string {
     `${indent}<link rel="canonical" href="${canonicalUrl}" />`,
     `${indent}<link rel="me" href="${githubPersonalUrl}" />`,
     `${indent}<link rel="me" href="${cratesPersonalProfileUrl}" />`,
-    `${indent}<link rel="me" href="${devtoPersonalUrl}" />`,
     `${indent}<title>${site.title}</title>`,
     `${indent}<meta name="description" content="${site.description}" />`,
     `${indent}<meta name="keywords" content="${site.keywords}" />`,
