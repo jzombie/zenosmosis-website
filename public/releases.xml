@@ -5,8 +5,17 @@
     <link>https://zenosmosis.com/</link>
     <description>GitHub releases across the zenOSmosis portfolio (portfolio-graph.json) merged with long-form notes from the blog.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 01 Jan 2027 02:17:30 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 21:50:35 GMT</lastBuildDate>
     <atom:link rel="self" href="https://zenosmosis.com/releases.xml" type="application/rss+xml" />
+    <item>
+      <title>windows-headless v0.4.0-alpha — 0.4.0-alpha</title>
+      <link>https://github.com/jzombie/windows-headless/releases/tag/v0.4.0-alpha</link>
+      <guid isPermaLink="true">https://github.com/jzombie/windows-headless/releases/tag/v0.4.0-alpha</guid>
+      <pubDate>Fri, 01 Jan 2027 21:50:35 GMT</pubDate>
+      <category>release</category>
+      <category>jzombie/windows-headless</category>
+      <description>Portable QEMU qemu-v11.1.3 → qemu-v11.2.0 (SHA-256 pins refreshed). Portable wimlib wimlib-v1.14.5-50 → wimlib-v1.14.5-67 (SHA-256 pins refreshed). virtio-win driver pack drivers-20261109 → drivers-20261228 (identical ISO bytes, tag-only bump). Updated Rust dependencies to their…</description>
+    </item>
     <item>
       <title>lab-qemu-portable qemu-v11.2.0 — QEMU 11.2.0 portable (native)</title>
       <link>https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.2.0</link>
@@ -525,15 +534,6 @@
       <category>reinventing-the-wheel</category>
       <category>systems-design</category>
       <description>Why are there multiple brands of [anything] with extremely similar features...</description>
-    </item>
-    <item>
-      <title>A new set of tradeoffs</title>
-      <link>https://blog.zenosmosis.com/posts/2-a-new-set-of-tradeoffs/</link>
-      <guid isPermaLink="true">https://blog.zenosmosis.com/posts/2-a-new-set-of-tradeoffs/</guid>
-      <pubDate>Fri, 14 Nov 2025 00:00:00 GMT</pubDate>
-      <category>post</category>
-      <category>building</category>
-      <description>This project did not start with some grand plan to build a database engine...</description>
     </item>
   </channel>
 </rss>

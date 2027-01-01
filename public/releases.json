@@ -13,6 +13,17 @@
   ],
   "items": [
     {
+      "id": "https://github.com/jzombie/windows-headless/releases/tag/v0.4.0-alpha",
+      "url": "https://github.com/jzombie/windows-headless/releases/tag/v0.4.0-alpha",
+      "title": "windows-headless v0.4.0-alpha — 0.4.0-alpha",
+      "content_text": "Portable QEMU qemu-v11.1.3 → qemu-v11.2.0 (SHA-256 pins refreshed). Portable wimlib wimlib-v1.14.5-50 → wimlib-v1.14.5-67 (SHA-256 pins refreshed). virtio-win driver pack drivers-20261109 → drivers-20261228 (identical ISO bytes, tag-only bump). Updated Rust dependencies to their…",
+      "date_published": "2027-01-01T21:50:35.000Z",
+      "tags": [
+        "release",
+        "jzombie/windows-headless"
+      ]
+    },
+    {
       "id": "https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.2.0",
       "url": "https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.2.0",
       "title": "lab-qemu-portable qemu-v11.2.0 — QEMU 11.2.0 portable (native)",
@@ -629,17 +640,6 @@
         "building",
         "reinventing-the-wheel",
         "systems-design"
-      ]
-    },
-    {
-      "id": "https://blog.zenosmosis.com/posts/2-a-new-set-of-tradeoffs/",
-      "url": "https://blog.zenosmosis.com/posts/2-a-new-set-of-tradeoffs/",
-      "title": "A new set of tradeoffs",
-      "content_text": "This project did not start with some grand plan to build a database engine...",
-      "date_published": "2025-11-14T00:00:00.000Z",
-      "tags": [
-        "post",
-        "building"
       ]
     }
   ]
