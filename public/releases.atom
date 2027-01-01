@@ -31,6 +31,24 @@
     <summary>The 32-bit edk2 firmware builds (arm and i386) have been removed, following upstream not supporting these architectures any more in edk2-stable202511 and newer. Support for using AF_ALG as a cipher backend accelerator has been deprecated and will be removed with no replacement. L…</summary>
   </entry>
   <entry>
+    <title>QEMU 11.2.0 Portable Builds Are Live on lab-qemu-portable (and in windows-headless 0.4.0-alpha)</title>
+    <link rel="alternate" type="text/html" href="https://blog.zenosmosis.com/posts/18-qemu-11-2-portable/" />
+    <id>https://blog.zenosmosis.com/posts/18-qemu-11-2-portable/</id>
+    <updated>2027-01-01T00:00:00.000Z</updated>
+    <category term="post" />
+    <category term="qemu" />
+    <category term="virtualization" />
+    <category term="windows-headless" />
+    <category term="wimlib" />
+    <category term="virtio" />
+    <category term="windows" />
+    <category term="macos" />
+    <category term="linux" />
+    <category term="ci-cd" />
+    <category term="automation" />
+    <summary>Extract-and-run QEMU 11.2.0 archives for Linux (x64/ARM64), macOS (Apple Silicon), and Windows (x64/ARM64) are live under qemu-v11.2.0 with SHA-256 verification, and windows-headless 0.4.0-alpha is released against the new pins.</summary>
+  </entry>
+  <entry>
     <title>lab-qemu-portable wimlib-v1.14.5-67 — wimlib 1.14.5 portable rebuild 67</title>
     <link rel="alternate" type="text/html" href="https://github.com/jzombie/lab-qemu-portable/releases/tag/wimlib-v1.14.5-67" />
     <id>https://github.com/jzombie/lab-qemu-portable/releases/tag/wimlib-v1.14.5-67</id>
@@ -527,16 +545,5 @@
     <category term="performance" />
     <category term="audits" />
     <summary>What is &quot;fast&quot; anyway?...</summary>
-  </entry>
-  <entry>
-    <title>Why does anyone invent anything?</title>
-    <link rel="alternate" type="text/html" href="https://blog.zenosmosis.com/posts/3-why-does-anyone-invent-anything/" />
-    <id>https://blog.zenosmosis.com/posts/3-why-does-anyone-invent-anything/</id>
-    <updated>2025-11-14T08:00:00.000Z</updated>
-    <category term="post" />
-    <category term="building" />
-    <category term="reinventing-the-wheel" />
-    <category term="systems-design" />
-    <summary>Why are there multiple brands of [anything] with extremely similar features...</summary>
   </entry>
 </feed>

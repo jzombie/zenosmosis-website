@@ -36,6 +36,26 @@
       ]
     },
     {
+      "id": "https://blog.zenosmosis.com/posts/18-qemu-11-2-portable/",
+      "url": "https://blog.zenosmosis.com/posts/18-qemu-11-2-portable/",
+      "title": "QEMU 11.2.0 Portable Builds Are Live on lab-qemu-portable (and in windows-headless 0.4.0-alpha)",
+      "content_text": "Extract-and-run QEMU 11.2.0 archives for Linux (x64/ARM64), macOS (Apple Silicon), and Windows (x64/ARM64) are live under qemu-v11.2.0 with SHA-256 verification, and windows-headless 0.4.0-alpha is released against the new pins.",
+      "date_published": "2027-01-01T00:00:00.000Z",
+      "tags": [
+        "post",
+        "qemu",
+        "virtualization",
+        "windows-headless",
+        "wimlib",
+        "virtio",
+        "windows",
+        "macos",
+        "linux",
+        "ci-cd",
+        "automation"
+      ]
+    },
+    {
       "id": "https://github.com/jzombie/lab-qemu-portable/releases/tag/wimlib-v1.14.5-67",
       "url": "https://github.com/jzombie/lab-qemu-portable/releases/tag/wimlib-v1.14.5-67",
       "title": "lab-qemu-portable wimlib-v1.14.5-67 — wimlib 1.14.5 portable rebuild 67",
@@ -627,19 +647,6 @@
         "benchmarks",
         "performance",
         "audits"
-      ]
-    },
-    {
-      "id": "https://blog.zenosmosis.com/posts/3-why-does-anyone-invent-anything/",
-      "url": "https://blog.zenosmosis.com/posts/3-why-does-anyone-invent-anything/",
-      "title": "Why does anyone invent anything?",
-      "content_text": "Why are there multiple brands of [anything] with extremely similar features...",
-      "date_published": "2025-11-14T08:00:00.000Z",
-      "tags": [
-        "post",
-        "building",
-        "reinventing-the-wheel",
-        "systems-design"
       ]
     }
   ]
