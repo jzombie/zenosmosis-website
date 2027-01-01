@@ -13,6 +13,30 @@
   ],
   "items": [
     {
+      "id": "https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.2.0",
+      "url": "https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.2.0",
+      "title": "lab-qemu-portable qemu-v11.2.0 — QEMU 11.2.0 portable (native)",
+      "content_text": "The 32-bit edk2 firmware builds (arm and i386) have been removed, following upstream not supporting these architectures any more in edk2-stable202511 and newer. Support for using AF_ALG as a cipher backend accelerator has been deprecated and will be removed with no replacement. L…",
+      "date_published": "2027-01-01T02:17:30.000Z",
+      "tags": [
+        "release",
+        "jzombie/lab-qemu-portable",
+        "qemu"
+      ]
+    },
+    {
+      "id": "https://github.com/jzombie/lab-qemu-portable/releases/tag/wimlib-v1.14.5-67",
+      "url": "https://github.com/jzombie/lab-qemu-portable/releases/tag/wimlib-v1.14.5-67",
+      "title": "lab-qemu-portable wimlib-v1.14.5-67 — wimlib 1.14.5 portable rebuild 67",
+      "content_text": "Fixed excessive progress messages from wimlib-imagex. It now prints the progress updates at a more reasonable rate, improving performance. Fixed build error with the latest version of Mingw-w64. Fixed build error in mount_image.c on some old Linux distros. Changed the NTFS-3G ima…",
+      "date_published": "2026-12-31T19:21:38.000Z",
+      "tags": [
+        "release",
+        "jzombie/lab-qemu-portable",
+        "wimlib"
+      ]
+    },
+    {
       "id": "https://github.com/jzombie/rust-docker-embed/releases/tag/v0.2.1-alpha",
       "url": "https://github.com/jzombie/rust-docker-embed/releases/tag/v0.2.1-alpha",
       "title": "rust-docker-embed v0.2.1-alpha — 0.2.1-alpha",
@@ -63,7 +87,7 @@
       "id": "https://github.com/jzombie/lab-qemu-portable/releases/tag/drivers-20261228",
       "url": "https://github.com/jzombie/lab-qemu-portable/releases/tag/drivers-20261228",
       "title": "lab-qemu-portable drivers-20261228 — virtio-win driver pack (drivers-20261228)",
-      "content_text": "stdvga: Comment out unused code that causes warning C4505/error C2220 [NO-SDV] by @kostyanf14 in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1601 RHEL-211166: viofs: Misc fixes by @alexfs in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1604 RHEL-1…",
+      "content_text": "Stable virtio-win 0.1.302 (upstream build b302 / mm322). stdvga: Comment out unused code that causes warning C4505/error C2220 [NO-SDV] by @kostyanf14 in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1601 RHEL-211166: viofs: Misc fixes by @alexfs in https://github…",
       "date_published": "2026-12-28T07:28:43.000Z",
       "tags": [
         "release",
@@ -251,7 +275,7 @@
       "id": "https://github.com/jzombie/lab-qemu-portable/releases/tag/drivers-20261221",
       "url": "https://github.com/jzombie/lab-qemu-portable/releases/tag/drivers-20261221",
       "title": "lab-qemu-portable drivers-20261221 — virtio-win driver pack (drivers-20261221)",
-      "content_text": "stdvga: Comment out unused code that causes warning C4505/error C2220 [NO-SDV] by @kostyanf14 in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1601 RHEL-211166: viofs: Misc fixes by @alexfs in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1604 RHEL-1…",
+      "content_text": "Stable virtio-win 0.1.302 (upstream build b302 / mm322). stdvga: Comment out unused code that causes warning C4505/error C2220 [NO-SDV] by @kostyanf14 in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1601 RHEL-211166: viofs: Misc fixes by @alexfs in https://github…",
       "date_published": "2026-12-21T07:10:36.000Z",
       "tags": [
         "release",
@@ -396,30 +420,6 @@
       "title": "lab-qemu-portable drivers-20261209 — virtio-win driver pack (drivers-20261209)",
       "content_text": "Stable virtio-win 0.1.302 (upstream build b302 / mm322). stdvga: Comment out unused code that causes warning C4505/error C2220 [NO-SDV] by @kostyanf14 in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1601 RHEL-211166: viofs: Misc fixes by @alexfs in https://github…",
       "date_published": "2026-12-09T19:09:02.000Z",
-      "tags": [
-        "release",
-        "jzombie/lab-qemu-portable",
-        "drivers"
-      ]
-    },
-    {
-      "id": "https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.1.4",
-      "url": "https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.1.4",
-      "title": "lab-qemu-portable qemu-v11.1.4 — QEMU 11.1.4 portable (native)",
-      "content_text": "Portable zero-install QEMU 11.1.4 (native targets). Native: host-arch emulator only (x86_64 on Intel, aarch64 on ARM) + qemu-img + SeaBIOS/EDK2 firmware. No arch mixing. Both (targets=both): x86_64 + aarch64 emulators on every host (run foreign-arch guests via software emulation)…",
-      "date_published": "2026-12-07T07:56:31.000Z",
-      "tags": [
-        "release",
-        "jzombie/lab-qemu-portable",
-        "qemu"
-      ]
-    },
-    {
-      "id": "https://github.com/jzombie/lab-qemu-portable/releases/tag/drivers-20261207",
-      "url": "https://github.com/jzombie/lab-qemu-portable/releases/tag/drivers-20261207",
-      "title": "lab-qemu-portable drivers-20261207 — virtio-win driver pack (drivers-20261207)",
-      "content_text": "Verified mirror of the virtio-win driver ISO (virtio-win.iso + virtio-win.iso.sha256 + SOURCES.txt) rsynced from fedorapeople stable-virtio. For headless Windows installs: attach as a second cdrom alongside the installer ISO and your Autounattend.xml drive. Drop-in replacement fo…",
-      "date_published": "2026-12-07T07:07:31.000Z",
       "tags": [
         "release",
         "jzombie/lab-qemu-portable",

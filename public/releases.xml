@@ -5,8 +5,28 @@
     <link>https://zenosmosis.com/</link>
     <description>GitHub releases across the zenOSmosis portfolio (portfolio-graph.json) merged with long-form notes from the blog.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 29 Dec 2026 21:32:41 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 02:17:30 GMT</lastBuildDate>
     <atom:link rel="self" href="https://zenosmosis.com/releases.xml" type="application/rss+xml" />
+    <item>
+      <title>lab-qemu-portable qemu-v11.2.0 — QEMU 11.2.0 portable (native)</title>
+      <link>https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.2.0</link>
+      <guid isPermaLink="true">https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.2.0</guid>
+      <pubDate>Fri, 01 Jan 2027 02:17:30 GMT</pubDate>
+      <category>release</category>
+      <category>jzombie/lab-qemu-portable</category>
+      <category>qemu</category>
+      <description>The 32-bit edk2 firmware builds (arm and i386) have been removed, following upstream not supporting these architectures any more in edk2-stable202511 and newer. Support for using AF_ALG as a cipher backend accelerator has been deprecated and will be removed with no replacement. L…</description>
+    </item>
+    <item>
+      <title>lab-qemu-portable wimlib-v1.14.5-67 — wimlib 1.14.5 portable rebuild 67</title>
+      <link>https://github.com/jzombie/lab-qemu-portable/releases/tag/wimlib-v1.14.5-67</link>
+      <guid isPermaLink="true">https://github.com/jzombie/lab-qemu-portable/releases/tag/wimlib-v1.14.5-67</guid>
+      <pubDate>Thu, 31 Dec 2026 19:21:38 GMT</pubDate>
+      <category>release</category>
+      <category>jzombie/lab-qemu-portable</category>
+      <category>wimlib</category>
+      <description>Fixed excessive progress messages from wimlib-imagex. It now prints the progress updates at a more reasonable rate, improving performance. Fixed build error with the latest version of Mingw-w64. Fixed build error in mount_image.c on some old Linux distros. Changed the NTFS-3G ima…</description>
+    </item>
     <item>
       <title>rust-docker-embed v0.2.1-alpha — 0.2.1-alpha</title>
       <link>https://github.com/jzombie/rust-docker-embed/releases/tag/v0.2.1-alpha</link>
@@ -54,7 +74,7 @@
       <category>release</category>
       <category>jzombie/lab-qemu-portable</category>
       <category>drivers</category>
-      <description>stdvga: Comment out unused code that causes warning C4505/error C2220 [NO-SDV] by @kostyanf14 in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1601 RHEL-211166: viofs: Misc fixes by @alexfs in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1604 RHEL-1…</description>
+      <description>Stable virtio-win 0.1.302 (upstream build b302 / mm322). stdvga: Comment out unused code that causes warning C4505/error C2220 [NO-SDV] by @kostyanf14 in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1601 RHEL-211166: viofs: Misc fixes by @alexfs in https://github…</description>
     </item>
     <item>
       <title>OxDock v0.60.0-alpha — 0.60.0-alpha</title>
@@ -208,7 +228,7 @@
       <category>release</category>
       <category>jzombie/lab-qemu-portable</category>
       <category>drivers</category>
-      <description>stdvga: Comment out unused code that causes warning C4505/error C2220 [NO-SDV] by @kostyanf14 in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1601 RHEL-211166: viofs: Misc fixes by @alexfs in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1604 RHEL-1…</description>
+      <description>Stable virtio-win 0.1.302 (upstream build b302 / mm322). stdvga: Comment out unused code that causes warning C4505/error C2220 [NO-SDV] by @kostyanf14 in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1601 RHEL-211166: viofs: Misc fixes by @alexfs in https://github…</description>
     </item>
     <item>
       <title>term-wm v0.10.23-alpha — 0.10.23-alpha</title>
@@ -328,26 +348,6 @@
       <category>jzombie/lab-qemu-portable</category>
       <category>drivers</category>
       <description>Stable virtio-win 0.1.302 (upstream build b302 / mm322). stdvga: Comment out unused code that causes warning C4505/error C2220 [NO-SDV] by @kostyanf14 in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1601 RHEL-211166: viofs: Misc fixes by @alexfs in https://github…</description>
-    </item>
-    <item>
-      <title>lab-qemu-portable qemu-v11.1.4 — QEMU 11.1.4 portable (native)</title>
-      <link>https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.1.4</link>
-      <guid isPermaLink="true">https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.1.4</guid>
-      <pubDate>Mon, 07 Dec 2026 07:56:31 GMT</pubDate>
-      <category>release</category>
-      <category>jzombie/lab-qemu-portable</category>
-      <category>qemu</category>
-      <description>Portable zero-install QEMU 11.1.4 (native targets). Native: host-arch emulator only (x86_64 on Intel, aarch64 on ARM) + qemu-img + SeaBIOS/EDK2 firmware. No arch mixing. Both (targets=both): x86_64 + aarch64 emulators on every host (run foreign-arch guests via software emulation)…</description>
-    </item>
-    <item>
-      <title>lab-qemu-portable drivers-20261207 — virtio-win driver pack (drivers-20261207)</title>
-      <link>https://github.com/jzombie/lab-qemu-portable/releases/tag/drivers-20261207</link>
-      <guid isPermaLink="true">https://github.com/jzombie/lab-qemu-portable/releases/tag/drivers-20261207</guid>
-      <pubDate>Mon, 07 Dec 2026 07:07:31 GMT</pubDate>
-      <category>release</category>
-      <category>jzombie/lab-qemu-portable</category>
-      <category>drivers</category>
-      <description>Verified mirror of the virtio-win driver ISO (virtio-win.iso + virtio-win.iso.sha256 + SOURCES.txt) rsynced from fedorapeople stable-virtio. For headless Windows installs: attach as a second cdrom alongside the installer ISO and your Autounattend.xml drive. Drop-in replacement fo…</description>
     </item>
     <item>
       <title>A Floating Window Manager Over Plain SSH Without X11 or VNC (term-wm)</title>
