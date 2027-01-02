@@ -2,7 +2,7 @@
 
 > Open-source infrastructure, terminals, storage, and ML pipelines — reusable pieces of one cohesive system, built in the open. Built for systems engineers and curious builders.
 
-zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://zenosmosis.com, with long-form notes at https://blog.zenosmosis.com. This is the complete version of https://zenosmosis.com/llms.txt, generated at build time from the site’s own data (src/projects.ts, src/config/appConfig.ts) — the same sources behind the homepage and its JSON-LD graph — spliced with portfolio-graph.json schema v19, generated 2027-01-02T02:15:20.004596737Z.
+zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://zenosmosis.com, with long-form notes at https://blog.zenosmosis.com. This is the complete version of https://zenosmosis.com/llms.txt, generated at build time from the site’s own data (src/projects.ts, src/config/appConfig.ts) — the same sources behind the homepage and its JSON-LD graph — spliced with portfolio-graph.json schema v19, generated 2027-01-02T04:29:41.399021411Z.
 
 ## Main
 
@@ -28,7 +28,7 @@ zenOSmosis is Jeremy Harris’s open-source studio and project hub at https://ze
   - stack: MCP, SSH, Remote Execution
   - crate: https://crates.io/crates/oxdock
   - stars: 1
-  - updated: 2027-01-02T00:43:59Z
+  - updated: 2027-01-02T03:44:30Z
   - release: v0.63.0-alpha (2027-01-02T00:44:13Z) https://github.com/jzombie/rust-oxdock/releases/tag/v0.63.0-alpha
     ### Added - `STD::MAP_GET($map, $key, $default)` accepts a `LIST<STRING>` key (#480): a `STRING` key reads one level (a dot inside it stays one key), while a `LIST<STRING>` key walks one `MAP` level per segment, returning `$default` when a segment is absent at any depth, so a deeply nested optional read costs one line instead of a `HAS_KEY` cascade per level. A present-but-non-`MAP` intermediate fails naming the consumed path prefix instead of silently returning the default, and an empty list returns the input map itself. The found value returns verbatim, so typed bindings still runtime-check it. Maps only: a found list binds first, then ordinary index syntax does the indexing. - `STD::TO_JSON($value, {pretty: true})` (#339): the trailing options MAP opts into two-space indented JSON with sorted keys, so DSL pipelines write canonical human-readable artifacts directly. Omitted options and `pretty: false` keep the compact one-line form, and unknown options plus non-BOOL `pretty` values fail closed naming the option. - Record field spellings in type position accept mixed-case names: `MAP<schemaVersion: INT>` now parses (the field prefix still starts lowercase and still requires `:` or…
   - topics: build-tools, containerless-build, dockerfile-syntax, dsl, mcp-server, process-orchestration, rust-macro
