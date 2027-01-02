@@ -5,8 +5,17 @@
     <link>https://zenosmosis.com/</link>
     <description>GitHub releases across the zenOSmosis portfolio (portfolio-graph.json) merged with long-form notes from the blog.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 01 Jan 2027 21:50:35 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 00:44:13 GMT</lastBuildDate>
     <atom:link rel="self" href="https://zenosmosis.com/releases.xml" type="application/rss+xml" />
+    <item>
+      <title>OxDock v0.63.0-alpha — 0.63.0-alpha</title>
+      <link>https://github.com/jzombie/rust-oxdock/releases/tag/v0.63.0-alpha</link>
+      <guid isPermaLink="true">https://github.com/jzombie/rust-oxdock/releases/tag/v0.63.0-alpha</guid>
+      <pubDate>Sat, 02 Jan 2027 00:44:13 GMT</pubDate>
+      <category>release</category>
+      <category>jzombie/rust-oxdock</category>
+      <description>STD::MAP_GET($map, $key, $default) accepts a LIST&lt;STRING&gt; key (#480): a STRING key reads one level (a dot inside it stays one key), while a LIST&lt;STRING&gt; key walks one MAP level per segment, returning $default when a segment is absent at any depth, so a deeply nested optional read…</description>
+    </item>
     <item>
       <title>windows-headless v0.4.0-alpha — 0.4.0-alpha</title>
       <link>https://github.com/jzombie/windows-headless/releases/tag/v0.4.0-alpha</link>
@@ -283,15 +292,6 @@
       <category>release</category>
       <category>jzombie/rust-oxdock</category>
       <description>Pipeline-templated installers (#383): new oxdock-installer crate generates install.sh/install.ps1 (plus install.oxfile for OxDock&apos;s variant) per product from manifest config (release_installer_variant; bases derived from [workspace.package] repository unless release_installer_*_b…</description>
-    </item>
-    <item>
-      <title>OxDock v0.54.0-alpha — 0.54.0-alpha</title>
-      <link>https://github.com/jzombie/rust-oxdock/releases/tag/v0.54.0-alpha</link>
-      <guid isPermaLink="true">https://github.com/jzombie/rust-oxdock/releases/tag/v0.54.0-alpha</guid>
-      <pubDate>Fri, 18 Dec 2026 16:49:58 GMT</pubDate>
-      <category>release</category>
-      <category>jzombie/rust-oxdock</category>
-      <description>Reusable promotion gate (.github/workflows/generic-promotion-gate.yml): downstream repos certify a merge to main by proving the PR merge tree is bit-identical to the staging branch tip and that the tip already carries successful push runs for every check declared in [workspace.me…</description>
     </item>
     <item>
       <title>term-wm v0.10.21-alpha — 0.10.21-alpha</title>

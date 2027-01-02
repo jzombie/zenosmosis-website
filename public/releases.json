@@ -13,6 +13,17 @@
   ],
   "items": [
     {
+      "id": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.63.0-alpha",
+      "url": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.63.0-alpha",
+      "title": "OxDock v0.63.0-alpha — 0.63.0-alpha",
+      "content_text": "STD::MAP_GET($map, $key, $default) accepts a LIST<STRING> key (#480): a STRING key reads one level (a dot inside it stays one key), while a LIST<STRING> key walks one MAP level per segment, returning $default when a segment is absent at any depth, so a deeply nested optional read…",
+      "date_published": "2027-01-02T00:44:13.000Z",
+      "tags": [
+        "release",
+        "jzombie/rust-oxdock"
+      ]
+    },
+    {
       "id": "https://github.com/jzombie/windows-headless/releases/tag/v0.4.0-alpha",
       "url": "https://github.com/jzombie/windows-headless/releases/tag/v0.4.0-alpha",
       "title": "windows-headless v0.4.0-alpha — 0.4.0-alpha",
@@ -342,17 +353,6 @@
       "title": "OxDock v0.55.0-alpha — 0.55.0-alpha",
       "content_text": "Pipeline-templated installers (#383): new oxdock-installer crate generates install.sh/install.ps1 (plus install.oxfile for OxDock's variant) per product from manifest config (release_installer_variant; bases derived from [workspace.package] repository unless release_installer_*_b…",
       "date_published": "2026-12-19T09:41:32.000Z",
-      "tags": [
-        "release",
-        "jzombie/rust-oxdock"
-      ]
-    },
-    {
-      "id": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.54.0-alpha",
-      "url": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.54.0-alpha",
-      "title": "OxDock v0.54.0-alpha — 0.54.0-alpha",
-      "content_text": "Reusable promotion gate (.github/workflows/generic-promotion-gate.yml): downstream repos certify a merge to main by proving the PR merge tree is bit-identical to the staging branch tip and that the tip already carries successful push runs for every check declared in [workspace.me…",
-      "date_published": "2026-12-18T16:49:58.000Z",
       "tags": [
         "release",
         "jzombie/rust-oxdock"
